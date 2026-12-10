@@ -1,0 +1,19 @@
+{
+  "base": "57e125f9607dcc94d633c75fa7f9c667fe6fd2e8",
+  "head": "91f43a22549c3beb644dc5274503d246b6cfd218",
+  "changed_files": [
+    "tests/kernels/moe/test_silu_mul_per_token_group_quant_fp8_colmajor.py",
+    "tests/kernels/test_fused_quant_activation.py",
+    "vllm/model_executor/layers/fusion/act_nvfp4_quant.py",
+    "vllm/model_executor/layers/fusion/fused_act_quant.py",
+    "vllm/model_executor/layers/fusion/relu2_fp8_quant.py",
+    "vllm/model_executor/layers/quantization/utils/fp8_utils.py"
+  ],
+  "production_hashes_match_prior_f9_validation": {
+    "vllm/model_executor/layers/fusion/act_nvfp4_quant.py": true,
+    "vllm/model_executor/layers/fusion/fused_act_quant.py": true,
+    "vllm/model_executor/layers/fusion/relu2_fp8_quant.py": true,
+    "vllm/model_executor/layers/quantization/utils/fp8_utils.py": true
+  },
+  "model_callsite_changes": false
+}

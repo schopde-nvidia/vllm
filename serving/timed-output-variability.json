@@ -1,0 +1,118 @@
+{
+  "glm": {
+    "decode_c1": {
+      "total": 64,
+      "adjacent_pair_changes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base_repeat_changes_vs_phase1": {
+        "4": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    "decode_c16": {
+      "total": 256,
+      "adjacent_pair_changes": [
+        158,
+        140,
+        157,
+        155
+      ],
+      "base_repeat_changes_vs_phase1": {
+        "4": 147,
+        "6": 164,
+        "7": 159
+      }
+    },
+    "prefill_c1": {
+      "total": 32,
+      "adjacent_pair_changes": [
+        22,
+        22,
+        24,
+        24
+      ],
+      "base_repeat_changes_vs_phase1": {
+        "4": 24,
+        "6": 23,
+        "7": 23
+      }
+    },
+    "prefill_c16": {
+      "total": 64,
+      "adjacent_pair_changes": [
+        48,
+        44,
+        47,
+        49
+      ],
+      "base_repeat_changes_vs_phase1": {
+        "4": 45,
+        "6": 48,
+        "7": 51
+      }
+    }
+  },
+  "deepseek": {
+    "decode_c1": {
+      "total": 64,
+      "adjacent_pair_changes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "base_repeat_changes_vs_phase1": {
+        "4": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    "decode_c16": {
+      "total": 256,
+      "adjacent_pair_changes": [
+        113,
+        119,
+        117,
+        111
+      ],
+      "base_repeat_changes_vs_phase1": {
+        "4": 125,
+        "6": 117,
+        "7": 115
+      }
+    },
+    "prefill_c1": {
+      "total": 32,
+      "adjacent_pair_changes": [
+        19,
+        21,
+        22,
+        23
+      ],
+      "base_repeat_changes_vs_phase1": {
+        "4": 22,
+        "6": 24,
+        "7": 21
+      }
+    },
+    "prefill_c16": {
+      "total": 64,
+      "adjacent_pair_changes": [
+        35,
+        39,
+        38,
+        35
+      ],
+      "base_repeat_changes_vs_phase1": {
+        "4": 38,
+        "6": 39,
+        "7": 36
+      }
+    }
+  }
+}

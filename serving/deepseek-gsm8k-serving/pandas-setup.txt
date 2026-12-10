@@ -1,0 +1,9 @@
+Resolved 4 packages in 219ms
+Downloading pandas (11.0MiB)
+ Downloaded pandas
+Prepared 3 packages in 200ms
+Installed 3 packages in 199ms
+Bytecode compiled 1483 files in 290ms
+ + pandas==3.1.2
+ + python-dateutil==4.0.0
+ + tzdata==2026.6

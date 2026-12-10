@@ -1,0 +1,43 @@
+{
+  "base": "97afeed99bd7c5c999f50e8bb33733d7721dd50f",
+  "candidate": "c6aa11f80da7bea576175b393dcce36e79f7e773",
+  "model": {
+    "model": "deepseek-ai/DeepSeek-V4-Flash-Base",
+    "revision": "8855555deef230a27a21a8d6f294b7b7497759b6",
+    "path": "/experiment/cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4-Flash-Base/snapshots/8855555deef230a27a21a8d6f294b7b7497759b6"
+  },
+  "pilot": false,
+  "common_dependencies": {
+    "60920": {
+      "head": "8bc133229e647bde3a8ba9a742b1f2d6ec6fca3d",
+      "adaptation": "Mechanical scaled-mm kernel class rename for base28197184",
+      "applied_in_both_arms": true
+    }
+  },
+  "pr_commits": {
+    "glm": "b6e8d7b805a06f07a9aef51f75c44d23ee0371bb",
+    "deepseek": "f9d9078f7dfff4dd10d9fe09a423dbf99d2b0429"
+  },
+  "order": [
+    "base",
+    "candidate",
+    "candidate",
+    "base",
+    "candidate",
+    "base",
+    "base",
+    "candidate"
+  ],
+  "workloads": [
+    {
+      "name": "decode",
+      "isl": 256,
+      "osl": 512,
+      "concurrency": 16,
+      "requests": 256,
+      "warmup": 64
+    }
+  ],
+  "analysis": "Four adjacent pairs, two AB and two BA; retain every completed timed trial. Report mean/SD, paired ratios, geometric mean ratio and 95% Student-t CI of log ratios (df=3). No outcome-dependent stopping or exclusion.",
+  "acceptance": "Invalidate the whole attempt on failed requests, missing telemetry, or active hardware/software thermal slowdown during any measured trial."
+}

@@ -1,0 +1,240 @@
+{
+  "deepseek": {
+    "protocol": {
+      "base": "97afeed99bd7c5c999f50e8bb33733d7721dd50f",
+      "candidate": "c6aa11f80da7bea576175b393dcce36e79f7e773",
+      "model": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash-Base",
+        "revision": "8855555deef230a27a21a8d6f294b7b7497759b6",
+        "path": "/experiment/cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4-Flash-Base/snapshots/8855555deef230a27a21a8d6f294b7b7497759b6"
+      },
+      "pilot": false,
+      "common_dependencies": {
+        "60920": {
+          "head": "8bc133229e647bde3a8ba9a742b1f2d6ec6fca3d",
+          "adaptation": "Mechanical scaled-mm kernel class rename for base28197184",
+          "applied_in_both_arms": true
+        }
+      },
+      "pr_commits": {
+        "glm": "b6e8d7b805a06f07a9aef51f75c44d23ee0371bb",
+        "deepseek": "f9d9078f7dfff4dd10d9fe09a423dbf99d2b0429"
+      },
+      "order": [
+        "base",
+        "candidate",
+        "candidate",
+        "base",
+        "candidate",
+        "base",
+        "base",
+        "candidate"
+      ],
+      "workloads": [
+        {
+          "name": "gsm8k",
+          "isl": "variable",
+          "osl": 1024,
+          "concurrency": 16,
+          "requests": 64,
+          "warmup": 16
+        }
+      ],
+      "analysis": "Four adjacent pairs, two AB and two BA; retain every completed timed trial. Report mean/SD, paired ratios, geometric mean ratio and 95% Student-t CI of log ratios (df=3). No outcome-dependent stopping or exclusion.",
+      "acceptance": "Invalidate the whole attempt on failed requests, missing telemetry, or active hardware/software thermal slowdown during any measured trial."
+    },
+    "complete": true,
+    "workloads": [
+      {
+        "workload": {
+          "name": "gsm8k",
+          "isl": "variable",
+          "osl": 1024,
+          "concurrency": 16,
+          "requests": 64,
+          "warmup": 16
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 263.7927746396613,
+            "base_sd": 14.982704530058115,
+            "candidate_mean": 267.65655227570363,
+            "candidate_sd": 3.1672516722187196,
+            "paired_ratios": [
+              0.9944782355803529,
+              1.1231639387481123,
+              0.9824478163383917,
+              0.9705269602799478
+            ],
+            "geometric_ratio": 1.0158717479642827,
+            "ratio_95ci": [
+              0.9121667802905054,
+              1.1313670160004499
+            ],
+            "percent_change": 1.5871747964282708,
+            "percent_change_95ci": [
+              -8.783321970949462,
+              13.136701600044995
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 587.6579532068718,
+            "base_sd": 17.526051312202213,
+            "candidate_mean": 599.9087363816216,
+            "candidate_sd": 11.972412324158094,
+            "paired_ratios": [
+              1.0025747885767153,
+              0.9775724648974504,
+              1.0578603711653263,
+              1.048271277279137
+            ],
+            "geometric_ratio": 1.0210380893567486,
+            "ratio_95ci": [
+              0.9622023939050214,
+              1.0834714053103742
+            ],
+            "percent_change": 2.1038089356748566,
+            "percent_change_95ci": [
+              -3.779760609497863,
+              8.347140531037413
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 50.361961609306924,
+            "base_sd": 1.747884229372609,
+            "candidate_mean": 52.01146074211923,
+            "candidate_sd": 1.043787091968891,
+            "paired_ratios": [
+              1.017733428890108,
+              1.067882837637395,
+              0.99695146290079,
+              1.0512212934706888
+            ],
+            "geometric_ratio": 1.0330740504400053,
+            "ratio_95ci": [
+              0.983274910692672,
+              1.0853953274783505
+            ],
+            "percent_change": 3.307405044000536,
+            "percent_change_95ci": [
+              -1.6725089307327974,
+              8.539532747835064
+            ]
+          },
+          "request_throughput": {
+            "base_mean": 2.786527974986637,
+            "base_sd": 0.35595053218112693,
+            "candidate_mean": 2.8913023886135396,
+            "candidate_sd": 0.047658392712177346,
+            "paired_ratios": [
+              0.990617162079619,
+              1.2845531495728992,
+              0.9931247548288729,
+              0.941843829211397
+            ],
+            "geometric_ratio": 1.0445041203350554,
+            "ratio_95ci": [
+              0.8358380142628604,
+              1.3052635065408806
+            ],
+            "percent_change": 4.450412033505536,
+            "percent_change_95ci": [
+              -16.416198573713952,
+              30.52635065408806
+            ]
+          }
+        }
+      }
+    ],
+    "timed_quality": [
+      {
+        "phase": 1,
+        "variant": "base",
+        "correct": 58,
+        "total": 64,
+        "max_length_hits": 0,
+        "mean_output_tokens": 92.203125,
+        "mean_input_tokens": 634.078125
+      },
+      {
+        "phase": 2,
+        "variant": "candidate",
+        "correct": 58,
+        "total": 64,
+        "max_length_hits": 0,
+        "mean_output_tokens": 92.5625,
+        "mean_input_tokens": 634.078125
+      },
+      {
+        "phase": 3,
+        "variant": "candidate",
+        "correct": 56,
+        "total": 64,
+        "max_length_hits": 0,
+        "mean_output_tokens": 93.625,
+        "mean_input_tokens": 634.078125
+      },
+      {
+        "phase": 4,
+        "variant": "base",
+        "correct": 56,
+        "total": 64,
+        "max_length_hits": 1,
+        "mean_output_tokens": 107.078125,
+        "mean_input_tokens": 634.078125
+      },
+      {
+        "phase": 5,
+        "variant": "candidate",
+        "correct": 58,
+        "total": 64,
+        "max_length_hits": 0,
+        "mean_output_tokens": 90.578125,
+        "mean_input_tokens": 634.078125
+      },
+      {
+        "phase": 6,
+        "variant": "base",
+        "correct": 57,
+        "total": 64,
+        "max_length_hits": 0,
+        "mean_output_tokens": 91.5625,
+        "mean_input_tokens": 634.078125
+      },
+      {
+        "phase": 7,
+        "variant": "base",
+        "correct": 60,
+        "total": 64,
+        "max_length_hits": 0,
+        "mean_output_tokens": 90.8125,
+        "mean_input_tokens": 634.078125
+      },
+      {
+        "phase": 8,
+        "variant": "candidate",
+        "correct": 58,
+        "total": 64,
+        "max_length_hits": 0,
+        "mean_output_tokens": 93.578125,
+        "mean_input_tokens": 634.078125
+      }
+    ],
+    "paired_output_changes": [
+      38,
+      41,
+      39,
+      39
+    ],
+    "dataset": {
+      "purpose": "Independent realistic serving control after synthetic concurrent outputs varied even between unchanged baseline runs. Keep all earlier results.",
+      "task": "First64 GSM8K test questions, first5 training examples, fixed order, greedy, natural EOS/stop, max1024 tokens, C16, warmup first16 questions. Four balanced pairs.",
+      "prompt_file_sha256": "f8e61e5230793a420dbeaf026e54477320c22a591ccc734693df1078c5f06e8c",
+      "dataset_sha256": {
+        "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+        "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+      }
+    }
+  }
+}

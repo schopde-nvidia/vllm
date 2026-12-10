@@ -58,3 +58,15 @@ AI assistance: OpenAI Codex was used for implementation, validation and experime
 ## Follow-up calibration
 
 `tuning/glm-serving-calibration` retains all eight whole-model calibration arms: base, r16w2, r32w2, r8w4, r8w4, r32w2, r16w2, base. The eight-row/four-warp variant has the best candidate mean but is still2.91% below the two baseline endpoints; one of its two trials is positive and the other negative. This calibration does not establish a gain. An independent full four-workload confirmation tests that selected setting. Its C16 prefill warmup now covers64 requests, and results are reported separately. `tuning/glm-rtx-serving-launches` verifies all three settings against the exact reference before timing.
+
+## Longer-output confirmation
+
+DeepSeek's independent256/512,C16 test completes all four balanced pairs. Output throughput changes−1.31% (95%CI−3.78%..+1.23%); TTFT changes+1.54% (+0.75%..+2.35%). This does not establish a serving gain. All raw output and the complete analysis are under`serving/deepseek-long-decode`. Source is unchanged from the initial comparison. Original C1 accuracy and path profiles are explicitly reused, not claimed as newly evaluated here.
+
+`serving/timed-output-variability.json` compares the concurrent synthetic responses by input order (the client uses `asyncio.gather`). For C16 decode, GLM changes140–158/256 responses across before/after pairs and147–164 across unchanged-base repeats; DeepSeek changes111–119 and115–125 respectively. C1 decode responses match across all eight phases for both models. This documents workload variation; it neither proves the regression is noise nor excludes any completed measurement. A separately specified fixed-order GSM8K serving control is in progress.
+
+## Realistic serving control
+
+DeepSeek's fixed-order64-question,5-shot GSM8K C16 serving control completes four balanced pairs with natural stopping and max1024 tokens. Mean input length is634.08 tokens. Output throughput changes+1.59% (95%CI−8.78%..+13.14%); request throughput changes+4.45% (−16.42%..+30.53%). Neither establishes a serving gain. Base scores are58,56,57,60/64; candidate58,56,58,58/64. One baseline response hits the token cap and is retained. No completed trial is excluded.
+
+The first warmup attempt fails before sending measured requests because the optional custom-dataset reader needs pandas. That setup failure is retained under`serving/deepseek-gsm8k-serving/history-client-initial`. The full protocol restarts after client preflight. Pandas3.1.2,python-dateutil4.0.0 andtzdata2026.6 are added; the before/after package lists confirm every pre-existing package version is unchanged. All raw outputs, per-phase quality, package records and analysis are under`serving/deepseek-gsm8k-serving`.

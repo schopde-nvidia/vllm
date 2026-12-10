@@ -1,0 +1,129 @@
+{
+  "deepseek": {
+    "protocol": {
+      "base": "97afeed99bd7c5c999f50e8bb33733d7721dd50f",
+      "candidate": "c6aa11f80da7bea576175b393dcce36e79f7e773",
+      "model": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash-Base",
+        "revision": "8855555deef230a27a21a8d6f294b7b7497759b6",
+        "path": "/experiment/cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4-Flash-Base/snapshots/8855555deef230a27a21a8d6f294b7b7497759b6"
+      },
+      "pilot": false,
+      "common_dependencies": {
+        "60920": {
+          "head": "8bc133229e647bde3a8ba9a742b1f2d6ec6fca3d",
+          "adaptation": "Mechanical scaled-mm kernel class rename for base28197184",
+          "applied_in_both_arms": true
+        }
+      },
+      "pr_commits": {
+        "glm": "b6e8d7b805a06f07a9aef51f75c44d23ee0371bb",
+        "deepseek": "f9d9078f7dfff4dd10d9fe09a423dbf99d2b0429"
+      },
+      "order": [
+        "base",
+        "candidate",
+        "candidate",
+        "base",
+        "candidate",
+        "base",
+        "base",
+        "candidate"
+      ],
+      "workloads": [
+        {
+          "name": "decode",
+          "isl": 256,
+          "osl": 512,
+          "concurrency": 16,
+          "requests": 256,
+          "warmup": 64
+        }
+      ],
+      "analysis": "Four adjacent pairs, two AB and two BA; retain every completed timed trial. Report mean/SD, paired ratios, geometric mean ratio and 95% Student-t CI of log ratios (df=3). No outcome-dependent stopping or exclusion.",
+      "acceptance": "Invalidate the whole attempt on failed requests, missing telemetry, or active hardware/software thermal slowdown during any measured trial."
+    },
+    "complete": true,
+    "workloads": [
+      {
+        "workload": {
+          "name": "decode",
+          "isl": 256,
+          "osl": 512,
+          "concurrency": 16,
+          "requests": 256,
+          "warmup": 64
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 707.7775371418688,
+            "base_sd": 16.32235410660678,
+            "candidate_mean": 698.4683277126583,
+            "candidate_sd": 12.671807347236664,
+            "paired_ratios": [
+              0.9683395858465258,
+              1.0062849485422467,
+              0.9901753286137203,
+              0.9832741232229043
+            ],
+            "geometric_ratio": 0.9869243028866991,
+            "ratio_95ci": [
+              0.9621888806202599,
+              1.0122956097772722
+            ],
+            "percent_change": -1.3075697113300895,
+            "percent_change_95ci": [
+              -3.781111937974011,
+              1.229560977727224
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 807.8013890253715,
+            "base_sd": 6.382832536869177,
+            "candidate_mean": 820.279009175465,
+            "candidate_sd": 8.11517348607355,
+            "paired_ratios": [
+              1.0095887286942604,
+              1.0217683746920423,
+              1.0160180900966398,
+              1.0143940955908102
+            ],
+            "geometric_ratio": 1.0154330060221393,
+            "ratio_95ci": [
+              1.0074731285517189,
+              1.0234557731593394
+            ],
+            "percent_change": 1.5433006022139346,
+            "percent_change_95ci": [
+              0.7473128551718923,
+              2.3455773159339457
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 21.076229598427517,
+            "base_sd": 0.5150139514968582,
+            "candidate_mean": 21.35020045074566,
+            "candidate_sd": 0.3972925787325497,
+            "paired_ratios": [
+              1.0344607836452675,
+              0.9917065400589629,
+              1.0094590156957253,
+              1.0172073500657077
+            ],
+            "geometric_ratio": 1.013091909997974,
+            "ratio_95ci": [
+              0.9852481770647228,
+              1.0417225243299486
+            ],
+            "percent_change": 1.3091909997974116,
+            "percent_change_95ci": [
+              -1.4751822935277195,
+              4.172252432994869
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

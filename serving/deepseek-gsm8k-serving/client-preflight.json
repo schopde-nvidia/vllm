@@ -1,0 +1,10 @@
+{
+  "pandas": "3.1.2",
+  "prompts": 64,
+  "existing_packages_unchanged": true,
+  "new_packages": {
+    "pandas": "3.1.2",
+    "python-dateutil": "4.0.0",
+    "tzdata": "2026.6"
+  }
+}

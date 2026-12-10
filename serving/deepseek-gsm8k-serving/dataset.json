@@ -1,0 +1,9 @@
+{
+  "purpose": "Independent realistic serving control after synthetic concurrent outputs varied even between unchanged baseline runs. Keep all earlier results.",
+  "task": "First64 GSM8K test questions, first5 training examples, fixed order, greedy, natural EOS/stop, max1024 tokens, C16, warmup first16 questions. Four balanced pairs.",
+  "prompt_file_sha256": "f8e61e5230793a420dbeaf026e54477320c22a591ccc734693df1078c5f06e8c",
+  "dataset_sha256": {
+    "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+  }
+}
