@@ -102,7 +102,10 @@ def test_silu_and_mul(
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.skipif(not current_platform.is_cuda(), reason="CUDA block-FP8 consumer")
+@pytest.mark.skipif(
+    not current_platform.is_cuda() or not current_platform.has_device_capability(90),
+    reason="CUDA SM90+ block-FP8 consumer",
+)
 @pytest.mark.parametrize("tokens", [1, 17, 129])
 @pytest.mark.parametrize("block_fp8", [False, True])
 @torch.inference_mode()
