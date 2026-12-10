@@ -150,6 +150,16 @@ def test_clamped_swiglu_manual_quant_consumer(
                 linear.quant_method.process_weights_after_loading(linear)
         x = torch.randn(tokens, 256, generator=generator) * 64
         gate_up, _ = mlp.gate_up_proj(x)
+        expected_mlp, _ = mlp.down_proj(mlp.act_fn(gate_up))
+        inputs = []
+        with mlp.down_proj.register_forward_pre_hook(
+            lambda module, args: inputs.append(args[0])
+        ):
+            actual_mlp = mlp(x)
+        assert isinstance(inputs[0], QuantizedActivation) == (
+            block_fp8 and cuda_activation
+        )
+        torch.testing.assert_close(actual_mlp, expected_mlp, atol=0, rtol=0)
         activation = SiluAndMulWithClamp(
             10.1, alpha=1.702, beta=1.0, compile_native=False
         )
