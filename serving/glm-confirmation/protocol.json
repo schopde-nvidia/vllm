@@ -1,0 +1,56 @@
+{
+  "base": "28197184769bbabedfc1502ec9f0c7b792de83c3",
+  "candidate": "13b4f8055194c6a40c0e697dfd0b6d16cf1b6942",
+  "model": {
+    "model": "zai-org/GLM-5.3-Flash",
+    "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+    "path": "/experiment/cache/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
+  },
+  "pilot": false,
+  "order": [
+    "base",
+    "candidate",
+    "candidate",
+    "base",
+    "candidate",
+    "base",
+    "base",
+    "candidate"
+  ],
+  "workloads": [
+    {
+      "name": "decode",
+      "isl": 256,
+      "osl": 128,
+      "concurrency": 1,
+      "requests": 64,
+      "warmup": 8
+    },
+    {
+      "name": "decode",
+      "isl": 256,
+      "osl": 128,
+      "concurrency": 16,
+      "requests": 256,
+      "warmup": 32
+    },
+    {
+      "name": "prefill",
+      "isl": 8192,
+      "osl": 16,
+      "concurrency": 1,
+      "requests": 32,
+      "warmup": 4
+    },
+    {
+      "name": "prefill",
+      "isl": 8192,
+      "osl": 16,
+      "concurrency": 16,
+      "requests": 64,
+      "warmup": 64
+    }
+  ],
+  "analysis": "Four adjacent pairs, two AB and two BA; retain every completed timed trial. Report mean/SD, paired ratios, geometric mean ratio and 95% Student-t CI of log ratios (df=3). No outcome-dependent stopping or exclusion.",
+  "acceptance": "Invalidate the whole attempt on failed requests, missing telemetry, or active hardware/software thermal slowdown during any measured trial."
+}

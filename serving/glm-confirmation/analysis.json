@@ -1,0 +1,454 @@
+{
+  "glm": {
+    "protocol": {
+      "base": "28197184769bbabedfc1502ec9f0c7b792de83c3",
+      "candidate": "13b4f8055194c6a40c0e697dfd0b6d16cf1b6942",
+      "model": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "path": "/experiment/cache/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
+      },
+      "pilot": false,
+      "order": [
+        "base",
+        "candidate",
+        "candidate",
+        "base",
+        "candidate",
+        "base",
+        "base",
+        "candidate"
+      ],
+      "workloads": [
+        {
+          "name": "decode",
+          "isl": 256,
+          "osl": 128,
+          "concurrency": 1,
+          "requests": 64,
+          "warmup": 8
+        },
+        {
+          "name": "decode",
+          "isl": 256,
+          "osl": 128,
+          "concurrency": 16,
+          "requests": 256,
+          "warmup": 32
+        },
+        {
+          "name": "prefill",
+          "isl": 8192,
+          "osl": 16,
+          "concurrency": 1,
+          "requests": 32,
+          "warmup": 4
+        },
+        {
+          "name": "prefill",
+          "isl": 8192,
+          "osl": 16,
+          "concurrency": 16,
+          "requests": 64,
+          "warmup": 64
+        }
+      ],
+      "analysis": "Four adjacent pairs, two AB and two BA; retain every completed timed trial. Report mean/SD, paired ratios, geometric mean ratio and 95% Student-t CI of log ratios (df=3). No outcome-dependent stopping or exclusion.",
+      "acceptance": "Invalidate the whole attempt on failed requests, missing telemetry, or active hardware/software thermal slowdown during any measured trial."
+    },
+    "complete": true,
+    "workloads": [
+      {
+        "workload": {
+          "name": "decode",
+          "isl": 256,
+          "osl": 128,
+          "concurrency": 1,
+          "requests": 64,
+          "warmup": 8
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 94.27860018611608,
+            "base_sd": 0.5822511797547616,
+            "candidate_mean": 93.62245271594495,
+            "candidate_sd": 0.8770610951027131,
+            "paired_ratios": [
+              1.0025566877059195,
+              0.9878025248728548,
+              1.0079368479232995,
+              0.9741430933465464
+            ],
+            "geometric_ratio": 0.9930218099053947,
+            "ratio_95ci": [
+              0.9690122705632874,
+              1.0176262415898714
+            ],
+            "percent_change": -0.6978190094605352,
+            "percent_change_95ci": [
+              -3.0987729436712597,
+              1.762624158987141
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 267.0815664823749,
+            "base_sd": 10.988563405650906,
+            "candidate_mean": 262.2889782360289,
+            "candidate_sd": 7.467901676518167,
+            "paired_ratios": [
+              0.9568651576236679,
+              1.0051743990064237,
+              0.9224059317217822,
+              1.0497975866147724
+            ],
+            "geometric_ratio": 0.9823809998836969,
+            "ratio_95ci": [
+              0.8978490702659693,
+              1.0748715579185366
+            ],
+            "percent_change": -1.761900011630314,
+            "percent_change_95ci": [
+              -10.215092973403072,
+              7.487155791853656
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 8.585750384432814,
+            "base_sd": 0.0276171814586342,
+            "candidate_mean": 8.698794301380985,
+            "candidate_sd": 0.07435379479440701,
+            "paired_ratios": [
+              1.0078609432830345,
+              1.014111074002743,
+              1.009486656050691,
+              1.0211644297206357
+            ],
+            "geometric_ratio": 1.0131426555941605,
+            "ratio_95ci": [
+              1.0037176619642854,
+              1.0226561507103493
+            ],
+            "percent_change": 1.3142655594160406,
+            "percent_change_95ci": [
+              0.37176619642853176,
+              2.265615071034923
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "decode",
+          "isl": 256,
+          "osl": 128,
+          "concurrency": 16,
+          "requests": 256,
+          "warmup": 32
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 507.8258835809408,
+            "base_sd": 25.167971473483874,
+            "candidate_mean": 500.77417628058555,
+            "candidate_sd": 17.059223214807215,
+            "paired_ratios": [
+              0.9721958324210289,
+              0.9757773276833858,
+              1.0590984822862477,
+              0.9429284572852813
+            ],
+            "geometric_ratio": 0.9865745126555361,
+            "ratio_95ci": [
+              0.9115311107658479,
+              1.0677959945917141
+            ],
+            "percent_change": -1.3425487344463938,
+            "percent_change_95ci": [
+              -8.846888923415207,
+              6.7795994591714095
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 840.5291485014459,
+            "base_sd": 22.43673874554519,
+            "candidate_mean": 867.1123046865432,
+            "candidate_sd": 14.460118060669384,
+            "paired_ratios": [
+              1.0301505793661132,
+              1.029561500885301,
+              0.9890742843660654,
+              1.0804297476329903
+            ],
+            "geometric_ratio": 1.0317978350193202,
+            "ratio_95ci": [
+              0.9741473497308193,
+              1.0928601023702762
+            ],
+            "percent_change": 3.179783501932027,
+            "percent_change_95ci": [
+              -2.5852650269180697,
+              9.28601023702762
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 25.185204626594228,
+            "base_sd": 1.3734306571630668,
+            "candidate_mean": 25.3940000346757,
+            "candidate_sd": 1.0427198429029199,
+            "paired_ratios": [
+              1.0281916796127542,
+              1.0235586758489714,
+              0.9327012572503863,
+              1.055117822811616
+            ],
+            "geometric_ratio": 1.0088058396190678,
+            "ratio_95ci": [
+              0.9257782613333653,
+              1.0992796704729175
+            ],
+            "percent_change": 0.8805839619067757,
+            "percent_change_95ci": [
+              -7.422173866663476,
+              9.927967047291752
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "prefill",
+          "isl": 8192,
+          "osl": 16,
+          "concurrency": 1,
+          "requests": 32,
+          "warmup": 4
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 10.764074410115905,
+            "base_sd": 0.10635844559131327,
+            "candidate_mean": 10.807567110641497,
+            "candidate_sd": 0.05137401436362429,
+            "paired_ratios": [
+              1.0069165363269854,
+              1.0000542890501931,
+              1.009905656559009,
+              0.9994385072730579
+            ],
+            "geometric_ratio": 1.0040688255627066,
+            "ratio_95ci": [
+              0.9959017127027964,
+              1.012302914642876
+            ],
+            "percent_change": 0.40688255627065495,
+            "percent_change_95ci": [
+              -0.4098287297203583,
+              1.2302914642875895
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 1356.1688232912275,
+            "base_sd": 12.536234845318319,
+            "candidate_mean": 1349.0430970559828,
+            "candidate_sd": 2.8484606621894377,
+            "paired_ratios": [
+              0.9895466982080389,
+              1.0006439326412773,
+              0.9876223912426676,
+              1.0013691727822547
+            ],
+            "geometric_ratio": 0.9947758911247164,
+            "ratio_95ci": [
+              0.9833510391440433,
+              1.0063334802842652
+            ],
+            "percent_change": -0.5224108875283566,
+            "percent_change_95ci": [
+              -1.6648960855956723,
+              0.6333480284265108
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 8.665865195022587,
+            "base_sd": 0.14852785083568126,
+            "candidate_mean": 8.736415419358915,
+            "candidate_sd": 0.2879024088560529,
+            "paired_ratios": [
+              1.030736329263098,
+              0.9925274634529823,
+              1.0166238898505902,
+              0.9920137786990002
+            ],
+            "geometric_ratio": 1.0078410254180372,
+            "ratio_95ci": [
+              0.9780755442609235,
+              1.0385123505804663
+            ],
+            "percent_change": 0.7841025418037167,
+            "percent_change_95ci": [
+              -2.192445573907648,
+              3.851235058046635
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "prefill",
+          "isl": 8192,
+          "osl": 16,
+          "concurrency": 16,
+          "requests": 64,
+          "warmup": 64
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 12.348045997630896,
+            "base_sd": 0.0021128627034062747,
+            "candidate_mean": 12.34493804934308,
+            "candidate_sd": 0.0029668838760494873,
+            "paired_ratios": [
+              0.9995677474330671,
+              0.9996335155613622,
+              0.9998261482800401,
+              0.99996581339025
+            ],
+            "geometric_ratio": 0.9997482937699491,
+            "ratio_95ci": [
+              0.9994590657713888,
+              1.0000376054666198
+            ],
+            "percent_change": -0.02517062300508307,
+            "percent_change_95ci": [
+              -0.05409342286111966,
+              0.0037605466619859158
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 11117.976604640717,
+            "base_sd": 0.899935210027551,
+            "candidate_mean": 11121.573748103401,
+            "candidate_sd": 2.059100876190115,
+            "paired_ratios": [
+              1.0004947218313038,
+              1.0003246534837809,
+              1.0004203924167299,
+              1.0000544181888027
+            ],
+            "geometric_ratio": 1.0003235325945914,
+            "ratio_95ci": [
+              1.0000173293395482,
+              1.0006298296084433
+            ],
+            "percent_change": 0.032353259459139395,
+            "percent_change_95ci": [
+              0.0017329339548186526,
+              0.06298296084432221
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 599.6371393722559,
+            "base_sd": 0.11060040998710459,
+            "candidate_mean": 599.787520713168,
+            "candidate_sd": 0.15237889051668754,
+            "paired_ratios": [
+              1.000435160695301,
+              1.0004190776992503,
+              1.0001423629273185,
+              1.000006568654678
+            ],
+            "geometric_ratio": 1.000250775783702,
+            "ratio_95ci": [
+              0.9999148885846226,
+              1.0005867758125953
+            ],
+            "percent_change": 0.025077578370213544,
+            "percent_change_95ci": [
+              -0.008511141537740921,
+              0.05867758125952907
+            ]
+          }
+        }
+      }
+    ],
+    "accuracy": {
+      "total": 64,
+      "base_correct": 56,
+      "candidate_correct": 56,
+      "exact_output_changes": [],
+      "finish_reason_changes": [],
+      "base_truncated": 0,
+      "candidate_truncated": 0
+    },
+    "profiles": {
+      "base": {
+        "trace": "dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1796934678176978709.pt.trace.json.gz",
+        "total_kernel_launches": 3472,
+        "relevant": {
+          "_clamp_work_kv_end": {
+            "count": 2,
+            "total_us": 3.52
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 90,
+            "total_us": 363.12199999999996
+          },
+          "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)": {
+            "count": 174,
+            "total_us": 614.6840000000005
+          },
+          "_fwht_quant_kernel": {
+            "count": 22,
+            "total_us": 149.921
+          },
+          "triton_poi_fused_mul_unsqueeze_0": {
+            "count": 22,
+            "total_us": 27.4
+          },
+          "void at::native::vectorized_elementwise_kernel<2, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>)": {
+            "count": 11,
+            "total_us": 16.121
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 168,
+            "total_us": 662.7629999999995
+          }
+        }
+      },
+      "candidate": {
+        "trace": "dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1796935370693404257.pt.trace.json.gz",
+        "total_kernel_launches": 3450,
+        "relevant": {
+          "_clamp_work_kv_end": {
+            "count": 2,
+            "total_us": 3.64
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 90,
+            "total_us": 359.20099999999996
+          },
+          "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)": {
+            "count": 174,
+            "total_us": 606.9270000000001
+          },
+          "_fwht_quant_kernel": {
+            "count": 22,
+            "total_us": 115.443
+          },
+          "void at::native::vectorized_elementwise_kernel<2, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>)": {
+            "count": 11,
+            "total_us": 15.879999999999997
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 168,
+            "total_us": 653.6850000000001
+          }
+        }
+      }
+    }
+  }
+}

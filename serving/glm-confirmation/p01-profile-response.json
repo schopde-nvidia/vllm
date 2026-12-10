@@ -1,0 +1,31 @@
+{
+  "id": "cmpl-a3277cc051179cca",
+  "object": "text_completion",
+  "created": 1796934674,
+  "model": "fusion-model",
+  "choices": [
+    {
+      "index": 0,
+      "text": "1.",
+      "logprobs": null,
+      "finish_reason": "length",
+      "stop_reason": null,
+      "token_ids": null,
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.35.0rc1.dev499+gf07ca0633-tp4-d5239f76",
+  "usage": {
+    "prompt_tokens": 450,
+    "total_tokens": 452,
+    "completion_tokens": 2,
+    "completion_tokens_details": null
+  },
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+}
