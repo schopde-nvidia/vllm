@@ -561,7 +561,7 @@ def silu_mul_per_token_group_quant_fp8_colmajor(
     if M == 0:
         return output, output_scales
 
-    BLOCK_M = 8
+    BLOCK_M = 4 if quantize_like_native else 8
     BLOCK_N = GROUP_SIZE
 
     # Using the default value (240.0) from pytorch will cause accuracy
