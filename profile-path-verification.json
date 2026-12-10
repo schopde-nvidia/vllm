@@ -1,0 +1,148 @@
+{
+  "glm": {
+    "accuracy": {
+      "total": 64,
+      "base_correct": 56,
+      "candidate_correct": 56,
+      "exact_output_changes": [],
+      "finish_reason_changes": [],
+      "base_truncated": 0,
+      "candidate_truncated": 0
+    },
+    "profiles": {
+      "base": {
+        "trace": "dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1796926542387283795.pt.trace.json.gz",
+        "total_kernel_launches": 3472,
+        "relevant": {
+          "_clamp_work_kv_end": {
+            "count": 2,
+            "total_us": 3.6
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 90,
+            "total_us": 358.922
+          },
+          "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)": {
+            "count": 174,
+            "total_us": 610.6080000000001
+          },
+          "_fwht_quant_kernel": {
+            "count": 22,
+            "total_us": 149.88200000000003
+          },
+          "triton_poi_fused_mul_unsqueeze_0": {
+            "count": 22,
+            "total_us": 26.88
+          },
+          "void at::native::vectorized_elementwise_kernel<2, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>)": {
+            "count": 11,
+            "total_us": 16.16
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 168,
+            "total_us": 652.4869999999997
+          }
+        }
+      },
+      "candidate": {
+        "trace": "dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1796927197550155252.pt.trace.json.gz",
+        "total_kernel_launches": 3450,
+        "relevant": {
+          "_clamp_work_kv_end": {
+            "count": 2,
+            "total_us": 3.48
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 90,
+            "total_us": 358.482
+          },
+          "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)": {
+            "count": 174,
+            "total_us": 604.325
+          },
+          "_fwht_quant_kernel": {
+            "count": 22,
+            "total_us": 107.48100000000001
+          },
+          "void at::native::vectorized_elementwise_kernel<2, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>)": {
+            "count": 11,
+            "total_us": 15.879999999999999
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 168,
+            "total_us": 657.1640000000001
+          }
+        }
+      }
+    }
+  },
+  "deepseek": {
+    "accuracy": {
+      "total": 64,
+      "base_correct": 59,
+      "candidate_correct": 59,
+      "exact_output_changes": [],
+      "finish_reason_changes": [],
+      "base_truncated": 0,
+      "candidate_truncated": 0
+    },
+    "profiles": {
+      "base": {
+        "trace": "dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1796928238117519653.pt.trace.json.gz",
+        "total_kernel_launches": 3961,
+        "relevant": {
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>)": {
+            "count": 10,
+            "total_us": 11.479999999999999
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 215,
+            "total_us": 866.2579999999996
+          },
+          "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)": {
+            "count": 172,
+            "total_us": 555.649
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 172,
+            "total_us": 628.1700000000002
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 236,
+            "total_us": 569.6009999999997
+          }
+        }
+      },
+      "candidate": {
+        "trace": "dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1796928852971541730.pt.trace.json.gz",
+        "total_kernel_launches": 3875,
+        "relevant": {
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>)": {
+            "count": 10,
+            "total_us": 11.56
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 172,
+            "total_us": 762.005
+          },
+          "_silu_mul_per_token_group_quant_fp8_colmajor": {
+            "count": 86,
+            "total_us": 232.96299999999994
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 172,
+            "total_us": 625.1290000000001
+          },
+          "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)": {
+            "count": 86,
+            "total_us": 346.3999999999999
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 193,
+            "total_us": 463.6089999999998
+          }
+        }
+      }
+    }
+  }
+}

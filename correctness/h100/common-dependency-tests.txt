@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /experiment/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+CPUs: cpu_count 128, usable 128, cgroup quota None, torch threads 4
+rootdir: /experiment/source-base/tests/quantization
+configfile: ../../../../dev/null
+plugins: anyio-4.16.0, hypothesis-6.170.40
+collecting ... collected 58 items / 55 deselected / 3 selected
+
+tests/quantization/test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto] PASSED [ 33%]
+tests/quantization/test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[marlin] PASSED [ 66%]
+tests/quantization/test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[triton] PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/quantization/test_fp8.py:152
+  /experiment/source-base/tests/quantization/test_fp8.py:152: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_fp8.py:974
+  /experiment/source-base/tests/quantization/test_fp8.py:974: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto]
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto]
+test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto]
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto]
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto]
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto]
+test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto]
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+test_fp8.py::test_fp8_block_bmm_projects_under_linear_backend[auto]
+  /usr/local/lib/python3.14/dist-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 3 passed, 55 deselected, 10 warnings in 20.00s ================

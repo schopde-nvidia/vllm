@@ -1,0 +1,457 @@
+{
+  "deepseek": {
+    "protocol": {
+      "base": "97afeed99bd7c5c999f50e8bb33733d7721dd50f",
+      "candidate": "c6aa11f80da7bea576175b393dcce36e79f7e773",
+      "model": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash-Base",
+        "revision": "8855555deef230a27a21a8d6f294b7b7497759b6",
+        "path": "/experiment/cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4-Flash-Base/snapshots/8855555deef230a27a21a8d6f294b7b7497759b6"
+      },
+      "pilot": false,
+      "common_dependencies": {
+        "60920": {
+          "head": "8bc133229e647bde3a8ba9a742b1f2d6ec6fca3d",
+          "adaptation": "Mechanical scaled-mm kernel class rename for base28197184",
+          "applied_in_both_arms": true
+        }
+      },
+      "pr_commits": {
+        "glm": "b6e8d7b805a06f07a9aef51f75c44d23ee0371bb",
+        "deepseek": "f9d9078f7dfff4dd10d9fe09a423dbf99d2b0429"
+      },
+      "order": [
+        "base",
+        "candidate",
+        "candidate",
+        "base",
+        "candidate",
+        "base",
+        "base",
+        "candidate"
+      ],
+      "workloads": [
+        {
+          "name": "decode",
+          "isl": 256,
+          "osl": 128,
+          "concurrency": 1,
+          "requests": 64,
+          "warmup": 8
+        },
+        {
+          "name": "decode",
+          "isl": 256,
+          "osl": 128,
+          "concurrency": 16,
+          "requests": 256,
+          "warmup": 32
+        },
+        {
+          "name": "prefill",
+          "isl": 8192,
+          "osl": 16,
+          "concurrency": 1,
+          "requests": 32,
+          "warmup": 4
+        },
+        {
+          "name": "prefill",
+          "isl": 8192,
+          "osl": 16,
+          "concurrency": 16,
+          "requests": 64,
+          "warmup": 16
+        }
+      ],
+      "analysis": "Four adjacent pairs, two AB and two BA; retain every completed timed trial. Report mean/SD, paired ratios, geometric mean ratio and 95% Student-t CI of log ratios (df=3). No outcome-dependent stopping or exclusion.",
+      "acceptance": "Invalidate the whole attempt on failed requests, missing telemetry, or active hardware/software thermal slowdown during any measured trial."
+    },
+    "complete": true,
+    "workloads": [
+      {
+        "workload": {
+          "name": "decode",
+          "isl": 256,
+          "osl": 128,
+          "concurrency": 1,
+          "requests": 64,
+          "warmup": 8
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 84.52934752872784,
+            "base_sd": 0.8282411645440656,
+            "candidate_mean": 84.17389815819905,
+            "candidate_sd": 0.32047046414433167,
+            "paired_ratios": [
+              0.9860416627731743,
+              0.9998811245965163,
+              1.0007328283501924,
+              0.9967142943558608
+            ],
+            "geometric_ratio": 0.9958252115410648,
+            "ratio_95ci": [
+              0.9850987582923572,
+              1.0066684620127193
+            ],
+            "percent_change": -0.41747884589351447,
+            "percent_change_95ci": [
+              -1.4901241707642894,
+              0.6668462012719226
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 301.3424917971861,
+            "base_sd": 14.28935573611851,
+            "candidate_mean": 310.0380975411099,
+            "candidate_sd": 1.8344585756470309,
+            "paired_ratios": [
+              1.0751558786984505,
+              0.9818270352222543,
+              1.0034191419896012,
+              1.0613892179172688
+            ],
+            "geometric_ratio": 1.0297122240137402,
+            "ratio_95ci": [
+              0.9605967071677834,
+              1.1038006442990271
+            ],
+            "percent_change": 2.971222401374028,
+            "percent_change_95ci": [
+              -3.940329283221655,
+              10.38006442990271
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 9.549584219096536,
+            "base_sd": 0.0742958673218051,
+            "candidate_mean": 9.530570499303243,
+            "candidate_sd": 0.045597067665638105,
+            "paired_ratios": [
+              0.9996789558829853,
+              1.0048545745538229,
+              0.9981615931257005,
+              0.9894582391893089
+            ],
+            "geometric_ratio": 0.9980229359312108,
+            "ratio_95ci": [
+              0.9878818938872529,
+              1.00826808023109
+            ],
+            "percent_change": -0.1977064068789148,
+            "percent_change_95ci": [
+              -1.2118106112747118,
+              0.8268080231089976
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "decode",
+          "isl": 256,
+          "osl": 128,
+          "concurrency": 16,
+          "requests": 256,
+          "warmup": 32
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 583.8660486786141,
+            "base_sd": 9.270445431416835,
+            "candidate_mean": 589.0554233178927,
+            "candidate_sd": 10.115793879792214,
+            "paired_ratios": [
+              1.0191192182138789,
+              0.9998195881028676,
+              1.0112922621171438,
+              1.0053587704703493
+            ],
+            "geometric_ratio": 1.008872065111682,
+            "ratio_95ci": [
+              0.9958080064793737,
+              1.0221075118296836
+            ],
+            "percent_change": 0.8872065111682087,
+            "percent_change_95ci": [
+              -0.4191993520626234,
+              2.2107511829683535
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 806.3621484134273,
+            "base_sd": 5.408029694471283,
+            "candidate_mean": 823.9984848992208,
+            "candidate_sd": 6.27438863671384,
+            "paired_ratios": [
+              1.0143819664795137,
+              1.024695890293458,
+              1.0287958519297475,
+              1.0196497328249619
+            ],
+            "geometric_ratio": 1.0218665477107394,
+            "ratio_95ci": [
+              1.0119761889069312,
+              1.0318535680747112
+            ],
+            "percent_change": 2.186654771073938,
+            "percent_change_95ci": [
+              1.197618890693116,
+              3.1853568074711105
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 21.265993146111516,
+            "base_sd": 0.40415505391607714,
+            "candidate_mean": 20.88511531069809,
+            "candidate_sd": 0.4547311835518074,
+            "paired_ratios": [
+              0.9715078281730617,
+              0.9928692656672384,
+              0.9766704470061416,
+              0.9872854214294896
+            ],
+            "geometric_ratio": 0.9820470278884468,
+            "ratio_95ci": [
+              0.9666733699479492,
+              0.9976651834698426
+            ],
+            "percent_change": -1.7952972111553274,
+            "percent_change_95ci": [
+              -3.332663005205083,
+              -0.23348165301574786
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "prefill",
+          "isl": 8192,
+          "osl": 16,
+          "concurrency": 1,
+          "requests": 32,
+          "warmup": 4
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 11.384461570605769,
+            "base_sd": 0.08231258691905807,
+            "candidate_mean": 11.450703501235244,
+            "candidate_sd": 0.16023082756021986,
+            "paired_ratios": [
+              0.9980687740688591,
+              1.0227228781692392,
+              1.0066063140596808,
+              0.995879913461076
+            ],
+            "geometric_ratio": 1.0057644147431428,
+            "ratio_95ci": [
+              0.9866369734737378,
+              1.025262670222182
+            ],
+            "percent_change": 0.5764414743142848,
+            "percent_change_95ci": [
+              -1.3363026526262238,
+              2.5262670222182133
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 1261.2722129961185,
+            "base_sd": 10.295623524136111,
+            "candidate_mean": 1254.1465676586085,
+            "candidate_sd": 20.24533534287296,
+            "paired_ratios": [
+              1.003121389585774,
+              0.9743542738579926,
+              0.9928916228551827,
+              1.0070692453020431
+            ],
+            "geometric_ratio": 0.9942781402651373,
+            "ratio_95ci": [
+              0.9711995931235032,
+              1.0179051012878517
+            ],
+            "percent_change": -0.5721859734862748,
+            "percent_change_95ci": [
+              -2.8800406876496707,
+              1.7905101287851672
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 9.5890677558297,
+            "base_sd": 0.08260332255508039,
+            "candidate_mean": 9.53267687218613,
+            "candidate_sd": 0.07711715723960899,
+            "paired_ratios": [
+              0.9920118490956518,
+              1.0080543436107332,
+              0.9978776505109247,
+              0.9787723201601806
+            ],
+            "geometric_ratio": 0.9941225952571775,
+            "ratio_95ci": [
+              0.9748400590918853,
+              1.013786543939834
+            ],
+            "percent_change": -0.5877404742822528,
+            "percent_change_95ci": [
+              -2.515994090811474,
+              1.3786543939833984
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "prefill",
+          "isl": 8192,
+          "osl": 16,
+          "concurrency": 16,
+          "requests": 64,
+          "warmup": 16
+        },
+        "trials_present": 8,
+        "metrics": {
+          "output_throughput": {
+            "base_mean": 12.861475952041628,
+            "base_sd": 0.4114295479900485,
+            "candidate_mean": 12.695279564831388,
+            "candidate_sd": 0.2565837228126273,
+            "paired_ratios": [
+              0.9562152674239881,
+              1.0447518264605904,
+              0.9658667682136415,
+              0.9847287247197668
+            ],
+            "geometric_ratio": 0.9873034640416317,
+            "ratio_95ci": [
+              0.9269698625587779,
+              1.0515639930492313
+            ],
+            "percent_change": -1.269653595836825,
+            "percent_change_95ci": [
+              -7.303013744122215,
+              5.156399304923139
+            ]
+          },
+          "mean_ttft_ms": {
+            "base_mean": 10657.036877744758,
+            "base_sd": 335.5027250413024,
+            "candidate_mean": 10794.262715127843,
+            "candidate_sd": 216.83749422340296,
+            "paired_ratios": [
+              1.0468184821972615,
+              0.956410984111564,
+              1.0370090244455845,
+              1.0146426497753607
+            ],
+            "geometric_ratio": 1.0131013559026791,
+            "ratio_95ci": [
+              0.9497888463790911,
+              1.080634249648988
+            ],
+            "percent_change": 1.310135590267921,
+            "percent_change_95ci": [
+              -5.02111536209089,
+              8.063424964898804
+            ]
+          },
+          "mean_tpot_ms": {
+            "base_mean": 575.928733566252,
+            "base_sd": 17.690788346854017,
+            "candidate_mean": 583.4444215401163,
+            "candidate_sd": 11.578877501095615,
+            "paired_ratios": [
+              1.0452436733210781,
+              0.9592579102707302,
+              1.0352713342996898,
+              1.0154953216952594
+            ],
+            "geometric_ratio": 1.013260850697234,
+            "ratio_95ci": [
+              0.9531461371357725,
+              1.0771669857897486
+            ],
+            "percent_change": 1.326085069723406,
+            "percent_change_95ci": [
+              -4.6853862864227525,
+              7.7166985789748646
+            ]
+          }
+        }
+      }
+    ],
+    "accuracy": {
+      "total": 64,
+      "base_correct": 59,
+      "candidate_correct": 59,
+      "exact_output_changes": [],
+      "finish_reason_changes": [],
+      "base_truncated": 0,
+      "candidate_truncated": 0
+    },
+    "profiles": {
+      "base": {
+        "trace": "dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1796928238117519653.pt.trace.json.gz",
+        "total_kernel_launches": 3961,
+        "relevant": {
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>)": {
+            "count": 10,
+            "total_us": 11.479999999999999
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 215,
+            "total_us": 866.2579999999996
+          },
+          "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)": {
+            "count": 172,
+            "total_us": 555.649
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 172,
+            "total_us": 628.1700000000002
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 236,
+            "total_us": 569.6009999999997
+          }
+        }
+      },
+      "candidate": {
+        "trace": "dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1796928852971541730.pt.trace.json.gz",
+        "total_kernel_launches": 3875,
+        "relevant": {
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>)": {
+            "count": 10,
+            "total_us": 11.56
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 172,
+            "total_us": 762.005
+          },
+          "_silu_mul_per_token_group_quant_fp8_colmajor": {
+            "count": 86,
+            "total_us": 232.96299999999994
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 172,
+            "total_us": 625.1290000000001
+          },
+          "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)": {
+            "count": 86,
+            "total_us": 346.3999999999999
+          },
+          "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+            "count": 193,
+            "total_us": 463.6089999999998
+          }
+        }
+      }
+    }
+  }
+}

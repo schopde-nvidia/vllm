@@ -1,0 +1,908 @@
+{
+  "task": "GSM8K first test questions; 5-shot completion; greedy; concurrency=1",
+  "max_tokens": 1024,
+  "dataset_sha256": {
+    "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+  },
+  "correct": 56,
+  "total": 64,
+  "samples": [
+    {
+      "index": 0,
+      "expected": "18",
+      "actual": "18",
+      "correct": true,
+      "output": " Janet sells 16 - 3 - 4 = <<16-3-4=9>>9 duck eggs a day.\nShe makes 9 * 2 = $<<9*2=18>>18 every day at the farmers\u2019 market.\n#### 18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 643,
+        "total_tokens": 700,
+        "completion_tokens": 57,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 1,
+      "expected": "3",
+      "actual": "3",
+      "correct": true,
+      "output": " It takes 2/2=<<2/2=1>>1 bolt of white fiber\nSo the total amount of fabric is 2+1=<<2+1=3>>3 bolts of fabric\n#### 3",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 606,
+        "total_tokens": 656,
+        "completion_tokens": 50,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 2,
+      "expected": "70000",
+      "actual": "70000",
+      "correct": true,
+      "output": " The cost of the house and repairs came out to 80,000 + 50,000 = $<<80000+50000=130000>>130,000\nHe increased the value of the house by 80,000 * 1.5 = $<<80000*1.5=120000>>120,000\nSo the new value of the house is 80,000 + 120,000 = $<<80000+120000=200000>>200,000\nSo he made a profit of 200,000 - 130,000 = $<<200000-130000=70000>>70,000\n#### 70000",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 629,
+        "total_tokens": 769,
+        "completion_tokens": 140,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 3,
+      "expected": "540",
+      "actual": "540",
+      "correct": true,
+      "output": " He sprints 3*3=<<3*3=9>>9 times per week.\nSo he runs 9*60=<<9*60=540>>540 meters per week.\n#### 540",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 614,
+        "total_tokens": 663,
+        "completion_tokens": 49,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 4,
+      "expected": "20",
+      "actual": "20",
+      "correct": true,
+      "output": " If each chicken eats 3 cups of feed per day, then for 20 chickens they would need 3*20=<<3*20=60>>60 cups of feed per day.\nIn the morning, Wendi gives her flock of chickens 15 cups of feed, so 60-15=<<60-15=45>>45 cups of feed left.\nAfter the afternoon meal, Wendi needs to give her chickens 45-25=<<45-25=20>>20 cups of feed in the final meal of the day.\n#### 20",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 688,
+        "total_tokens": 805,
+        "completion_tokens": 117,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 5,
+      "expected": "64",
+      "actual": "64",
+      "correct": true,
+      "output": " The discount price for the second glass is 5 * 0.6 = $<<5*0.6=3>>3.\nIf Kylar buys 16 glasses, then 8 of them will be discounted, so he will pay 8 * 3 = $<<8*3=24>>24 for them.\nThe other 8 glasses will be full price, so he will pay 8 * 5 = $<<8*5=40>>40 for them.\nIn total, Kylar will need to pay 24 + 40 = $<<24+40=64>>64 for the glasses.\n#### 64",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 634,
+        "total_tokens": 769,
+        "completion_tokens": 135,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 6,
+      "expected": "260",
+      "actual": "260",
+      "correct": true,
+      "output": " Charleston has 4 x 20 = <<4*20=80>>80 sheep.\nToulouse has 2 x 80 = <<2*80=160>>160 sheep.\nSo, they have 20 + 80 + 160 = <<20+80+160=260>>260 sheep altogether.\n#### 260",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 621,
+        "total_tokens": 690,
+        "completion_tokens": 69,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 7,
+      "expected": "160",
+      "actual": "80",
+      "correct": false,
+      "output": " First find how many GB are in the first 40% of the download: 200 GB * 40% = <<200*40*.01=80>>80 GB\nThen divide that number by the download rate to find how long that part of the download took: 80 GB / 2 GB/min = <<80/2=40>>40 min\nThen find how long the whole download takes at that rate: 200 GB / 2 GB/min = <<200/2=100>>100 min\nThen add the time to restart the computer: 100 min + 20 min = <<100+20=120>>120 min\nThen subtract the time the first part of the download took to find the total download time: 120 min - 40 min = <<120-40=80>>80 min\n#### 80",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 645,
+        "total_tokens": 819,
+        "completion_tokens": 174,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 8,
+      "expected": "45",
+      "actual": "45",
+      "correct": true,
+      "output": " He drove 3*60=<<3*60=180>>180 miles\nHe drove 30*0.5=<<30*0.5=15>>15 miles\nHe drove 80*1.5=<<80*1.5=120>>120 miles\nSo he drove 15+120=<<15+120=135>>135 miles\nSo he is 180-135=<<180-135=45>>45 miles from home\n#### 45",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 681,
+        "total_tokens": 784,
+        "completion_tokens": 103,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 9,
+      "expected": "460",
+      "actual": "460",
+      "correct": true,
+      "output": " Eliza is paid $10 x 40 = $<<10*40=400>>400 for the first 40 hours she worked.\nHer overtime pay is $10 x 1.2 = $<<10*1.2=12>>12 per hour.\nSo, her overtime pay is 12 x 5 = $<<12*5=60>>60.\nTherefore, Eliza's earnings for this week is $400 + $60 = $<<400+60=460>>460.\n#### 460",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 637,
+        "total_tokens": 748,
+        "completion_tokens": 111,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 10,
+      "expected": "366",
+      "actual": "366",
+      "correct": true,
+      "output": " Second month downloads: 60 * 3 = <<60*3=180>>180\nThird month downloads: 180 * 0.7 = <<180*0.7=126>>126\nTotal downloads: 60 + 180 + 126 = <<60+180+126=366>>366\n#### 366",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 638,
+        "total_tokens": 712,
+        "completion_tokens": 74,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 11,
+      "expected": "694",
+      "actual": "694",
+      "correct": true,
+      "output": " The total cost for donuts is 3 x $68 = $<<3*68=204>>204.\nThe total cost for mini cupcakes is 2 x $80 = $<<2*80=160>>160.\nThe total cost for mini cheesecakes is 6 x $55 = $<<6*55=330>>330.\nThe total cost for the pastries is $204 + $160 + $330 = $<<204+160+330=694>>694.\n#### 694",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 641,
+        "total_tokens": 750,
+        "completion_tokens": 109,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 12,
+      "expected": "13",
+      "actual": "12",
+      "correct": false,
+      "output": " He makes $10.5 per year because 7*1.5 = <<7*1.5=10.5>>10.5\nHe loses $3 per year because 10.5-3 = <<10.5-3=7.5>>7.5\nIt will take 12 years because 90/7.5 = <<90/7.5=12>>12\n#### 12",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 646,
+        "total_tokens": 737,
+        "completion_tokens": 91,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 13,
+      "expected": "18",
+      "actual": "51",
+      "correct": false,
+      "output": " Melanie sold 5 x 2 = <<5*2=10>>10 vacuum cleaners at the orange house.\nMelanie had 5 + 10 = <<5+10=15>>15 vacuum cleaners before the orange house.\nMelanie sold 15 + 2 = <<15+2=17>>17 vacuum cleaners before the red house.\nMelanie had 17 x 3 = <<17*3=51>>51 vacuum cleaners before the green house.\n#### 51",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 637,
+        "total_tokens": 738,
+        "completion_tokens": 101,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 14,
+      "expected": "60",
+      "actual": "60",
+      "correct": true,
+      "output": " There were 20 x 20/100 = <<20*20/100=4>>4 students who enrolled in contemporary dance.\nHence, 20 - 4 = <<20-4=16>>16 students are not enrolled in contemporary dance.\nOut of the 16, 16 x 25/100 = 4 students enrolled in jazz dance.\nSo, 16 - 4 = <<16-4=12>>12 students enrolled in hip-hop dance.\nThis means, 12/20 x 100 = 60% of the entire students enrolled in hip-hop dance.\n#### 60",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 629,
+        "total_tokens": 756,
+        "completion_tokens": 127,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 15,
+      "expected": "125",
+      "actual": "2971",
+      "correct": false,
+      "output": " If the merchant buys jewelry, he will make a profit of 100% + 2.5% = 102.5% of his initial investment, which is worth $5,000 * 102.5% = $<<5000*102.5%*0.01=5125>>5,125.\nIf the merchant buys electronic gadgets, he will make a profit of 100% + 1.2% = 101.2% of his initial investment, which is worth $8,000 * 101.2% = $<<8000*101.2%*0.01=8096>>8,096.\nIf the merchant is looking to maximize profit at the end of this month by making a choice, he will buy the electronic gadgets because he will profit $8,096 - $5,125 = $<<8096-5125=2971>>2,971.\n#### 2971",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 670,
+        "total_tokens": 873,
+        "completion_tokens": 203,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 16,
+      "expected": "230",
+      "actual": "230",
+      "correct": true,
+      "output": " The first day, each train covered 80 miles.\nThe second day, each train covered 150 miles.\nIn total, each train covered 80 + 150 = <<80+150=230>>230 miles.\n#### 230",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 630,
+        "total_tokens": 680,
+        "completion_tokens": 50,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 17,
+      "expected": "57500",
+      "actual": "57500",
+      "correct": true,
+      "output": " She makes $20 per hour as a teacher and works 35 hours a week, so she makes 20*35 = $<<20*35=700>>700 per week as a teacher.\nShe makes $30 per hour as a coach and works 15 hours a week, so she makes 30*15 = $<<30*15=450>>450 per week as a coach.\nShe makes $700 per week as a teacher and $450 per week as a coach, so she makes 700+450 = $<<700+450=1150>>1150 per week.\nShe works 50 weeks a year, so she makes 1150*50 = $<<1150*50=57500>>57500 per year.\n#### 57500",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 632,
+        "total_tokens": 794,
+        "completion_tokens": 162,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 18,
+      "expected": "7",
+      "actual": "7",
+      "correct": true,
+      "output": " She eats 3 eggs every day, so she eats 3*7=<<3*7=21>>21 eggs per week.\nIn 4 weeks, she eats 21*4=<<21*4=84>>84 eggs.\nSince 1 dozen is equal to 12 eggs, she eats 84/12=<<84/12=7>>7 dozens of eggs.\n#### 7",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 608,
+        "total_tokens": 694,
+        "completion_tokens": 86,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 19,
+      "expected": "6",
+      "actual": "3",
+      "correct": false,
+      "output": " She has 12 - 4 - 2 = <<12-4-2=6>>6 miles left.\nShe has walked 4 + 2 = <<4+2=6>>6 miles.\nShe has 12 - 6 = <<12-6=6>>6 miles left.\nShe has 2 hours left to walk 6 miles, so she needs to walk 6/2 = <<6/2=3>>3 miles per hour.\n#### 3",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 644,
+        "total_tokens": 746,
+        "completion_tokens": 102,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 20,
+      "expected": "15",
+      "actual": "15",
+      "correct": true,
+      "output": " The orange drink has 10 * 2/3 = <<10*2/3=6.666666666666667>>6.666666666666667 liters of water.\nThe pineapple drink has 15 * 3/5 = <<15*3/5=9>>9 liters of water.\nAfter spilling, the orange drink has 10 - 1 = <<10-1=9>>9 liters.\nThe remaining orange drink has 9 * 2/3 = <<9*2/3=6>>6 liters of water.\nThe total amount of water is 6 + 9 = <<6+9=15>>15 liters.\n#### 15",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 640,
+        "total_tokens": 793,
+        "completion_tokens": 153,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 21,
+      "expected": "14",
+      "actual": "14",
+      "correct": true,
+      "output": " If Samantha is 31 now, then Raymond is 31 + 6 = <<31+6=37>>37 years old now.\nRaymond had his son at 23, so the son was born 37 - 23 = <<37-23=14>>14 years ago.\n#### 14",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 623,
+        "total_tokens": 688,
+        "completion_tokens": 65,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 22,
+      "expected": "7",
+      "actual": "7",
+      "correct": true,
+      "output": " His first 3 customers buy 3*1=<<3*1=3>>3 DVDs.\nHis next 2 buy 2*2=<<2*2=4>>4 DVDs.\nHe sold 3+4=<<3+4=7>>7 DVDs on Tuesday.\n#### 7",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 635,
+        "total_tokens": 701,
+        "completion_tokens": 66,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 23,
+      "expected": "8",
+      "actual": "8",
+      "correct": true,
+      "output": " Between 1:00 PM and 5:00 PM, there are 5 - 1 = <<5-1=4>>4 hours.\nThe candle burns 2 centimeters every hour, and this takes 4 hours, so it will be 2 * 4 = <<2*4=8>>8 centimeters shorter.\n#### 8",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 618,
+        "total_tokens": 694,
+        "completion_tokens": 76,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 24,
+      "expected": "26",
+      "actual": "26",
+      "correct": true,
+      "output": " The price of the book Kyle bought is 100% - 25% = 75% of the original price.\nSo, $19.50 represents 75% of the original price.\nTherefore, 1% of the original price is $19.50/75 = $<<19.50/75=0.26>>0.26.\nHence, the original price of the book was $0.26 x 100 = $<<0.26*100=26>>26.\n#### 26",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "total_tokens": 724,
+        "completion_tokens": 108,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 25,
+      "expected": "2",
+      "actual": "2",
+      "correct": true,
+      "output": " The 5 packs of milk cost 5 x $3 = $<<5*3=15>>15.\nThe 4 apples cost 4 x $1.50 = $<<4*1.5=6>>6.\nThe total cost of the chicken meal, milk, and apples is $12 + $15 + $6 = $<<12+15+6=33>>33.\nSo, the cost of the pizza boxes is $50 - $33 = $<<50-33=17>>17.\nTherefore, Marie ordered $17/$8.50 = <<17/8.5=2>>2 boxes of pizza.\n#### 2",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 643,
+        "total_tokens": 781,
+        "completion_tokens": 138,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 26,
+      "expected": "243",
+      "actual": "243",
+      "correct": true,
+      "output": " Mishka spent 3 * $16.50 = $<<3*16.5=49.5>>49.5 on shorts.\nMishka spent 3 * $22.50 = $<<3*22.5=67.5>>67.5 on pants.\nMishka spent 3 * $42 = $<<3*42=126>>126 on shoes.\nMishka spent $49.5 + $67.5 + $126 = $<<49.5+67.5+126=243>>243 on all the clothing items.\n#### 243",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 643,
+        "total_tokens": 771,
+        "completion_tokens": 128,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 27,
+      "expected": "16",
+      "actual": "16",
+      "correct": true,
+      "output": " She will eat 60/15=<<60/15=4>>4 cartons of ice cream\nShe will spend 4*4=<<4*4=16>>16 dollars on ice cream\n#### 16",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 635,
+        "total_tokens": 684,
+        "completion_tokens": 49,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 28,
+      "expected": "25",
+      "actual": "25",
+      "correct": true,
+      "output": " Henry's second stop was 60 - 15 = <<60-15=45>>45 miles into the trip.\nBetween the first and second stop, he traveled 45 - 20 = <<45-20=25>>25 miles.\n#### 25",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 627,
+        "total_tokens": 682,
+        "completion_tokens": 55,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 29,
+      "expected": "104",
+      "actual": "104",
+      "correct": true,
+      "output": " The second pair of heels costs 33 * 2 = $<<33*2=66>>66.\nThe heels together cost 66 + 33 = $<<66+33=99>>99.\nThe boots cost $5 more than the heels, so the boots cost 99 + 5 = $<<99+5=104>>104.\n#### 104",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 646,
+        "total_tokens": 724,
+        "completion_tokens": 78,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 30,
+      "expected": "109",
+      "actual": "109",
+      "correct": true,
+      "output": " The value of the ratio is 7+11 = <<7+11=18>>18.\nThe total ratio 18 represents 162, so each unit of the ratio represents 162/18 = <<162/18=9>>9 years.\nAllen's age now is 11*9 = <<11*9=99>>99 years.\nIn 10 years, Allen will be 99+10 = <<99+10=109>>109 years old.\n#### 109",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 615,
+        "total_tokens": 716,
+        "completion_tokens": 101,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 31,
+      "expected": "80",
+      "actual": "80",
+      "correct": true,
+      "output": " The second friend guesses 80/2 + 20 = <<80/2+20=60>>60 jelly beans.\nThe third friend guesses 80 * 1.25 = <<80*1.25=100>>100 jelly beans.\nTheir average guess is (80 + 60 + 100) / 3 = <<(80+60+100)/3=80>>80 jelly beans.\n#### 80",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 640,
+        "total_tokens": 729,
+        "completion_tokens": 89,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 32,
+      "expected": "35",
+      "actual": "35",
+      "correct": true,
+      "output": " He spends 10*.5=<<10*.5=5>>5 hours a day.\nSo he spends 5*7=<<5*7=35>>35 hours a week.\n#### 35",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 620,
+        "total_tokens": 665,
+        "completion_tokens": 45,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 33,
+      "expected": "70",
+      "actual": "70",
+      "correct": true,
+      "output": " Let x be the number of silver coins Gretchen has.\nGretchen has x+30 gold coins.\nx+(x+30)=110\n2x+30=110\n2x=80\nx=<<40=40>>40\nGretchen has 40+30=<<40+30=70>>70 gold coins.\n#### 70",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 607,
+        "total_tokens": 684,
+        "completion_tokens": 77,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 34,
+      "expected": "23",
+      "actual": "23",
+      "correct": true,
+      "output": " Half of Raymond's jewels is 40/2 = <<40/2=20>>20 jewels.\nAaron has 5 more jewels than half of Raymond's jewels, so Aaron has 20 + 5 = <<20+5=25>>25 jewels.\nSiobhan has 2 fewer jewels than Aaron, so Siobhan has 25 - 2 = <<25-2=23>>23 jewels.\n#### 23",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 620,
+        "total_tokens": 711,
+        "completion_tokens": 91,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 35,
+      "expected": "9",
+      "actual": "9",
+      "correct": true,
+      "output": " Mike scored 4 x 1.25 = <<4*1.25=5>>5 points in the second 20 minutes.\nMike scored a total of 4 + 5 = <<4+5=9>>9 points.\n#### 9",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 628,
+        "total_tokens": 683,
+        "completion_tokens": 55,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 36,
+      "expected": "75",
+      "actual": "75",
+      "correct": true,
+      "output": " He eats 2*30=<<2*30=60>>60 yogurts\nSo he buys 60/4=<<60/4=15>>15 packs of yogurt\nSo he spends 15*5=<<15*5=75>>75 dollars\n#### 75",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 619,
+        "total_tokens": 681,
+        "completion_tokens": 62,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 37,
+      "expected": "2",
+      "actual": "2",
+      "correct": true,
+      "output": " He sold 13*15=$<<13*15=195>>195 worth of lego sets.\nHe spent 8*20=$<<8*20=160>>160 on video games.\nSo he had 195-160=$<<195-160=35>>35 left.\nSo he had 35-5=$<<35-5=30>>30 left.\nSo he had 30/15=<<30/15=2>>2 lego sets left.\n#### 2",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 640,
+        "total_tokens": 743,
+        "completion_tokens": 103,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 38,
+      "expected": "10",
+      "actual": "3.3333333333333335",
+      "correct": false,
+      "output": " He runs 60/3=<<60/3=20>>20 miles a day\nHe runs 3/2=<<3/2=1.5>>1.5 hours the other days\nSo he runs 3+1.5+1.5=<<3+1.5+1.5=6>>6 hours a week\nSo he runs 20/6=<<20/6=3.3333333333333335>>3.3333333333333335 miles per hour\n#### 3.3333333333333335",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 623,
+        "total_tokens": 745,
+        "completion_tokens": 122,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 39,
+      "expected": "18",
+      "actual": "18",
+      "correct": true,
+      "output": " Dana can run 3*2=<<3*2=6>>6 miles per hour.\nDana can walk 6/4=<<6/4=1.5>>1.5 miles per hour.\nDana will spend 6/3=<<6/3=2>>2 hours running.\nDana will spend 6*(2/3)=<<6*(2/3)=4>>4 hours walking.\nDana can travel 2*6=<<2*6=12>>12 miles running.\nDana can travel 4*1.5=<<4*1.5=6>>6 miles walking.\nDana can travel 12+6=<<12+6=18>>18 miles in total.\n#### 18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 652,
+        "total_tokens": 812,
+        "completion_tokens": 160,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 40,
+      "expected": "8",
+      "actual": "8",
+      "correct": true,
+      "output": " Ben's iPhone is 2*1 = <<2*1=2>>2 years old.\nBrandon's iPhone is 4*2 = <<4*2=8>>8 years old.\n#### 8",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 624,
+        "total_tokens": 670,
+        "completion_tokens": 46,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 41,
+      "expected": "200",
+      "actual": "200",
+      "correct": true,
+      "output": " With the gemstone, Polly could throw the javelin 400*3=<<400*3=1200>>1200 feet.\nThe dragon's flames reached 1000 feet, so Polly could stand 1200-1000=<<1200-1000=200>>200 feet outside the reach of the dragon's flames.\n#### 200",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 704,
+        "total_tokens": 779,
+        "completion_tokens": 75,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 42,
+      "expected": "26",
+      "actual": "26",
+      "correct": true,
+      "output": " Grandma Jones baked 5 x 8 = <<5*8=40>>40 pieces of pie.\nThe guests ate 40 - 14 = <<40-14=26>>26 pieces.\n#### 26",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 660,
+        "total_tokens": 706,
+        "completion_tokens": 46,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 43,
+      "expected": "48",
+      "actual": "20",
+      "correct": false,
+      "output": " If the full bag has 250 x 5 = <<250*5=1250>>1250 calories, then each gram of chips has 1250/300 = <<1250/300=4.166666666666667>>4.166666666666667 calories.\nSo, you can eat only 200 - 1800/4.166666666666667 = <<200-1800/4.166666666666667=20>>20 grams.\n#### 20",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 633,
+        "total_tokens": 753,
+        "completion_tokens": 120,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 44,
+      "expected": "20",
+      "actual": "20",
+      "correct": true,
+      "output": " He makes 20/10=<<20/10=2>>2 pounds of beeswax candles\nThe supplies cost 2*10=<<2*10=20>>20 dollars\nHe makes 20*2=<<20*2=40>>40 dollars\nHis net profit is 40-20=<<40-20=20>>20 dollars\n#### 20",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 652,
+        "total_tokens": 734,
+        "completion_tokens": 82,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 45,
+      "expected": "104",
+      "actual": "104",
+      "correct": true,
+      "output": " If Meredith wrote 5 articles on Monday, then on Tuesday she wrote 2/5*5 = <<2/5*5=2>>2 more articles than on Monday.\nThe total number of articles she wrote on Tuesday is 5+2 = <<5+2=7>>7\nOn Wednesday, she wrote 2*7 = <<2*7=14>>14 articles.\nThe total number of articles she wrote in the three days is 14+7+5 = <<14+7+5=26>>26\nSince each article takes 4 hours to write, she spent 4*26 = <<4*26=104>>104 hours writing the articles.\n#### 104",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 672,
+        "total_tokens": 819,
+        "completion_tokens": 147,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 46,
+      "expected": "163",
+      "actual": "83",
+      "correct": false,
+      "output": " Candice had 80 - 23 = <<80-23=57>>57 Post-it notes remaining after work.\nCandice used 220 - 57 = <<220-57=163>>163 Post-it notes at work.\nCandice purchased 163 - 80 = <<163-80=83>>83 Post-it notes.\n#### 83",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 669,
+        "total_tokens": 745,
+        "completion_tokens": 76,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 47,
+      "expected": "800",
+      "actual": "800",
+      "correct": true,
+      "output": " He bought 200/40=<<200/40=5>>5 blue ties.\nSo he bought 5*2=<<5*2=10>>10 red ties.\nEach red tie cost 40*1.5=$<<40*1.5=60>>60.\nSo he spent 60*10=$<<60*10=600>>600 on red ties.\nSo the total cost was 600+200=$<<600+200=800>>800.\n#### 800",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 626,
+        "total_tokens": 730,
+        "completion_tokens": 104,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 48,
+      "expected": "8",
+      "actual": "8",
+      "correct": true,
+      "output": " One foot equals 12 inches, so 4 feet equals 4*12=<<4*12=48>>48 inches.\nSince the wire was cut into pieces 6 inches long, Tracy obtained 48/6=<<48/6=8>>8 pieces.\n#### 8",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "total_tokens": 678,
+        "completion_tokens": 62,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 49,
+      "expected": "30",
+      "actual": "30",
+      "correct": true,
+      "output": " The total number of units in the building is 15 floors * 8 units/floor = <<15*8=120>>120 units.\nThe number of occupied units is 3/4 * 120 = <<3/4*120=90>>90 units.\nThe number of unoccupied units is 120 units - 90 units = <<120-90=30>>30 units.\n#### 30",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 622,
+        "total_tokens": 708,
+        "completion_tokens": 86,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 50,
+      "expected": "294",
+      "actual": "294",
+      "correct": true,
+      "output": " Lloyd's chickens produce 252 eggs per day, so they produce 252 x 7 = <<252*7=1764>>1764 eggs per week.\nA dozen is 12 eggs, so Lloyd sells 1764 / 12 = <<1764/12=147>>147 dozen eggs per week.\nLloyd makes $2 per dozen, so he makes 147 x $2 = $<<147*2=294>>294 per week.\n#### 294",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 615,
+        "total_tokens": 720,
+        "completion_tokens": 105,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 51,
+      "expected": "5",
+      "actual": "5",
+      "correct": true,
+      "output": " He was traveling for 4-1=<<4-1=3>>3 hours\nSo he traveled 3*10=<<3*10=30>>30 miles\nSo it takes 30/6=<<30/6=5>>5 hours to get back\n#### 5",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 628,
+        "total_tokens": 692,
+        "completion_tokens": 64,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 52,
+      "expected": "15",
+      "actual": "15",
+      "correct": true,
+      "output": " The weight of the comic books is 30 * 1/4 = <<30*1/4=7.5>>7.5 pounds.\nThe toys' weight is 15 - 7.5 = <<15-7.5=7.5>>7.5 pounds.\nThe number of toys is 7.5 / 1/2 = <<7.5/0.5=15>>15 toys.\n#### 15",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 640,
+        "total_tokens": 735,
+        "completion_tokens": 95,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 53,
+      "expected": "40",
+      "actual": "40",
+      "correct": true,
+      "output": " On Thursday, the mechanic earned 60 * 6 = $<<60*6=360>>360 from repairing truck tires.\nOn Thursday, the mechanic earned 40 * 4 = $<<40*4=160>>160 from repairing car tires.\nOn Thursday, the mechanic earned 360 + 160 = $<<360+160=520>>520.\nOn Friday, the mechanic earned 40 * 12 = $<<40*12=480>>480 from repairing car tires.\nThe mechanic earned $520 - $480 = $<<520-480=40>>40 more on Thursday.\n#### 40",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 677,
+        "total_tokens": 805,
+        "completion_tokens": 128,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 54,
+      "expected": "40",
+      "actual": "40",
+      "correct": true,
+      "output": " Patchy has had 7 x 3 = <<7*3=21>>21 kittens.\nSo the family now has 7 + 21 + 12 = <<7+21+12=40>>40 kittens.\n#### 40",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 661,
+        "total_tokens": 713,
+        "completion_tokens": 52,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 55,
+      "expected": "14",
+      "actual": "14",
+      "correct": true,
+      "output": " Jean has 30 - 2 = <<30-2=28>>28 lollipops after eating 2.\nJean can fill 28 / 2 = <<28/2=14>>14 bags.\n#### 14",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 629,
+        "total_tokens": 679,
+        "completion_tokens": 50,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 56,
+      "expected": "3",
+      "actual": "3",
+      "correct": true,
+      "output": " Peter spends 7 + 7 = $<<7+7=14>>14 on each movie.\nHe can go to the movies 42 / 14 = <<42/14=3>>3 times.\n#### 3",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 624,
+        "total_tokens": 673,
+        "completion_tokens": 49,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 57,
+      "expected": "83",
+      "actual": "83",
+      "correct": true,
+      "output": " The maximum weight of the boxes is 5000 - 3755 = <<5000-3755=1245>>1245 pounds.\nThe maximum number of boxes is 1245 / 15 = <<1245/15=83>>83 boxes.\n#### 83",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 653,
+        "total_tokens": 714,
+        "completion_tokens": 61,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 58,
+      "expected": "57",
+      "actual": "57",
+      "correct": true,
+      "output": " The fee on top of his bill was $40 x 0.25 = $<<40*0.25=10>>10.\nSo the delivery fee and tip come to $3 + $4 = $<<3+4=7>>7.\nAll the extra fees add up to $10 + $7 = $<<10+7=17>>17.\nThe final price of his groceries came to $40 + $17 = $<<40+17=57>>57.\n#### 57",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 659,
+        "total_tokens": 764,
+        "completion_tokens": 105,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 59,
+      "expected": "187",
+      "actual": "187",
+      "correct": true,
+      "output": " The bush has 6 x 20 = <<6*20=120>>120 raspberries.\nThe bush has 120 + 67 = <<120+67=187>>187 raspberries.\n#### 187",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 610,
+        "total_tokens": 656,
+        "completion_tokens": 46,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 60,
+      "expected": "17",
+      "actual": "17",
+      "correct": true,
+      "output": " Unripe oranges: 25 * 20% = 5\nBad oranges: 1\nSour oranges: 2\nGood oranges: 25 - 5 - 1 - 2 = 17\n#### 17",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 616,
+        "total_tokens": 667,
+        "completion_tokens": 51,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 61,
+      "expected": "1430",
+      "actual": "1430",
+      "correct": true,
+      "output": " The brooch cost $500 + $800 = $<<500+800=1300>>1300.\nThe insurance cost $1300 * 0.1 = $<<1300*0.1=130>>130.\nJanet paid $1300 + $130 = $<<1300+130=1430>>1430.\n#### 1430",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 636,
+        "total_tokens": 713,
+        "completion_tokens": 77,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 62,
+      "expected": "25000",
+      "actual": "25000",
+      "correct": true,
+      "output": " Marcy's pension is 5% of $50,000, or $50,000 * 0.05 = $<<50000*0.05=2500>>2,500 per year.\nShe worked for 30 years, so she gets 30 - 20 = <<30-20=10>>10 years of the 5% pension.\nHer annual pension is $2,500 * 10 = $<<2500*10=25000>>25,000.\n#### 25000",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 642,
+        "total_tokens": 750,
+        "completion_tokens": 108,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "index": 63,
+      "expected": "1596",
+      "actual": "1596",
+      "correct": true,
+      "output": " The streaming service charged her 10/100*$140=$<<10/100*140=14>>14 less on the second half of the year.\nThe new charge for the second half of the year is $140-$14=$<<140-14=126>>126 per month.\nFor the first half of the year, she paid a total of $140*6 = $<<140*6=840>>840.\nFor the second half of the year, she paid a total of $126*6 = $<<126*6=756>>756.\nThe total amount she paid for the entire year is $840+$756 = $<<840+756=1596>>1596.\n#### 1596",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 646,
+        "total_tokens": 802,
+        "completion_tokens": 156,
+        "completion_tokens_details": null
+      }
+    }
+  ]
+}

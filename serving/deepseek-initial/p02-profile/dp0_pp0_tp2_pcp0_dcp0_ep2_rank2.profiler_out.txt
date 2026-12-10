@@ -1,0 +1,107 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                 execute_context_1(449)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us        1.551s       387.02%        1.551s     387.660ms             4  
+ncclDevKernel_AllReduce_bf16_RING(ncclDevKernelArgsS...         0.00%       0.000us         0.00%       0.000us       0.000us     358.445ms        89.46%     358.445ms       2.060ms           174  
+                                       vllm::all_reduce         2.02%       8.041ms         3.31%      13.158ms     151.238us     350.112ms        87.38%     350.112ms       4.024ms            87  
+                   execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us      69.351ms        17.31%      69.351ms       8.669ms             8  
+                                       fused_moe_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      13.672ms         3.41%      13.672ms      79.486us           172  
+                               vllm::moe_forward_shared        18.64%      74.048ms        28.46%     113.044ms       2.629ms      12.945ms         3.23%      16.280ms     378.607us            43  
+                                  cudaStreamIsCapturing         0.13%     534.210us         0.13%     534.210us       0.924us       9.356ms         2.34%       9.356ms      16.187us           578  
+void cutlass::device_kernel<vllm::cutlass_3x_gemm_fp...         0.00%       0.000us         0.00%       0.000us       0.000us       8.132ms         2.03%       8.132ms      18.031us           451  
+                                  _C::cutlass_scaled_mm         1.79%       7.096ms         3.56%      14.138ms      65.759us       6.076ms         1.52%       6.076ms      28.263us           215  
+                                    cudaStreamWaitEvent         0.24%     973.092us         0.24%     973.092us       1.741us       3.443ms         0.86%       3.443ms       6.160us           559  
+                                               aten::mm         4.00%      15.869ms         5.19%      20.630ms     161.175us       2.561ms         0.64%       2.561ms      20.010us           128  
+                        _flashmla_C::sparse_prefill_fwd         0.41%       1.624ms         1.01%       4.005ms      93.136us       2.037ms         0.51%       2.037ms      47.368us            43  
+void legacy::sm90::prefill::sparse_fwd::sparse_attn_...         0.00%       0.000us         0.00%       0.000us       0.000us       2.037ms         0.51%       2.037ms      47.368us            43  
+             mhc_pre_big_fuse_with_norm_tilelang_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.196ms         0.30%       1.196ms       7.038us           170  
+                          _C::per_token_group_fp8_quant         0.97%       3.855ms         2.39%       9.501ms      36.827us       1.184ms         0.30%       1.184ms       4.587us           258  
+                        deep_gemm::tf32_hc_prenorm_gemm         0.73%       2.889ms         1.07%       4.257ms      49.502us       1.062ms         0.26%       1.062ms      12.345us            86  
+void deep_gemm::sm90_tf32_hc_prenorm_gemm_impl<24u, ...         0.00%       0.000us         0.00%       0.000us       0.000us       1.057ms         0.26%       1.057ms      12.440us            85  
+                                                 kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.023ms         0.26%       1.023ms       2.758us           371  
+void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNo...         0.00%       0.000us         0.00%       0.000us       0.000us     886.291us         0.22%     886.291us      10.306us            86  
+                                       vllm::all_gather         0.07%     266.404us         0.10%     416.805us     208.403us     866.532us         0.22%     866.532us     433.266us             2  
+ncclDevKernel_AllGather_RING(ncclDevKernelArgsStorag...         0.00%       0.000us         0.00%       0.000us       0.000us     866.532us         0.22%     866.532us     433.266us             2  
+                               mhc_post_tilelang_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     835.569us         0.21%     835.569us       9.604us            87  
+void legacy::sm90::decode::sparse::flash_fwd_splitkv...         0.00%       0.000us         0.00%       0.000us       0.000us     804.571us         0.20%     804.571us      18.711us            43  
+void per_token_group_quant_8bit_register_kernel<c10:...         0.00%       0.000us         0.00%       0.000us       0.000us     767.088us         0.19%     767.088us       4.460us           172  
+_C::fused_deepseek_v4_qnorm_rope_kv_rope_quant_inser...         0.25%     995.370us         0.60%       2.380ms      55.342us     758.610us         0.19%     758.610us      17.642us            43  
+                                  deep_gemm::fp8_einsum         0.62%       2.473ms         0.93%       3.713ms      86.360us     731.611us         0.18%     731.611us      17.014us            43  
+void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA:...         0.00%       0.000us         0.00%       0.000us       0.000us     731.611us         0.18%     731.611us      17.014us            43  
+                nvjet_sm90_tss_64x120_64x9_2x1_v_bz_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     703.209us         0.18%     703.209us      33.486us            21  
+void per_token_group_quant_8bit_register_kernel<c10:...         0.00%       0.000us         0.00%       0.000us       0.000us     628.205us         0.16%     628.205us       3.652us           172  
+          nvjet_sm90_tss_64x8_64x16_4x1_v_bz_splitK_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     579.810us         0.14%     579.810us       9.352us            62  
+kernel_cutlass_device_kernel_tensorptrf32gmemalign16...         0.00%       0.000us         0.00%       0.000us       0.000us     577.206us         0.14%     577.206us      13.743us            42  
+                              mhc_fused_tilelang_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     481.449us         0.12%     481.449us       5.664us            85  
+void per_token_group_quant_8bit_register_kernel<c10:...         0.00%       0.000us         0.00%       0.000us       0.000us     469.965us         0.12%     469.965us       2.435us           193  
+                nvjet_sm90_tss_64x24_64x16_2x4_h_bz_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     450.606us         0.11%     450.606us      10.479us            43  
+                nvjet_sm90_tss_64x32_64x16_4x1_v_bz_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     450.406us         0.11%     450.406us      21.448us            21  
+void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, in...         0.00%       0.000us         0.00%       0.000us       0.000us     420.322us         0.10%     420.322us       4.887us            86  
+       _fused_kv_compress_norm_rope_insert_indexer_attn         0.00%       0.000us         0.00%       0.000us       0.000us     399.603us         0.10%     399.603us       9.514us            42  
+                                       cuLaunchKernelEx         4.88%      19.371ms         4.88%      19.371ms      20.157us     382.086us         0.10%     382.086us       0.398us           961  
+void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA:...         0.00%       0.000us         0.00%       0.000us       0.000us     378.246us         0.09%     378.246us       8.796us            43  
+                nvjet_sm90_tss_64x96_64x10_4x2_h_bz_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     363.324us         0.09%     363.324us      18.166us            20  
+                                        _moe_C::moe_sum         0.19%     766.021us         0.35%       1.405ms      32.663us     348.482us         0.09%     348.482us       8.104us            43  
+void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bf...         0.00%       0.000us         0.00%       0.000us       0.000us     346.883us         0.09%     346.883us       4.034us            86  
+void cublasLt::splitKreduce_kernel<32, 16, int, floa...         0.00%       0.000us         0.00%       0.000us       0.000us     291.403us         0.07%     291.403us       6.938us            42  
+kernel_cutlass_device_kernel_tensorptrf32gmemalign16...         0.00%       0.000us         0.00%       0.000us       0.000us     287.362us         0.07%     287.362us       7.184us            40  
+                           _moe_C::moe_align_block_size         0.35%       1.373ms         0.89%       3.542ms      82.362us     283.644us         0.07%     283.644us       6.596us            43  
+                                      _dsv4_topk_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     270.724us         0.07%     270.724us       3.384us            80  
+void smxx::decode::flash_fwd_mla_combine_kernel<cutl...         0.00%       0.000us         0.00%       0.000us       0.000us     260.484us         0.07%     260.484us       6.058us            43  
+                            _C::silu_and_mul_with_clamp         0.21%     828.370us         0.39%       1.552ms      36.099us     244.121us         0.06%     244.121us       5.677us            43  
+           _silu_mul_per_token_group_quant_fp8_colmajor         0.00%       0.000us         0.00%       0.000us       0.000us     232.804us         0.06%     232.804us       2.707us            86  
+                  vllm::fused_inv_rope_fp8_quant_kernel         1.90%       7.545ms         2.37%       9.421ms     219.084us     228.244us         0.06%     228.244us       5.308us            43  
+          nvjet_sm90_tst_64x8_64x16_1x1_h_bz_splitK_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     227.444us         0.06%     227.444us      10.831us            21  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us     221.642us         0.06%     221.642us       2.577us            86  
+                                 _zero_kv_blocks_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     189.363us         0.05%     189.363us     189.363us             1  
+         nvjet_sm90_tst_64x16_64x16_1x4_h_bz_splitK_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     177.081us         0.04%     177.081us       8.432us            21  
+void vllm::moe::moe_align_block_size_kernel<int>(int...         0.00%       0.000us         0.00%       0.000us       0.000us     174.842us         0.04%     174.842us       4.066us            43  
+                                              aten::add         0.32%       1.268ms         0.52%       2.074ms      24.112us     168.962us         0.04%     168.962us       1.965us            86  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     164.642us         0.04%     164.642us       1.470us           112  
+                 nvjet_sm90_tst_256x8_64x6_2x1_v_bz_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     163.802us         0.04%     163.802us      81.901us             2  
+kernel_cutlass_device_kernel_tensorptrf32gmemo512512...         0.00%       0.000us         0.00%       0.000us       0.000us     148.644us         0.04%     148.644us       3.716us            40  
+void cublasLt::splitKreduce_kernel<32, 16, int, floa...         0.00%       0.000us         0.00%       0.000us       0.000us     121.720us         0.03%     121.720us       1.963us            62  
+void vllm::moe::count_and_sort_expert_tokens_kernel<...         0.00%       0.000us         0.00%       0.000us       0.000us     108.802us         0.03%     108.802us       2.530us            43  
+kernel_cutlass_kernel_vllmmodel_executorkernelslinea...         0.00%       0.000us         0.00%       0.000us       0.000us     107.403us         0.03%     107.403us       2.498us            43  
+kernel_cutlass_device_kernel_tensorptrbf16gmemalign3...         0.00%       0.000us         0.00%       0.000us       0.000us     103.120us         0.03%     103.120us       2.398us            43  
+void deep_gemm::sm90_fp8_paged_mqa_logits<1u, 64u, 1...         0.00%       0.000us         0.00%       0.000us       0.000us      86.480us         0.02%      86.480us       4.118us            21  
+                                     aten::floor_divide         0.20%     788.926us         0.62%       2.449ms      55.662us      70.442us         0.02%      70.442us       1.601us            44  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      70.442us         0.02%      70.442us       1.638us            43  
+                                            aten::fill_         0.19%     739.088us         0.45%       1.777ms      25.749us      62.321us         0.02%      62.321us       0.903us            69  
+                               cudaEventRecordWithFlags         0.17%     692.208us         0.17%     692.208us       2.908us      61.081us         0.02%      61.081us       0.257us           238  
+                        fill_short_context_topk_indices         0.00%       0.000us         0.00%       0.000us       0.000us      55.600us         0.01%      55.600us       2.648us            21  
+                                    cudaLaunchKernelExC         2.52%       9.992ms         2.52%       9.992ms      19.477us      50.320us         0.01%      50.320us       0.098us           513  
+kernel_cutlass_device_kernel_tensorptri64gmemo1_tens...         0.00%       0.000us         0.00%       0.000us       0.000us      49.480us         0.01%      49.480us       2.356us            21  
+kernel_cutlass_device_kernel_tensorptrbf16gmemalign3...         0.00%       0.000us         0.00%       0.000us       0.000us      48.403us         0.01%      48.403us       2.305us            21  
+kernel_cutlass_device_kernel_tensorptrbf16gmemalign3...         0.00%       0.000us         0.00%       0.000us       0.000us      47.080us         0.01%      47.080us       2.354us            20  
+void vllm::cooperative::cooperative_topk_cs8<512u, f...         0.00%       0.000us         0.00%       0.000us       0.000us      42.680us         0.01%      42.680us       2.032us            21  
+                                  _gumbel_sample_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      38.241us         0.01%      38.241us      19.121us             2  
+                           hc_head_fuse_tilelang_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      33.960us         0.01%      33.960us      16.980us             2  
+void smxx::decode::get_mla_metadata_kernel<true, tru...         0.00%       0.000us         0.00%       0.000us       0.000us      24.561us         0.01%      24.561us      12.280us             2  
+void smxx::decode::get_mla_metadata_kernel<true, fal...         0.00%       0.000us         0.00%       0.000us       0.000us      23.321us         0.01%      23.321us      11.660us             2  
+                                    cudaPeekAtLastError         0.01%      36.240us         0.01%      36.240us       0.205us      20.000us         0.00%      20.000us       0.113us           177  
+mhc_pre_big_fuse_broadcast_with_norm_tilelang_kernel...         0.00%       0.000us         0.00%       0.000us       0.000us      16.680us         0.00%      16.680us       8.340us             2  
+                                            aten::index         0.05%     183.883us         0.09%     349.365us      58.227us      15.320us         0.00%      15.320us       2.553us             6  
+void vllm::moe::dsv4HashTopkSoftplusSqrt<int, int>(f...         0.00%       0.000us         0.00%       0.000us       0.000us      14.600us         0.00%      14.600us       2.433us             6  
+                                            aten::copy_         0.08%     337.523us         0.14%     557.007us       9.441us      14.400us         0.00%      14.400us       0.244us            59  
+                                    _apply_write_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      13.680us         0.00%      13.680us       3.420us             4  
+                                           aten::clamp_         0.04%     177.081us         0.09%     364.522us      36.452us      12.160us         0.00%      12.160us       1.216us            10  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      12.160us         0.00%      12.160us       1.216us            10  
+                   _compute_swa_indices_and_lens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       9.600us         0.00%       9.600us       2.400us             4  
+                             _moe_C::topk_softplus_sqrt         0.01%      54.520us         0.03%     118.641us      39.547us       8.320us         0.00%       8.320us       2.773us             3  
+                            _gather_block_tables_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       8.120us         0.00%       8.120us       4.060us             2  
+void deep_gemm::sm90_tf32_hc_prenorm_gemm_impl<24u, ...         0.00%       0.000us         0.00%       0.000us       0.000us       8.000us         0.00%       8.000us       4.000us             2  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       7.160us         0.00%       7.160us       3.580us             2  
+                                    _post_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       7.080us         0.00%       7.080us       3.540us             2  
+                          _compute_slot_mappings_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       6.320us         0.00%       6.320us       3.160us             2  
+                         Memcpy DtoH (Device -> Pinned)         0.00%       0.000us         0.00%       0.000us       0.000us       6.200us         0.00%       6.200us       1.550us             4  
+                   _get_num_sampled_and_rejected_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       6.080us         0.00%       6.080us       3.040us             2  
+               _combine_sampled_and_draft_tokens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       6.040us         0.00%       6.040us       3.020us             2  
+void vllm::rms_norm_kernel<c10::BFloat16, 8, 2, true...         0.00%       0.000us         0.00%       0.000us       0.000us       6.000us         0.00%       6.000us       3.000us             2  
+                         Memcpy HtoD (Pinned -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us       5.240us         0.00%       5.240us       1.048us             5  
+void at::native::vectorized_elementwise_kernel<2, at...         0.00%       0.000us         0.00%       0.000us       0.000us       5.240us         0.00%       5.240us       0.873us             6  
+void vllm::vocab_embedding::vocab_parallel_embedding...         0.00%       0.000us         0.00%       0.000us       0.000us       4.840us         0.00%       4.840us       2.420us             2  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 397.222ms
+Self CUDA time total: 400.659ms
+

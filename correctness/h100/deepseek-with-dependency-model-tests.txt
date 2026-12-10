@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /experiment/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+CPUs: cpu_count 128, usable 128, cgroup quota None, torch threads 4
+rootdir: /experiment/source-deepseek/tests/kernels
+configfile: ../../../../dev/null
+plugins: anyio-4.16.0, hypothesis-6.170.40
+collecting ... collected 233 items / 227 deselected / 6 selected
+
+tests/kernels/test_fused_quant_activation.py::test_deepseek_v4_clamped_mlp_manual_fusion[False-1] PASSED [ 16%]
+tests/kernels/test_fused_quant_activation.py::test_deepseek_v4_clamped_mlp_manual_fusion[False-17] PASSED [ 33%]
+tests/kernels/test_fused_quant_activation.py::test_deepseek_v4_clamped_mlp_manual_fusion[False-129] PASSED [ 50%]
+tests/kernels/test_fused_quant_activation.py::test_deepseek_v4_clamped_mlp_manual_fusion[True-1] PASSED [ 66%]
+tests/kernels/test_fused_quant_activation.py::test_deepseek_v4_clamped_mlp_manual_fusion[True-17] PASSED [ 83%]
+tests/kernels/test_fused_quant_activation.py::test_deepseek_v4_clamped_mlp_manual_fusion[True-129] PASSED [100%]
+
+====================== 6 passed, 227 deselected in 11.89s ======================

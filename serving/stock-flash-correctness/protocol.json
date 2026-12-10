@@ -1,0 +1,50 @@
+{
+  "base": "28197184769bbabedfc1502ec9f0c7b792de83c3",
+  "candidate": "f9d9078f7dfff4dd10d9fe09a423dbf99d2b0429",
+  "model": {
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+    "path": "/experiment/cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4-Flash/snapshots/60d8d70770c6776ff598c94bb586a859a38244f1"
+  },
+  "pilot": false,
+  "order": [
+    "base",
+    "candidate"
+  ],
+  "workloads": [
+    {
+      "name": "decode",
+      "isl": 256,
+      "osl": 128,
+      "concurrency": 1,
+      "requests": 64,
+      "warmup": 8
+    },
+    {
+      "name": "decode",
+      "isl": 256,
+      "osl": 128,
+      "concurrency": 16,
+      "requests": 256,
+      "warmup": 32
+    },
+    {
+      "name": "prefill",
+      "isl": 8192,
+      "osl": 16,
+      "concurrency": 1,
+      "requests": 32,
+      "warmup": 4
+    },
+    {
+      "name": "prefill",
+      "isl": 8192,
+      "osl": 16,
+      "concurrency": 16,
+      "requests": 64,
+      "warmup": 16
+    }
+  ],
+  "analysis": "Four adjacent pairs, two AB and two BA; retain every completed timed trial. Report mean/SD, paired ratios, geometric mean ratio and 95% Student-t CI of log ratios (df=3). No outcome-dependent stopping or exclusion.",
+  "acceptance": "Invalidate the whole attempt on failed requests, missing telemetry, or active hardware/software thermal slowdown during any measured trial."
+}

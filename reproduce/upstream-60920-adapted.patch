@@ -1,0 +1,152 @@
+diff --git a/tests/quantization/test_fp8.py b/tests/quantization/test_fp8.py
+index 6d2d85f3773ce..91a012a6101e7 100644
+--- a/tests/quantization/test_fp8.py
++++ b/tests/quantization/test_fp8.py
+@@ -703,6 +703,81 @@ def test_mxfp8_bmm_loads_and_projects_grouped_weights(
+         torch.testing.assert_close(compiled(inputs), output, rtol=0, atol=0)
+ 
+ 
++@pytest.mark.skipif(not current_platform.is_cuda(), reason="DeepGEMM requires CUDA")
++@pytest.mark.parametrize("linear_backend", ["auto", "marlin", "triton"])
++def test_fp8_block_bmm_projects_under_linear_backend(
++    dist_init, default_vllm_config, linear_backend
++):
++    """A block FP8 is_bmm layer (DeepSeek-V4 wo_a) keeps the layout the
++    grouped O-projection reads, whatever --linear-backend picks for linears."""
++    from vllm.model_executor.layers.linear import ColumnParallelLinear
++    from vllm.models.deepseek_v4.nvidia.ops.o_proj import (
++        compute_fp8_einsum_recipe,
++        deep_gemm_fp8_o_proj,
++    )
++    from vllm.utils.deep_gemm import is_deep_gemm_supported
++    from vllm.utils.torch_utils import set_default_torch_dtype
++
++    if not is_deep_gemm_supported():
++        pytest.skip("DeepSeek-V4 FP8 O-projection requires DeepGEMM")
++
++    default_vllm_config.model_config = SimpleNamespace(
++        dtype=torch.bfloat16, hf_text_config=SimpleNamespace()
++    )
++    default_vllm_config.kernel_config.linear_backend = linear_backend
++    n_groups, rank, k, num_tokens = 2, 128, 512, 7
++    with set_default_torch_dtype(torch.bfloat16), torch.device("cuda"):
++        linear = ColumnParallelLinear(
++            k,
++            n_groups * rank,
++            bias=False,
++            quant_config=Fp8Config(weight_block_size=[128, 128]),
++            return_bias=False,
++        )
++    linear.is_bmm = True
++    linear.bmm_batch_size = n_groups
++    weight = torch.randn(n_groups * rank, k, device="cuda").to(torch.float8_e4m3fn)
++    # Powers of two, so DeepGEMM's UE8M0 requantization leaves them unchanged.
++    scales = torch.exp2(
++        torch.randint(-3, 4, (n_groups * rank // 128, k // 128), device="cuda").float()
++    )
++    linear.weight.data.copy_(weight)
++    linear.weight_scale_inv.data.copy_(scales)
++    linear.quant_method.process_weights_after_loading(linear)
++
++    x = torch.randn(num_tokens, n_groups, k, device="cuda", dtype=torch.bfloat16)
++    # cos = 1 and sin = 0, so the inverse RoPE is the identity.
++    cache = torch.cat(
++        (
++            torch.ones(num_tokens, 32, device="cuda"),
++            torch.zeros(num_tokens, 32, device="cuda"),
++        ),
++        dim=1,
++    )
++    recipe, tma_aligned_scales = compute_fp8_einsum_recipe()
++    projected = deep_gemm_fp8_o_proj(
++        x,
++        torch.arange(num_tokens, device="cuda"),
++        cache,
++        linear,
++        torch.nn.Identity(),
++        n_groups=n_groups,
++        heads_per_group=1,
++        nope_dim=448,
++        rope_dim=64,
++        o_lora_rank=rank,
++        einsum_recipe=recipe,
++        tma_aligned_scales=tma_aligned_scales,
++    )
++    dequant = weight.float() * scales.repeat_interleave(128, 0).repeat_interleave(
++        128, 1
++    )
++    reference = torch.einsum(
++        "tgk,grk->tgr", x.float(), dequant.view(n_groups, rank, k)
++    ).flatten(1)
++    assert (projected.float() - reference).norm() / reference.norm() < 0.06
++
++
+ def test_prepare_gated_trtllm_fp8_moe_weights_pads_each_projection(monkeypatch):
+     monkeypatch.setattr(
+         flashinfer_utils,
+diff --git a/vllm/model_executor/kernels/linear/__init__.py b/vllm/model_executor/kernels/linear/__init__.py
+index 9952f0799fe22..9e29e273cbbc5 100644
+--- a/vllm/model_executor/kernels/linear/__init__.py
++++ b/vllm/model_executor/kernels/linear/__init__.py
+@@ -554,6 +554,15 @@ def _resolve_backend_kernels(
+     ],
+ }
+ 
++# On CUDA the model reads an is_bmm layer's weight directly in a grouped
++# fp8_einsum, in the layout only DeepGEMM prepares.
++_POSSIBLE_FP8_BLOCK_BMM_KERNELS: dict[
++    PlatformEnum, list[type[Fp8BlockLinearKernel | Fp8LinearKernel]]
++] = {
++    **_POSSIBLE_FP8_BLOCK_KERNELS,
++    PlatformEnum.CUDA: [DeepGemmFp8BlockLinearKernel],
++}
++
+ _POSSIBLE_WFP8A16_KERNELS: dict[PlatformEnum, list[type[Fp8LinearKernel]]] = {
+     PlatformEnum.CUDA: [
+         HummingFp8LinearKernel,
+@@ -864,6 +873,7 @@ def init_fp8_linear_kernel(
+     weight_shape: tuple[int, int],
+     force_kernel: type[Fp8LinearKernel] | None = None,
+     module_name: str | None = None,
++    is_bmm: bool = False,
+ ) -> Fp8LinearKernel | Fp8BlockLinearKernel:
+     # TODO: migrate to oracle base method.
+     if LinearKernelOracle.maybe_skip_for_requantization_source():
+@@ -889,7 +899,11 @@ def init_fp8_linear_kernel(
+ 
+         kernel_type = choose_scaled_mm_linear_kernel(
+             config=scaled_mm_linear_kernel_config,
+-            possible_kernels=_POSSIBLE_FP8_BLOCK_KERNELS,  # type: ignore[misc]
++            possible_kernels=(  # type: ignore[misc]
++                _POSSIBLE_FP8_BLOCK_BMM_KERNELS
++                if is_bmm
++                else _POSSIBLE_FP8_BLOCK_KERNELS
++            ),
+             quantization="fp8_block_w8a8",
+             force_kernel=force_kernel,
+             activation_quant_key=activation_quant_key,
+diff --git a/vllm/model_executor/layers/quantization/fp8.py b/vllm/model_executor/layers/quantization/fp8.py
+index 5e84395e2a72c..c815ae2178af4 100644
+--- a/vllm/model_executor/layers/quantization/fp8.py
++++ b/vllm/model_executor/layers/quantization/fp8.py
+@@ -378,6 +378,20 @@ def create_weights(
+             expose_input_quant_key(layer, self.fp8_linear)
+ 
+     def process_weights_after_loading(self, layer: torch.nn.Module) -> None:
++        if self.block_quant and getattr(layer, "is_bmm", False):
++            # is_bmm is set after create_weights picked a plain linear kernel.
++            self.fp8_linear = init_fp8_linear_kernel(
++                activation_quant_key=self.activation_quant_key,
++                weight_quant_key=self.weight_quant_key,
++                weight_shape=(
++                    layer.output_size_per_partition,
++                    layer.input_size_per_partition,
++                ),
++                input_dtype=self.input_dtype,
++                out_dtype=self.out_dtype,
++                is_bmm=True,
++            )
++            self.use_marlin = isinstance(self.fp8_linear, MarlinFp8LinearKernel)
+         if is_weights_pre_processed():
+             # Weights are already in runtime format; the only state tensor
+             # export cannot carry is the `input_scale = None` stamp that dynamic

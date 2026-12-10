@@ -1,0 +1,79 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /experiment/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+CPUs: cpu_count 56, usable 8, cgroup quota None, torch threads 4
+rootdir: /experiment/source-glm/tests/kernels
+configfile: ../../../../dev/null
+plugins: anyio-4.16.0, hypothesis-6.170.40
+collecting ... collected 61 items
+
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[16-0] PASSED [  1%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[16-1] PASSED [  3%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[16-17] PASSED [  4%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[16-129] PASSED [  6%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[32-0] PASSED [  8%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[32-1] PASSED [  9%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[32-17] PASSED [ 11%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[32-129] PASSED [ 13%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[64-0] PASSED [ 14%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[64-1] PASSED [ 16%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[64-17] PASSED [ 18%]
+tests/kernels/test_kpool_decode_update_batched.py::test_query_quant_scales_strided_head_weights[64-129] PASSED [ 19%]
+tests/kernels/test_kpool_decode_update_batched.py::test_amd_prefill_writer_uses_preshuffled_cache_layout SKIPPED [ 21%]
+tests/kernels/test_kpool_decode_update_batched.py::test_decode_writer_matches_prefill_writer[1-4] PASSED [ 22%]
+tests/kernels/test_kpool_decode_update_batched.py::test_decode_writer_matches_prefill_writer[1-16] PASSED [ 24%]
+tests/kernels/test_kpool_decode_update_batched.py::test_decode_writer_matches_prefill_writer[2-4] PASSED [ 26%]
+tests/kernels/test_kpool_decode_update_batched.py::test_decode_writer_matches_prefill_writer[2-16] PASSED [ 27%]
+tests/kernels/test_kpool_decode_update_batched.py::test_rejected_draft_redo_needs_ring_slots[1] PASSED [ 29%]
+tests/kernels/test_kpool_decode_update_batched.py::test_rejected_draft_redo_needs_ring_slots[2] PASSED [ 31%]
+tests/kernels/test_kpool_decode_update_batched.py::test_leading_invalid_tail_slot PASSED [ 32%]
+tests/kernels/test_kpool_decode_update_batched.py::test_prefill_seed_honors_padded_tail_block_stride PASSED [ 34%]
+tests/kernels/test_kpool_decode_update_batched.py::test_prefill_seed_skips_out_of_range_tail_block SKIPPED [ 36%]
+tests/kernels/test_kpool_decode_update_batched.py::test_decode_update_skips_out_of_range_tail_block[False] SKIPPED [ 37%]
+tests/kernels/test_kpool_decode_update_batched.py::test_decode_update_skips_out_of_range_tail_block[True] SKIPPED [ 39%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype0-no_completion] PASSED [ 40%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype0-completion_at_end] PASSED [ 42%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype0-completion_mid_batch] PASSED [ 44%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype0-non_uniform_padding] PASSED [ 45%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype0-plain_decode] PASSED [ 47%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype1-no_completion] SKIPPED [ 49%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype1-completion_at_end] SKIPPED [ 50%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype1-completion_mid_batch] SKIPPED [ 52%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype1-non_uniform_padding] SKIPPED [ 54%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference[pos_dtype1-plain_decode] SKIPPED [ 55%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[0] PASSED [ 57%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[1] PASSED [ 59%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[2] PASSED [ 60%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[3] PASSED [ 62%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[4] PASSED [ 63%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[5] PASSED [ 65%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[6] PASSED [ 67%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[7] PASSED [ 68%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[8] PASSED [ 70%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[9] PASSED [ 72%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[10] PASSED [ 73%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[11] PASSED [ 75%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[12] PASSED [ 77%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[13] PASSED [ 78%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[14] PASSED [ 80%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[15] PASSED [ 81%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[16] PASSED [ 83%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[17] PASSED [ 85%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[18] PASSED [ 86%]
+tests/kernels/test_kpool_decode_update_batched.py::test_batched_matches_reference_fuzz[19] PASSED [ 88%]
+tests/kernels/test_kpool_decode_update_batched.py::test_expand_pools_and_append_tail_in_place[1-0] SKIPPED [ 90%]
+tests/kernels/test_kpool_decode_update_batched.py::test_expand_pools_and_append_tail_in_place[1-5] SKIPPED [ 91%]
+tests/kernels/test_kpool_decode_update_batched.py::test_expand_pools_and_append_tail_in_place[16-0] SKIPPED [ 93%]
+tests/kernels/test_kpool_decode_update_batched.py::test_expand_pools_and_append_tail_in_place[16-5] SKIPPED [ 95%]
+tests/kernels/test_kpool_decode_update_batched.py::test_expand_pools_and_append_tail_in_place[64-0] SKIPPED [ 96%]
+tests/kernels/test_kpool_decode_update_batched.py::test_expand_pools_and_append_tail_in_place[64-5] SKIPPED [ 98%]
+tests/kernels/test_kpool_decode_update_batched.py::test_expand_pools_and_append_tail_compiles_once_for_offset_positions SKIPPED [100%]
+
+=============================== warnings summary ===============================
+test_kpool_decode_update_batched.py: 16 warnings
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 45 passed, 16 skipped, 16 warnings in 23.13s =================

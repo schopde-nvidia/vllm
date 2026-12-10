@@ -1,0 +1,55 @@
+# Manual fusion experiments: GLM-5.3-Flash and DeepSeek-V4
+
+Status: original serving experiments are complete. The GLM candidate regresses C16 decode; DeepSeek has no established serving gain. [All initial results](serving/INITIAL-RESULTS.md) are retained. Further launch calibration and independent confirmation are in progress; no new optimization PR has been opened.
+
+GLM source baseline: `28197184769bbabedfc1502ec9f0c7b792de83c3`.
+DeepSeek serving baseline: `97afeed99bd7c5c999f50e8bb33733d7721dd50f`, with upstream PR #60920 applied. Its class names are mechanically adapted after the scaled-mm kernel rename.
+DeepSeek serving candidate: `c6aa11f80da7bea576175b393dcce36e79f7e773`, the same dependency applied to the PR source. Both source trees and the adapted patch are public in this fork.
+GLM candidate: `b6e8d7b805a06f07a9aef51f75c44d23ee0371bb`.
+DeepSeek candidate: `f9d9078f7dfff4dd10d9fe09a423dbf99d2b0429`.
+
+## Scope
+
+GLM folds indexer head-weight scaling into the existing Hadamard/FP8 query producer on the general NVIDIA indexer path. Specialized decode has its own fusion. The candidate uses a constant 8-row tile; the original standalone producer remains unchanged. The launch sweep includes tuned unfused controls so fusion and launch tuning can be distinguished.
+
+DeepSeek reuses the existing clamped SwiGLU/group-FP8 kernel through `maybe_fused_act_quant`. The native producer uses a constant four-row tile chosen from the full per-rank/unsharded launch sweep; existing MoE callers retain their eight-row tile. The producer emits ordinary FP32 column-major scales for a consumer advertising `kFp8Dynamic128Sym`. Full-model performance is tested with the official **DeepSeek-V4-Flash-Base** checkpoint and the CUTLASS linear backend. Forced-CUTLASS full-model serving currently requires upstream PR #60920: without it, the unchanged baseline fails because grouped `wo_a` retains a 2D weight layout. Its regression tests pass with the common dependency. That fix is not duplicated in this PR.
+
+The stock **DeepSeek-V4-Flash** UE8M0/DeepGEMM path remains a fallback; the DeepGEMM consumer in upstream PR #51939 and a matching producer format are separate work. This change does not claim to accelerate the stock FP4 checkpoint's default backend. Its final C1 correctness control (max length4096, batch512, graphsize1, FlashInfer autotuning disabled) scores8/8 in both arms, with identical completions. No serving performance claim uses that control.
+
+## Runtime
+
+Pinned image: `vllm/vllm-openai@sha256:7678c1f0bd1f042e0b9e8069dfa91005dc75c649e4352f540698aa0e4fc05f1d`.
+Python 3.14.10; PyTorch 2.14.0+cu130; CUDA 13.0; Triton 3.8.0; CUPTI Python 13.5.0; pytest 9.2.0.
+The same image's native vLLM libraries and packaged FlashAttention dependencies are used for both arms, overlaid with the pinned Python sources. Changed files are SHA256-checked before every serving phase. These are precompiled-library experiments, not a native rebuild of the source revision.
+
+## Correctness and kernel measurements
+
+`correctness/{b100,rtx,h100}` contains exact pytest output, source hashes, and four balanced-order CUPTI trials per arm with cold L2 and CUDA graphs. These producer timings are **not serving gains**. GLM input geometry is `[tokens,32,128]`; DeepSeek uses an unsharded activation width of 2048. Serving uses its actual per-rank TP dimensions.
+
+All new comparisons require exact FP8 bytes and FP32 scales. DeepSeek's model-level tests construct real FP8/BF16 MLPs and assert that the FP8 consumer receives `QuantizedActivation`. `deepseek-base-regression.txt` shows the unchanged baseline failing all three fusion-consumption cases while its three BF16 fallbacks pass; this earlier run uses the same test body before adding the SM90+ consumer marker. Final candidate suites are recorded separately.
+
+Both PRs pass applicable pre-commit hooks. The global `ty` hook reports the same 27 existing missing-attribute diagnostics on the unchanged macOS baseline and both branches; it is explicitly skipped in the recorded publication check. No unrelated type-check changes are included.
+
+The DeepSeek sweep selects one constant native launch (`BLOCK_M=4`, four warps) by geometric mean over widths512/2048 and tokens1/17/128/1024. It improves the tested TP4-width small batches. At width2048/tokens1024, it measures7.52µs versus7.12µs with the prior eight-row native tile, while both beat the unfused11.56µs sequence. Existing MoE callers retain the eight-row setting. All controls and timings are retained.
+
+## Serving protocol
+
+`reproduce/fusion-e2e-run.py` records every server and client command in `progress.jsonl`, and records model IDs/revisions, source hashes and workloads in `protocol.json`.
+
+- Four 94GB H100 NVL GPUs per model, TP4, on separate nodes. Each comparison stays on one fixed GPU set. GLM uses stock decode; sparse MLA ShardQ is disabled because the unchanged baseline fails symmetric-memory initialization on this topology.
+- Four adjacent pairs: base/candidate, candidate/base, candidate/base, base/candidate.
+- Fixed ISL/OSL: 256/128 and 8192/16, at concurrency 1 and 16.
+- Separate warmups for every workload and fresh server for every arm.
+- Retain every completed trial; no performance-based outlier exclusions.
+- Reject the entire attempt on failed requests, missing telemetry, or active hardware/software thermal slowdown during a measured trial.
+- Report paired geometric throughput ratios, all four raw ratios, arithmetic means/SD and 95% Student-t confidence intervals over log ratios (df=3).
+- GSM8K: first 64 test questions, first five training examples as few-shot prompts, greedy completions, fixed concurrency 1, up to 1024 generated tokens. This is a limited regression sample, not a full model-quality assessment. Raw generated answers and truncation counts are retained.
+- Torch profiles are collected separately from timed trials.
+
+Two B100 baseline attempts were rejected for software thermal slowdown before any candidate measurement. Their raw metrics are excluded from all serving comparisons. H100 results are an independent TP4 experiment and are not combined with those attempts.
+
+Infrastructure identifiers are removed from public artifacts; timings, telemetry, commands and outputs are preserved. Private cluster tooling and checkpoint weights are not included.
+
+The final DeepSeek PR head is `239d3d42f856e5e4921948ce7dda0ddaa4a87a2c`; its only change after GPU-tested production commit `f9d9078f` is a CI dependency line.
+
+AI assistance: OpenAI Codex was used for implementation, validation and experiment orchestration.

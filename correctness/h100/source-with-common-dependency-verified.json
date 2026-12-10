@@ -1,0 +1,53 @@
+{
+  "glm": {
+    "tests/kernels/test_kpool_decode_update_batched.py": "e5d4b0d1a191c3c80e64736443683432bafd626450b462d9cf6979c8b8df605e",
+    "vllm/models/glm5next/common/attention.py": "8217b2a829f9884f6563e35e7d3b03c0e03b07ba24298878de8f39930846f65e",
+    "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "69fdb52ce6a56227aa3429ec2b858d9798c0e80c12cdb127e063917fc327dff3",
+    "tests/quantization/test_fp8.py": "396bde9453d83b8cd433fd9a5d389e79d6a1806188e64766f6ed1df456be856a",
+    "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+    "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+  },
+  "deepseek": {
+    "tests/kernels/moe/test_silu_mul_per_token_group_quant_fp8_colmajor.py": "06f1d40bbf83a2786bd3b382d3202ce2535fce6c37b15cc3bb4de7be2bef919f",
+    "tests/kernels/test_fused_quant_activation.py": "29083a2347212d721df0e2c5141f10e58f83922f8e8eeb06cccfdbd6dacd06f8",
+    "vllm/model_executor/layers/fusion/act_nvfp4_quant.py": "e502ef877ce24b04d5a4a16415b78ac5e77320225088a3783947d80e4315a202",
+    "vllm/model_executor/layers/fusion/fused_act_quant.py": "14049eaa74a1003572e5f4cc0165a7c8194a8fb559ce49507194042e58abb105",
+    "vllm/model_executor/layers/fusion/relu2_fp8_quant.py": "6aa9394a9155876677567249a989ba5ba5bb2881defb7dae0b23c9064b34717a",
+    "vllm/model_executor/layers/quantization/utils/fp8_utils.py": "f90e4508d82f9d7461c7773750e4d21229083cf087be0ac7a9f30e4a9aa0c8db",
+    "vllm/models/deepseek_v4/nvidia/model.py": "9aacbf47afb59f2c1917328e7687e60d744acf973a06d165dfb49ca1e8620739",
+    "tests/quantization/test_fp8.py": "396bde9453d83b8cd433fd9a5d389e79d6a1806188e64766f6ed1df456be856a",
+    "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+    "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+  },
+  "base": {
+    "tests/kernels/test_kpool_decode_update_batched.py": "e608425f2fbeeb8e87bb0956c6b66c4410650f052b96fd7cb391b83bb5409cf9",
+    "vllm/models/glm5next/common/attention.py": "f64cab51997dcdc5174b2323b2fb4c3a5e896d6ec9136d0140d542e016bc959f",
+    "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "b420f52ead3c1b3d6933ae83f28384cb11842259f1ca4cb80944141175584f94",
+    "tests/kernels/moe/test_silu_mul_per_token_group_quant_fp8_colmajor.py": "399d15bb1a2980afd5e89ef1f4941b58ea593d6188e798f0a6739834d1fd2e12",
+    "tests/kernels/test_fused_quant_activation.py": "2de1c371eb04d0470a17e8a69fdf31f57c646509f238944f4d0e17500411ac2c",
+    "vllm/model_executor/layers/fusion/act_nvfp4_quant.py": "d5f69a8100431924ab26d71c4ed4a1e566c61bc6b7828d1af31ba3e1563de01a",
+    "vllm/model_executor/layers/fusion/fused_act_quant.py": "fae65a4291243e5cae3226fbab1e6c8b0d1aa65669935c4420b0d479b0f4b184",
+    "vllm/model_executor/layers/fusion/relu2_fp8_quant.py": "e846b6f6f4952030be2d23883bf613a8d1c25ab2d9bf6851db1a0aacdf448e3d",
+    "vllm/model_executor/layers/quantization/utils/fp8_utils.py": "995496533a6192f862e0d9fb14199e86aa5b8cf91d02f142c3f80a15d23807ad",
+    "vllm/models/deepseek_v4/nvidia/model.py": "9fe0d97203e016b1cce5e694295b4f35270d3bbf4490883680c9cdda07b3781e",
+    "tests/quantization/test_fp8.py": "396bde9453d83b8cd433fd9a5d389e79d6a1806188e64766f6ed1df456be856a",
+    "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+    "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+  },
+  "commits": {
+    "glm": "b6e8d7b805a06f07a9aef51f75c44d23ee0371bb",
+    "deepseek": "c6aa11f80da7bea576175b393dcce36e79f7e773"
+  },
+  "pr_commits": {
+    "glm": "b6e8d7b805a06f07a9aef51f75c44d23ee0371bb",
+    "deepseek": "f9d9078f7dfff4dd10d9fe09a423dbf99d2b0429"
+  },
+  "baseline_commit": "97afeed99bd7c5c999f50e8bb33733d7721dd50f",
+  "dependencies": {
+    "60920": {
+      "head": "8bc133229e647bde3a8ba9a742b1f2d6ec6fca3d",
+      "adaptation": "Mechanical scaled-mm kernel class rename for base28197184",
+      "applied_in_both_arms": true
+    }
+  }
+}

@@ -1,0 +1,206 @@
+ty.......................................................................Failed
+- hook id: ty
+- exit code: 1
+
+error[missing-attribute]: Module `os` has no member `sched_getaffinity`
+  --> tests/conftest.py:37:26
+   |
+37 |     and _cpu_quota < len(os.sched_getaffinity(0))
+   |                          ^^^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `sched_getaffinity` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `time` has no member `pthread_getcpuclockid`
+   --> tests/v1/ec_connector/unit/test_mooncake_reset_local_cache.py:296:21
+    |
+296 |         cpu_clock = time.pthread_getcpuclockid(thread_id)
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `pthread_getcpuclockid` attribute because it was specified on the command line
+
+error[missing-attribute]: Unresolved attribute `_use_nccl_suspend` on type `CUDACheckpointExecutor`
+  --> tests/v1/executor/test_cuda_checkpoint_executor.py:25:5
+   |
+25 |     obj._use_nccl_suspend = False
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Unresolved attribute `_checkpoint_flashinfer` on type `CUDACheckpointExecutor`
+  --> tests/v1/executor/test_cuda_checkpoint_executor.py:26:5
+   |
+26 |     obj._checkpoint_flashinfer = False
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `CUDACheckpointExecutor` has no attribute `_checkpoint_flashinfer`
+   --> tests/v1/executor/test_cuda_checkpoint_executor.py:269:20
+    |
+269 |             assert obj._checkpoint_flashinfer == fusion
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Module `os` has no member `memfd_create`
+   --> vllm/distributed/engram_pool/memory.py:161:23
+    |
+161 |             self.fd = os.memfd_create(f"vllm_engram_{name}", os.MFD_CLOEXEC)
+    |                       ^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `memfd_create` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `MFD_CLOEXEC`
+   --> vllm/distributed/engram_pool/memory.py:161:62
+    |
+161 |             self.fd = os.memfd_create(f"vllm_engram_{name}", os.MFD_CLOEXEC)
+    |                                                              ^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `MFD_CLOEXEC` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `mmap` has no member `MADV_HUGEPAGE`
+   --> vllm/distributed/engram_pool/memory.py:171:29
+    |
+171 |             mapping.madvise(mmap.MADV_HUGEPAGE)
+    |                             ^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `MADV_HUGEPAGE` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `sched_getaffinity`
+   --> vllm/distributed/engram_pool/proxy.py:109:47
+    |
+109 |         if cpus := verbs.local_cpus(device) & os.sched_getaffinity(0):
+    |                                               ^^^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `sched_getaffinity` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `sched_setaffinity`
+   --> vllm/distributed/engram_pool/proxy.py:110:13
+    |
+110 |             os.sched_setaffinity(0, cpus)
+    |             ^^^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `sched_setaffinity` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `posix_fadvise`
+   --> vllm/model_executor/model_loader/weight_utils.py:875:17
+    |
+875 |                 os.posix_fadvise(file.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+    |                 ^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `posix_fadvise` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `POSIX_FADV_DONTNEED`
+   --> vllm/model_executor/model_loader/weight_utils.py:875:55
+    |
+875 |                 os.posix_fadvise(file.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+    |                                                       ^^^^^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `POSIX_FADV_DONTNEED` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `posix_fadvise`
+   --> vllm/models/qwen4_exp/nvidia/ngram_embedding.py:187:13
+    |
+187 |             os.posix_fadvise(
+    |             ^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `posix_fadvise` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `POSIX_FADV_WILLNEED`
+   --> vllm/models/qwen4_exp/nvidia/ngram_embedding.py:188:54
+    |
+188 |                 fd, lo * page, (hi - lo + 1) * page, os.POSIX_FADV_WILLNEED
+    |                                                      ^^^^^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `POSIX_FADV_WILLNEED` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `posix_fadvise`
+   --> vllm/models/qwen4_exp/xpu/ngram_embedding.py:209:13
+    |
+209 |             os.posix_fadvise(
+    |             ^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `posix_fadvise` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `POSIX_FADV_WILLNEED`
+   --> vllm/models/qwen4_exp/xpu/ngram_embedding.py:210:54
+    |
+210 |                 fd, lo * page, (hi - lo + 1) * page, os.POSIX_FADV_WILLNEED
+    |                                                      ^^^^^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `POSIX_FADV_WILLNEED` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `memfd_create`
+  --> vllm/preload/ipc_backends/memfd_storage.py:37:35
+   |
+37 |         fd = SharedFileDescriptor(os.memfd_create("vllm_weight_cache", os.MFD_CLOEXEC))
+   |                                   ^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `memfd_create` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `MFD_CLOEXEC`
+  --> vllm/preload/ipc_backends/memfd_storage.py:37:72
+   |
+37 |         fd = SharedFileDescriptor(os.memfd_create("vllm_weight_cache", os.MFD_CLOEXEC))
+   |                                                                        ^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `MFD_CLOEXEC` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `os` has no member `waitid`
+   --> vllm/snapshot/runtime.py:321:18
+    |
+321 |         waitid = os.waitid  # type: ignore[attr-defined]
+    |                  ^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `waitid` attribute because it was specified on the command line
+
+error[missing-attribute]: Object of type `Self@sleep` has no attribute `_use_nccl_suspend`
+   --> vllm/v1/executor/cuda_checkpoint_executor.py:255:16
+    |
+255 |             if self._use_nccl_suspend:
+    |                ^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `Self@sleep` has no attribute `_use_nccl_suspend`
+   --> vllm/v1/executor/cuda_checkpoint_executor.py:260:16
+    |
+260 |             if self._use_nccl_suspend:
+    |                ^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `Self@sleep` has no attribute `_checkpoint_flashinfer`
+   --> vllm/v1/executor/cuda_checkpoint_executor.py:262:16
+    |
+262 |             if self._checkpoint_flashinfer:
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `Self@wake_up` has no attribute `_checkpoint_flashinfer`
+   --> vllm/v1/executor/cuda_checkpoint_executor.py:280:20
+    |
+280 |                 if self._checkpoint_flashinfer:
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `Self@wake_up` has no attribute `_use_nccl_suspend`
+   --> vllm/v1/executor/cuda_checkpoint_executor.py:283:16
+    |
+283 |             if self._use_nccl_suspend:
+    |                ^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Module `os` has no member `memfd_create`
+   --> vllm/v1/kv_offload/cpu/shared_offload_region.py:279:31
+    |
+279 |                 reservation = os.memfd_create("vllm_offload_reservation")
+    |                               ^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `memfd_create` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `mmap` has no member `MADV_DONTFORK`
+  --> vllm/v1/simple_kv_offload/host_buffer.py:58:17
+   |
+58 |     buf.madvise(mmap.MADV_DONTFORK)
+   |                 ^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `MADV_DONTFORK` attribute because it was specified on the command line
+
+error[missing-attribute]: Module `mmap` has no member `MADV_HUGEPAGE`
+  --> vllm/v1/simple_kv_offload/host_buffer.py:62:25
+   |
+62 |             buf.madvise(mmap.MADV_HUGEPAGE)
+   |                         ^^^^^^^^^^^^^^^^^^
+info: The member may be available on other Python versions or platforms
+info: Python 3.11 was assumed when resolving the `MADV_HUGEPAGE` attribute because it was specified on the command line
+
+Found 27 diagnostics
+

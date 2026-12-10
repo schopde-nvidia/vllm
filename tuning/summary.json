@@ -1,0 +1,72 @@
+[
+  {
+    "tokens": 1,
+    "best_unfused": {
+      "block_rows": 4,
+      "warps": 4,
+      "median_us": 4.928
+    },
+    "selected_fused": {
+      "block_rows": 8,
+      "warps": 2,
+      "median_us": 3.4234999999999998
+    },
+    "latency_change_percent": -30.529626623376625
+  },
+  {
+    "tokens": 17,
+    "best_unfused": {
+      "block_rows": 4,
+      "warps": 4,
+      "median_us": 5.184
+    },
+    "selected_fused": {
+      "block_rows": 8,
+      "warps": 2,
+      "median_us": 4.159999999999999
+    },
+    "latency_change_percent": -19.753086419753107
+  },
+  {
+    "tokens": 128,
+    "best_unfused": {
+      "block_rows": 4,
+      "warps": 2,
+      "median_us": 5.824
+    },
+    "selected_fused": {
+      "block_rows": 8,
+      "warps": 2,
+      "median_us": 4.3839999999999995
+    },
+    "latency_change_percent": -24.725274725274737
+  },
+  {
+    "tokens": 1024,
+    "best_unfused": {
+      "block_rows": 4,
+      "warps": 2,
+      "median_us": 18.4
+    },
+    "selected_fused": {
+      "block_rows": 8,
+      "warps": 2,
+      "median_us": 16.416
+    },
+    "latency_change_percent": -10.782608695652163
+  },
+  {
+    "tokens": 4096,
+    "best_unfused": {
+      "block_rows": 16,
+      "warps": 2,
+      "median_us": 36.8955
+    },
+    "selected_fused": {
+      "block_rows": 8,
+      "warps": 2,
+      "median_us": 35.888
+    },
+    "latency_change_percent": -2.7306853139271725
+  }
+]

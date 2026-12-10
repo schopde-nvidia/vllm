@@ -1,0 +1,31 @@
+{
+  "id": "cmpl-845b9535b4ef40c4",
+  "object": "text_completion",
+  "created": 1796928237,
+  "model": "fusion-model",
+  "choices": [
+    {
+      "index": 0,
+      "text": " Explain how",
+      "logprobs": null,
+      "finish_reason": "length",
+      "stop_reason": null,
+      "token_ids": null,
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.35.0rc1.dev499+gf07ca0633-tp4-fea9cb92",
+  "usage": {
+    "prompt_tokens": 449,
+    "total_tokens": 451,
+    "completion_tokens": 2,
+    "completion_tokens_details": null
+  },
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+}

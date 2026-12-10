@@ -1,0 +1,5 @@
+Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+{"tokens": 1, "median_us": {"base": 5.696, "candidate": 2.2079999999999997}, "change_percent": -61.23595505617978}
+{"tokens": 17, "median_us": {"base": 5.92, "candidate": 2.305}, "change_percent": -61.064189189189186}
+{"tokens": 128, "median_us": {"base": 6.496, "candidate": 3.455}, "change_percent": -46.8134236453202}
+{"tokens": 1024, "median_us": {"base": 13.952000000000002, "candidate": 11.152}, "change_percent": -20.068807339449556}

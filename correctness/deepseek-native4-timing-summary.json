@@ -1,0 +1,116 @@
+[
+  {
+    "gpu": "rtx",
+    "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "cases": [
+      {
+        "tokens": 1,
+        "median_us": {
+          "base": 3.999,
+          "candidate": 1.504
+        },
+        "change_percent": -62.39059764941235
+      },
+      {
+        "tokens": 17,
+        "median_us": {
+          "base": 4.321000000000001,
+          "candidate": 1.632
+        },
+        "change_percent": -62.230965054385564
+      },
+      {
+        "tokens": 128,
+        "median_us": {
+          "base": 4.896,
+          "candidate": 2.2399999999999998
+        },
+        "change_percent": -54.2483660130719
+      },
+      {
+        "tokens": 1024,
+        "median_us": {
+          "base": 11.136,
+          "candidate": 7.168
+        },
+        "change_percent": -35.63218390804597
+      }
+    ]
+  },
+  {
+    "gpu": "h100",
+    "hardware": "NVIDIA H100 NVL",
+    "cases": [
+      {
+        "tokens": 1,
+        "median_us": {
+          "base": 4.64,
+          "candidate": 1.84
+        },
+        "change_percent": -60.3448275862069
+      },
+      {
+        "tokens": 17,
+        "median_us": {
+          "base": 5.12,
+          "candidate": 1.9200000000000002
+        },
+        "change_percent": -62.5
+      },
+      {
+        "tokens": 128,
+        "median_us": {
+          "base": 5.4,
+          "candidate": 2.6
+        },
+        "change_percent": -51.85185185185186
+      },
+      {
+        "tokens": 1024,
+        "median_us": {
+          "base": 11.6,
+          "candidate": 7.64
+        },
+        "change_percent": -34.13793103448276
+      }
+    ]
+  },
+  {
+    "gpu": "b100",
+    "hardware": "NVIDIA Graphics Device",
+    "cases": [
+      {
+        "tokens": 1,
+        "median_us": {
+          "base": 5.472,
+          "candidate": 2.368
+        },
+        "change_percent": -56.72514619883042
+      },
+      {
+        "tokens": 17,
+        "median_us": {
+          "base": 5.824,
+          "candidate": 2.432
+        },
+        "change_percent": -58.241758241758234
+      },
+      {
+        "tokens": 128,
+        "median_us": {
+          "base": 6.272,
+          "candidate": 2.8800000000000003
+        },
+        "change_percent": -54.08163265306123
+      },
+      {
+        "tokens": 1024,
+        "median_us": {
+          "base": 13.184,
+          "candidate": 7.712
+        },
+        "change_percent": -41.504854368932044
+      }
+    ]
+  }
+]

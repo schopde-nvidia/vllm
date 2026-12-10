@@ -1,0 +1,90 @@
+[
+  {
+    "width": 512,
+    "tokens": 1,
+    "base_us": 4.52,
+    "selected_us": 1.76,
+    "prior_native_us": 2.96,
+    "selected_config": [
+      4,
+      4
+    ]
+  },
+  {
+    "width": 512,
+    "tokens": 17,
+    "base_us": 4.9405,
+    "selected_us": 1.88,
+    "prior_native_us": 3.04,
+    "selected_config": [
+      4,
+      4
+    ]
+  },
+  {
+    "width": 512,
+    "tokens": 128,
+    "base_us": 5.04,
+    "selected_us": 2.0799999999999996,
+    "prior_native_us": 2.2,
+    "selected_config": [
+      4,
+      4
+    ]
+  },
+  {
+    "width": 512,
+    "tokens": 1024,
+    "base_us": 6.08,
+    "selected_us": 3.3600000000000003,
+    "prior_native_us": 3.3600000000000003,
+    "selected_config": [
+      4,
+      4
+    ]
+  },
+  {
+    "width": 2048,
+    "tokens": 1,
+    "base_us": 4.6,
+    "selected_us": 1.8,
+    "prior_native_us": 2.96,
+    "selected_config": [
+      4,
+      4
+    ]
+  },
+  {
+    "width": 2048,
+    "tokens": 17,
+    "base_us": 5.08,
+    "selected_us": 1.9200000000000002,
+    "prior_native_us": 3.0799999999999996,
+    "selected_config": [
+      4,
+      4
+    ]
+  },
+  {
+    "width": 2048,
+    "tokens": 128,
+    "base_us": 5.28,
+    "selected_us": 2.56,
+    "prior_native_us": 2.56,
+    "selected_config": [
+      4,
+      4
+    ]
+  },
+  {
+    "width": 2048,
+    "tokens": 1024,
+    "base_us": 11.56,
+    "selected_us": 7.52,
+    "prior_native_us": 7.119999999999999,
+    "selected_config": [
+      4,
+      4
+    ]
+  }
+]

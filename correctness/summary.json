@@ -1,0 +1,18 @@
+{
+  "rtx": {
+    "glm": "45 passed, 16 skipped, 16 warnings in 23.13s",
+    "deepseek": "183 passed in 90.38s (0:01:30)",
+    "utility": "151 passed, 52 warnings in 44.69s"
+  },
+  "h100": {
+    "glm": "45 passed, 16 skipped, 16 warnings in 24.80s",
+    "deepseek": "129 passed, 54 skipped in 72.33s (0:01:12)",
+    "utility": "151 passed, 52 warnings in 52.19s",
+    "deepseek_combined": "330 passed, 54 skipped, 52 warnings in 219.66s (0:03:39)",
+    "with_dependency_model": "6 passed, 227 deselected in 11.89s"
+  },
+  "b100": {
+    "deepseek_combined": "384 passed, 52 warnings in 187.12s (0:03:07)",
+    "glm": "45 passed, 16 skipped, 16 warnings in 23.33s"
+  }
+}

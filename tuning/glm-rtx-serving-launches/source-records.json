@@ -1,0 +1,17 @@
+{
+  "r16w2": {
+    "rows": 16,
+    "warps": 2,
+    "sha256": "67d74fb9891b2bce5439ec3766c21c5b2e43797d0446f87ce57b5fc6647c7c53"
+  },
+  "r32w2": {
+    "rows": 32,
+    "warps": 2,
+    "sha256": "2bf5c90d013cff35f83ac78527d37f2c3f55de41d79834e6dabf1ee48835075f"
+  },
+  "r8w4": {
+    "rows": 8,
+    "warps": 4,
+    "sha256": "2899fee573612fbf6c607565a8282e48ab5c15c8acda964c492376000063f5b5"
+  }
+}
