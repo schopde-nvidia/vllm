@@ -175,7 +175,7 @@ def fwht128_quant_fp8_with_weights(
             WEIGHT_STRIDE_1=weights.stride(1),
             HEADS=q.shape[1],
             SOFTMAX_SCALE=scale,
-            num_warps=2,
+            num_warps=4,
         )
     return q_fp8, scaled_weights
 
