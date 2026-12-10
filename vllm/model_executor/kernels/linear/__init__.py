@@ -567,6 +567,15 @@ _POSSIBLE_FP8_BLOCK_KERNELS: dict[
     ],
 }
 
+# On CUDA the model reads an is_bmm layer's weight directly in a grouped
+# fp8_einsum, in the layout only DeepGEMM prepares.
+_POSSIBLE_FP8_BLOCK_BMM_KERNELS: dict[
+    PlatformEnum, list[type[Fp8BlockLinearKernel | Fp8LinearKernel]]
+] = {
+    **_POSSIBLE_FP8_BLOCK_KERNELS,
+    PlatformEnum.CUDA: [DeepGemmFp8BlockLinearKernel],
+}
+
 _POSSIBLE_WFP8A16_KERNELS: dict[PlatformEnum, list[type[Fp8LinearKernel]]] = {
     PlatformEnum.CUDA: [
         HummingFp8LinearKernel,
@@ -882,6 +891,7 @@ def init_fp8_linear_kernel(
     weight_shape: tuple[int, int],
     force_kernel: type[Fp8LinearKernel] | None = None,
     module_name: str | None = None,
+    is_bmm: bool = False,
 ) -> Fp8LinearKernel | Fp8BlockLinearKernel:
     # TODO: migrate to oracle base method.
     if LinearKernelOracle.maybe_skip_for_requantization_source():
@@ -907,7 +917,11 @@ def init_fp8_linear_kernel(
 
         kernel_type = choose_scaled_mm_linear_kernel(
             config=scaled_mm_linear_kernel_config,
-            possible_kernels=_POSSIBLE_FP8_BLOCK_KERNELS,  # type: ignore[misc]
+            possible_kernels=(  # type: ignore[misc]
+                _POSSIBLE_FP8_BLOCK_BMM_KERNELS
+                if is_bmm
+                else _POSSIBLE_FP8_BLOCK_KERNELS
+            ),
             quantization="fp8_block_w8a8",
             force_kernel=force_kernel,
             activation_quant_key=activation_quant_key,
