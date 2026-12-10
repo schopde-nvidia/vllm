@@ -5,7 +5,8 @@ Status: original serving experiments are complete. The GLM candidate regresses C
 GLM source baseline: `28197184769bbabedfc1502ec9f0c7b792de83c3`.
 DeepSeek serving baseline: `97afeed99bd7c5c999f50e8bb33733d7721dd50f`, with upstream PR #60920 applied. Its class names are mechanically adapted after the scaled-mm kernel rename.
 DeepSeek serving candidate: `c6aa11f80da7bea576175b393dcce36e79f7e773`, the same dependency applied to the PR source. Both source trees and the adapted patch are public in this fork.
-GLM candidate: `b6e8d7b805a06f07a9aef51f75c44d23ee0371bb`.
+GLM initial candidate: `b6e8d7b805a06f07a9aef51f75c44d23ee0371bb`.
+GLM independent-confirmation candidate: `13b4f8055194c6a40c0e697dfd0b6d16cf1b6942` (only the new helper changes to four warps).
 DeepSeek candidate: `f9d9078f7dfff4dd10d9fe09a423dbf99d2b0429`.
 
 ## Scope
@@ -53,3 +54,7 @@ Infrastructure identifiers are removed from public artifacts; timings, telemetry
 The final DeepSeek PR head is `239d3d42f856e5e4921948ce7dda0ddaa4a87a2c`; its only change after GPU-tested production commit `f9d9078f` is a CI dependency line.
 
 AI assistance: OpenAI Codex was used for implementation, validation and experiment orchestration.
+
+## Follow-up calibration
+
+`tuning/glm-serving-calibration` retains all eight whole-model calibration arms: base, r16w2, r32w2, r8w4, r8w4, r32w2, r16w2, base. The eight-row/four-warp variant has the best candidate mean but is still2.91% below the two baseline endpoints; one of its two trials is positive and the other negative. This calibration does not establish a gain. An independent full four-workload confirmation tests that selected setting. Its C16 prefill warmup now covers64 requests, and results are reported separately. `tuning/glm-rtx-serving-launches` verifies all three settings against the exact reference before timing.

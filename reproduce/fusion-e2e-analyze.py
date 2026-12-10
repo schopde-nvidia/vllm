@@ -25,10 +25,11 @@ def metric(samples, name):
                 percent_change=100*math.expm1(mean),percent_change_95ci=[100*math.expm1(mean-half),100*math.expm1(mean+half)])
 
 
-def analyze(root):
+def analyze(root, folders=None):
     result={}
-    for name in ('glm','deepseek','deepseek-default'):
-        folder=root/name
+    folders=folders or {n:n for n in ('glm','deepseek','deepseek-default')}
+    for name,folder_name in folders.items():
+        folder=root/folder_name
         if not (folder/'protocol.json').exists():
             continue
         protocol=json.loads((folder/'protocol.json').read_text())
@@ -70,8 +71,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('results',type=Path)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--folder',action='append',default=[],metavar='MODEL=FOLDER')
     args=parser.parse_args()
-    report=analyze(args.results)
+    report=analyze(args.results,dict(x.split('=',1) for x in args.folder) or None)
     args.output.write_text(json.dumps(report,indent=2)+'\n')
     for name,data in report.items():
         print(name,'complete',data['complete'])

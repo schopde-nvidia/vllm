@@ -1,0 +1,14 @@
+{
+  "base_commit": "d1283770fcb127240db5000b544d9165489e9dc7",
+  "candidate_commit": "57e125f9607dcc94d633c75fa7f9c667fe6fd2e8",
+  "base": {
+    ".buildkite/test_areas/kernels.yaml": "71a1a45a473869157e731f9bff8df1ca35d0d9068c97caee135b850ce668ad36",
+    "tests/kernels/moe/test_silu_mul_per_token_group_quant_fp8_colmajor.py": "399d15bb1a2980afd5e89ef1f4941b58ea593d6188e798f0a6739834d1fd2e12",
+    "vllm/model_executor/layers/quantization/utils/fp8_utils.py": "995496533a6192f862e0d9fb14199e86aa5b8cf91d02f142c3f80a15d23807ad"
+  },
+  "candidate": {
+    ".buildkite/test_areas/kernels.yaml": "667bbf49037bf5f20d8693ce49ac5d4b006d6663a12e0b217a512644558e431b",
+    "tests/kernels/moe/test_silu_mul_per_token_group_quant_fp8_colmajor.py": "4d148cf662101b7e28c34415445040b618c507a6ce3a10bcd6d3f0d2fd8cb040",
+    "vllm/model_executor/layers/quantization/utils/fp8_utils.py": "abfe81244ebc2ad0fa57106d9da08df0de50e9745517361df0734418e8f120e4"
+  }
+}

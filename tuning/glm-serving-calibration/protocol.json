@@ -1,0 +1,32 @@
+{
+  "purpose": "Calibration after repeatable C16 regression; keep all trials. Select a launch setting, then run independent full paired confirmation.",
+  "order": [
+    "base",
+    "r16w2",
+    "r32w2",
+    "r8w4",
+    "r8w4",
+    "r32w2",
+    "r16w2",
+    "base"
+  ],
+  "workload": {
+    "name": "decode",
+    "isl": 256,
+    "osl": 128,
+    "concurrency": 16,
+    "requests": 128,
+    "warmup": 16
+  },
+  "model": {
+    "model": "zai-org/GLM-5.3-Flash",
+    "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+    "path": "/experiment/cache/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
+  },
+  "source_hashes": {
+    "base": "b420f52ead3c1b3d6933ae83f28384cb11842259f1ca4cb80944141175584f94",
+    "r16w2": "67d74fb9891b2bce5439ec3766c21c5b2e43797d0446f87ce57b5fc6647c7c53",
+    "r32w2": "2bf5c90d013cff35f83ac78527d37f2c3f55de41d79834e6dabf1ee48835075f",
+    "r8w4": "2899fee573612fbf6c607565a8282e48ab5c15c8acda964c492376000063f5b5"
+  }
+}

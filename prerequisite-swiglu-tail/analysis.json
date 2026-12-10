@@ -1,0 +1,61 @@
+{
+  "base": "d1283770fcb127240db5000b544d9165489e9dc7",
+  "candidate": "57e125f9607dcc94d633c75fa7f9c667fe6fd2e8",
+  "kind": "Isolated existing aligned-shape producer latency, cold-L2 CUDA graph CUPTI. Not serving gains.",
+  "cases": [
+    {
+      "rows": 128,
+      "width": 4096,
+      "latency_us": {
+        "base_mean": 2.0478750000000003,
+        "base_sd": 0.00024999999999986144,
+        "candidate_mean": 2.06825,
+        "candidate_sd": 0.039834030677299154,
+        "paired_ratios": [
+          1.0,
+          1.0002441406249998,
+          1.0393162393162392,
+          1.0002441406249998
+        ],
+        "geometric_ratio": 1.0098106258325845,
+        "ratio_95ci": [
+          0.9794251576822909,
+          1.0411387659853997
+        ],
+        "percent_change": 0.9810625832584475,
+        "percent_change_95ci": [
+          -2.0574842317709097,
+          4.113876598539975
+        ]
+      },
+      "exact_outputs": true
+    },
+    {
+      "rows": 1024,
+      "width": 4096,
+      "latency_us": {
+        "base_mean": 6.944,
+        "base_sd": 0.0,
+        "candidate_mean": 6.944,
+        "candidate_sd": 0.0,
+        "paired_ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "geometric_ratio": 1.0,
+        "ratio_95ci": [
+          1.0,
+          1.0
+        ],
+        "percent_change": 0.0,
+        "percent_change_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_outputs": true
+    }
+  ]
+}

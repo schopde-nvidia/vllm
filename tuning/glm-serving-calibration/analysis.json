@@ -1,0 +1,38 @@
+{
+  "purpose": "Calibration after repeatable C16 regression; keep all trials. Select a launch setting, then run independent full paired confirmation.",
+  "variants": {
+    "base": {
+      "trials": [
+        526.4412174889898,
+        531.1566154128451
+      ],
+      "geometric_throughput": 528.7936604151653,
+      "percent_vs_baseline": 0.0
+    },
+    "r16w2": {
+      "trials": [
+        477.50171984707606,
+        484.6369265896699
+      ],
+      "geometric_throughput": 481.0560943881374,
+      "percent_vs_baseline": -9.027635843733117
+    },
+    "r32w2": {
+      "trials": [
+        481.4556130603786,
+        486.5661240617484
+      ],
+      "geometric_throughput": 484.0041234892131,
+      "percent_vs_baseline": -8.47013500328032
+    },
+    "r8w4": {
+      "trials": [
+        537.2450098430401,
+        490.651703537196
+      ],
+      "geometric_throughput": 513.4200807295574,
+      "percent_vs_baseline": -2.9072927374995006
+    }
+  },
+  "selected": "r8w4"
+}
