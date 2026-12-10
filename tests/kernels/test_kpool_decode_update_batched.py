@@ -53,6 +53,37 @@ FP8_DTYPE = current_platform.fp8_dtype()
 FP8_MAX = torch.finfo(FP8_DTYPE).max
 
 
+@pytest.mark.skipif(not current_platform.is_cuda(), reason="NVIDIA query producer")
+@pytest.mark.parametrize("tokens", [0, 1, 17, 129])
+@pytest.mark.parametrize("heads", [16, 32, 64])
+@torch.inference_mode()
+def test_query_quant_scales_strided_head_weights(tokens, heads):
+    """Fused query preparation preserves FP8 bytes and FP32 head weights."""
+    from vllm.models.glm5next.nvidia.ops.kpool_compress import (
+        fwht128_quant_fp8,
+        fwht128_quant_fp8_with_weights,
+    )
+
+    generator = torch.Generator(device="cuda").manual_seed(0)
+    q = torch.randn(
+        tokens,
+        heads,
+        HEAD_DIM,
+        dtype=torch.bfloat16,
+        device="cuda",
+        generator=generator,
+    )
+    weights = torch.randn(tokens, heads * 2, device="cuda", generator=generator)[:, ::2]
+    scale = HEAD_DIM**-0.5 * heads**-0.5
+    expected_q, q_scale = fwht128_quant_fp8(q.view(-1, HEAD_DIM))
+    expected_weights = weights * q_scale.view(tokens, heads) * scale
+    actual_q, actual_weights = fwht128_quant_fp8_with_weights(q, weights, scale)
+    assert torch.equal(
+        actual_q.view(torch.uint8), expected_q.view(q.shape).view(torch.uint8)
+    )
+    torch.testing.assert_close(actual_weights, expected_weights, atol=0, rtol=0)
+
+
 def _make_caches():
     kv = torch.zeros(
         NUM_BLOCKS, PAGE_SIZE, HEAD_DIM + 4, dtype=torch.uint8, device="cuda"

@@ -67,6 +67,11 @@ def _fwht_quant_kernel(
     sout_ptr,
     n_rows,
     BLOCK_R: tl.constexpr,
+    weights_ptr=None,
+    WEIGHT_STRIDE_0: tl.constexpr = 0,
+    WEIGHT_STRIDE_1: tl.constexpr = 0,
+    HEADS: tl.constexpr = 1,
+    SOFTMAX_SCALE: tl.constexpr = 1.0,
 ):
     """Fused Hadamard-128 rotation + per-row absmax FP8 (ue8m0) quant.
 
@@ -104,6 +109,15 @@ def _fwht_quant_kernel(
     y = tl.minimum(tl.maximum(x / scale[:, None], -448.0), 448.0)
 
     tl.store(qout_ptr + rows[:, None] * 128 + offs[None, :], y, mask=rmask[:, None])
+    if weights_ptr is not None:
+        weights = tl.load(
+            weights_ptr
+            + (rows // HEADS) * WEIGHT_STRIDE_0
+            + (rows % HEADS) * WEIGHT_STRIDE_1,
+            mask=rmask,
+            other=0.0,
+        ).to(tl.float32)
+        scale = weights * scale * SOFTMAX_SCALE
     tl.store(sout_ptr + rows, scale, mask=rmask)
 
 
@@ -132,6 +146,38 @@ def fwht128_quant_fp8(q: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
     grid = (triton.cdiv(n_rows, BLOCK_R),)
     _fwht_quant_kernel[grid](q, q_fp8, q_scale, n_rows, BLOCK_R=BLOCK_R, num_warps=2)
     return q_fp8, q_scale
+
+
+def fwht128_quant_fp8_with_weights(
+    q: torch.Tensor, weights: torch.Tensor, scale: float
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Hadamard/FP8 for BF16 q [tokens, heads, 128], scaling FP32 head weights.
+
+    Returns FP8 queries and FP32 weights multiplied by the query quantization
+    scale and `scale`, without materializing the per-head quantization scales.
+    """
+    assert q.ndim == 3 and q.shape[-1] == 128 and q.is_contiguous()
+    assert q.dtype == torch.bfloat16
+    assert weights.shape == q.shape[:2] and weights.dtype == torch.float32
+    assert weights.device == q.device
+    q_fp8 = torch.empty_like(q, dtype=torch.float8_e4m3fn)
+    scaled_weights = torch.empty(weights.shape, dtype=torch.float32, device=q.device)
+    n_rows = weights.numel()
+    if n_rows:
+        _fwht_quant_kernel[(triton.cdiv(n_rows, 32),)](
+            q,
+            q_fp8,
+            scaled_weights,
+            n_rows,
+            BLOCK_R=32,
+            weights_ptr=weights,
+            WEIGHT_STRIDE_0=weights.stride(0),
+            WEIGHT_STRIDE_1=weights.stride(1),
+            HEADS=q.shape[1],
+            SOFTMAX_SCALE=scale,
+            num_warps=2,
+        )
+    return q_fp8, scaled_weights
 
 
 # Fused pool compression and cache write.
