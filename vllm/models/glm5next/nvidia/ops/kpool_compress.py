@@ -164,12 +164,12 @@ def fwht128_quant_fp8_with_weights(
     scaled_weights = torch.empty(weights.shape, dtype=torch.float32, device=q.device)
     n_rows = weights.numel()
     if n_rows:
-        _fwht_quant_kernel[(triton.cdiv(n_rows, 32),)](
+        _fwht_quant_kernel[(triton.cdiv(n_rows, 8),)](
             q,
             q_fp8,
             scaled_weights,
             n_rows,
-            BLOCK_R=32,
+            BLOCK_R=8,
             weights_ptr=weights,
             WEIGHT_STRIDE_0=weights.stride(0),
             WEIGHT_STRIDE_1=weights.stride(1),
