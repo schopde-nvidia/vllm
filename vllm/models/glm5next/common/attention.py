@@ -11,6 +11,7 @@ from transformers import Glm5NextTextConfig
 
 from vllm.config import (
     CacheConfig,
+    CUDAGraphMode,
     VllmConfig,
 )
 from vllm.distributed import (
@@ -238,6 +239,10 @@ class Indexer(nn.Module):
     ):
         super().__init__()
         self.vllm_config = vllm_config
+        self.fuse_q_weights = (
+            current_platform.is_cuda()
+            and vllm_config.compilation_config.cudagraph_mode == CUDAGraphMode.NONE
+        )
         self.config = config
         self.quant_config = quant_config
         # self.indexer_cfg = config.attn_module_list_cfg[0]["attn_index"]
@@ -379,7 +384,7 @@ class Indexer(nn.Module):
         assert self.head_dim == 128 and self.quant_block_size == 128
         assert self.scale_fmt == "ue8m0"
         scale = self.softmax_scale * self.n_head**-0.5
-        if current_platform.is_cuda():
+        if self.fuse_q_weights:
             q_fp8, weights = fwht128_quant_fp8_with_weights(q, weights, scale)
         else:
             q_fp8, q_scale = fwht128_quant_fp8(q.view(-1, self.head_dim))
