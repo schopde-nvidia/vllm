@@ -1,0 +1,74 @@
+{
+  "purpose": "Independent eager follow-up, separate from the graph-serving cohort: fixed prompt arrays submitted in one HTTP request, holding initial batch membership and token counts constant. Includes HTTP, scheduling, model execution and response serialization.",
+  "primary": "decode-c1 batch latency",
+  "model": {
+    "model": "zai-org/GLM-5.3-Flash",
+    "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+    "path": "/experiment/cache/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
+  },
+  "sources": {
+    "glm": {
+      "base": {
+        "commit": "c10037c81424d2fd6a86b6bbed3da4a0043efdea",
+        "sha256": {
+          "tests/kernels/test_kpool_decode_update_batched.py": "e608425f2fbeeb8e87bb0956c6b66c4410650f052b96fd7cb391b83bb5409cf9",
+          "vllm/models/glm5next/common/attention.py": "f64cab51997dcdc5174b2323b2fb4c3a5e896d6ec9136d0140d542e016bc959f",
+          "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "b420f52ead3c1b3d6933ae83f28384cb11842259f1ca4cb80944141175584f94"
+        }
+      },
+      "candidate": {
+        "commit": "13646bd7479dfca139da53d8085e54165037ee8a",
+        "sha256": {
+          "tests/kernels/test_kpool_decode_update_batched.py": "e5d4b0d1a191c3c80e64736443683432bafd626450b462d9cf6979c8b8df605e",
+          "vllm/models/glm5next/common/attention.py": "69de7cb2dda3a3838e75a50c918eca2cd35d4a9b830bebb7ee0dfa74c6c5355f",
+          "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "2899fee573612fbf6c607565a8282e48ab5c15c8acda964c492376000063f5b5"
+        }
+      }
+    },
+    "cohort": {
+      "mode": "enforce-eager; default decode_backend auto",
+      "primary": "decode-c1 batch latency",
+      "planned_utc": "2026-12-11T09:18:40.847619+00:00",
+      "reason": "CPU dispatch savings are not captured by CUDA graph replay; independent follow-up after inconclusive graph-serving cohort. Retain all graph results and all eager trials."
+    }
+  },
+  "order": [
+    "base",
+    "candidate",
+    "candidate",
+    "base",
+    "candidate",
+    "base",
+    "base",
+    "candidate"
+  ],
+  "workloads": [
+    {
+      "name": "decode-c1",
+      "isl": 256,
+      "osl": 128,
+      "batch": 1,
+      "repeats": 5,
+      "warmup": 2
+    },
+    {
+      "name": "decode-c16",
+      "isl": 256,
+      "osl": 512,
+      "batch": 16,
+      "repeats": 5,
+      "warmup": 2
+    },
+    {
+      "name": "prefill-c16",
+      "isl": 8192,
+      "osl": 16,
+      "batch": 16,
+      "repeats": 3,
+      "warmup": 1
+    }
+  ],
+  "analysis": "Four adjacent balanced pairs; average repeats within each phase before paired log-ratio analysis. Retain every completed measurement. No outcome-dependent exclusions or stopping.",
+  "acceptance": "Entire attempt invalid on failed requests, missing telemetry or active thermal slowdown. No model PR speedup claim without full-serving evidence.",
+  "input_sha256": "1093542e808da104c8152742cc61d494e6a04d721c2571bfe9030a6637dcac2a"
+}

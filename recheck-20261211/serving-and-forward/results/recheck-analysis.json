@@ -1,0 +1,1415 @@
+{
+  "glm": {
+    "complete": true,
+    "protocol": {
+      "purpose": "Independent rerun: fixed prompt arrays submitted in one HTTP request, holding initial batch membership and token counts constant. Includes HTTP, scheduling, model execution and response serialization.",
+      "primary": "decode-c16 batch latency",
+      "model": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "path": "/experiment/cache/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
+      },
+      "sources": {
+        "glm": {
+          "base": {
+            "commit": "c10037c81424d2fd6a86b6bbed3da4a0043efdea",
+            "sha256": {
+              "tests/kernels/test_kpool_decode_update_batched.py": "e608425f2fbeeb8e87bb0956c6b66c4410650f052b96fd7cb391b83bb5409cf9",
+              "vllm/models/glm5next/common/attention.py": "f64cab51997dcdc5174b2323b2fb4c3a5e896d6ec9136d0140d542e016bc959f",
+              "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "b420f52ead3c1b3d6933ae83f28384cb11842259f1ca4cb80944141175584f94"
+            }
+          },
+          "candidate": {
+            "commit": "eae1cdf1eeb442f32827eea733896c10143584d0",
+            "sha256": {
+              "tests/kernels/test_kpool_decode_update_batched.py": "e5d4b0d1a191c3c80e64736443683432bafd626450b462d9cf6979c8b8df605e",
+              "vllm/models/glm5next/common/attention.py": "8217b2a829f9884f6563e35e7d3b03c0e03b07ba24298878de8f39930846f65e",
+              "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "2899fee573612fbf6c607565a8282e48ab5c15c8acda964c492376000063f5b5"
+            }
+          }
+        },
+        "deepseek": {
+          "base": {
+            "commit": "85ec4a73e4d3032323d7068be2b4b579b5929543",
+            "sha256": {
+              "tests/kernels/test_fused_quant_activation.py": "a87715a7881ecb39300e04a883b11c1c0ebcd0e8ed247ecca83cafc1dc197dde",
+              "vllm/models/deepseek_v4/nvidia/model.py": "9fe0d97203e016b1cce5e694295b4f35270d3bbf4490883680c9cdda07b3781e",
+              "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+              "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+            }
+          },
+          "candidate": {
+            "commit": "afb05e75f1647b58e82f60a78e77bbd3bc39e2c5",
+            "sha256": {
+              "tests/kernels/test_fused_quant_activation.py": "a87715a7881ecb39300e04a883b11c1c0ebcd0e8ed247ecca83cafc1dc197dde",
+              "vllm/models/deepseek_v4/nvidia/model.py": "9aacbf47afb59f2c1917328e7687e60d744acf973a06d165dfb49ca1e8620739",
+              "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+              "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+            }
+          }
+        },
+        "baseline_test_overlay": {
+          "path": "tests/kernels/test_fused_quant_activation.py",
+          "reason": "Identical extended real-model-path regression test against baseline runtime."
+        },
+        "common_dependency": {
+          "pr": 60920,
+          "patch_sha256": "3a003a84462e312338fbb9c6aa1c4964ba1c2b52fa24e0652d5fbb14e5c8ebce",
+          "scope": "Identical grouped-weight layout selection dependency on both DeepSeek arms only; no PR changes."
+        }
+      },
+      "order": [
+        "base",
+        "candidate",
+        "candidate",
+        "base",
+        "candidate",
+        "base",
+        "base",
+        "candidate"
+      ],
+      "workloads": [
+        {
+          "name": "decode-c1",
+          "isl": 256,
+          "osl": 128,
+          "batch": 1,
+          "repeats": 5,
+          "warmup": 2
+        },
+        {
+          "name": "decode-c16",
+          "isl": 256,
+          "osl": 512,
+          "batch": 16,
+          "repeats": 5,
+          "warmup": 2
+        },
+        {
+          "name": "prefill-c16",
+          "isl": 8192,
+          "osl": 16,
+          "batch": 16,
+          "repeats": 3,
+          "warmup": 1
+        }
+      ],
+      "analysis": "Four adjacent balanced pairs; average repeats within each phase before paired log-ratio analysis. Retain every completed measurement. No outcome-dependent exclusions or stopping.",
+      "acceptance": "Entire attempt invalid on failed requests, missing telemetry or active thermal slowdown. No model PR speedup claim without full-serving evidence.",
+      "input_sha256": "1093542e808da104c8152742cc61d494e6a04d721c2571bfe9030a6637dcac2a"
+    },
+    "workloads": [
+      {
+        "workload": {
+          "name": "decode-c1",
+          "isl": 256,
+          "osl": 128,
+          "batch": 1,
+          "repeats": 5,
+          "warmup": 2
+        },
+        "phases": [
+          {
+            "phase": 1,
+            "variant": "base",
+            "batch_latency_s": 1.3686941377818584,
+            "output_throughput": 93.51979851936836,
+            "unique_output_hashes": [
+              "b3bb2257abe3b05a88fccba4faa338e2ca357e1e6644212902eda15764a5b86a"
+            ]
+          },
+          {
+            "phase": 2,
+            "variant": "candidate",
+            "batch_latency_s": 1.3579167572781443,
+            "output_throughput": 94.26203728170175,
+            "unique_output_hashes": [
+              "b3bb2257abe3b05a88fccba4faa338e2ca357e1e6644212902eda15764a5b86a"
+            ]
+          },
+          {
+            "phase": 3,
+            "variant": "candidate",
+            "batch_latency_s": 1.3408459690399468,
+            "output_throughput": 95.46212089644325,
+            "unique_output_hashes": [
+              "b3bb2257abe3b05a88fccba4faa338e2ca357e1e6644212902eda15764a5b86a"
+            ]
+          },
+          {
+            "phase": 4,
+            "variant": "base",
+            "batch_latency_s": 1.3531059355475008,
+            "output_throughput": 94.59717575491084,
+            "unique_output_hashes": [
+              "b3bb2257abe3b05a88fccba4faa338e2ca357e1e6644212902eda15764a5b86a"
+            ]
+          },
+          {
+            "phase": 5,
+            "variant": "candidate",
+            "batch_latency_s": 1.3518440827727318,
+            "output_throughput": 94.68547566333432,
+            "unique_output_hashes": [
+              "b3bb2257abe3b05a88fccba4faa338e2ca357e1e6644212902eda15764a5b86a"
+            ]
+          },
+          {
+            "phase": 6,
+            "variant": "base",
+            "batch_latency_s": 1.3733440900221467,
+            "output_throughput": 93.20315347768079,
+            "unique_output_hashes": [
+              "b3bb2257abe3b05a88fccba4faa338e2ca357e1e6644212902eda15764a5b86a"
+            ]
+          },
+          {
+            "phase": 7,
+            "variant": "base",
+            "batch_latency_s": 1.4856076711788773,
+            "output_throughput": 86.16002897886754,
+            "unique_output_hashes": [
+              "b3bb2257abe3b05a88fccba4faa338e2ca357e1e6644212902eda15764a5b86a"
+            ]
+          },
+          {
+            "phase": 8,
+            "variant": "candidate",
+            "batch_latency_s": 1.383797895628959,
+            "output_throughput": 92.49905669340673,
+            "unique_output_hashes": [
+              "b3bb2257abe3b05a88fccba4faa338e2ca357e1e6644212902eda15764a5b86a"
+            ]
+          }
+        ],
+        "all_measured_batches_text_identical": true,
+        "metrics": {
+          "batch_latency_s": {
+            "base_mean": 1.395187958632596,
+            "candidate_mean": 1.3586011761799455,
+            "base_sd": 0.06089799729336525,
+            "candidate_sd": 0.0182231427231374,
+            "phase_values": [
+              1.3686941377818584,
+              1.3579167572781443,
+              1.3408459690399468,
+              1.3531059355475008,
+              1.3518440827727318,
+              1.3733440900221467,
+              1.4856076711788773,
+              1.383797895628959
+            ],
+            "paired_ratios": [
+              0.9921257933337976,
+              0.9909393890119969,
+              0.984344777535637,
+              0.9314692717834925
+            ],
+            "percent_change": -2.5610934849081763,
+            "percent_change_95ci": [
+              -7.13733920833084,
+              2.24066833661689
+            ]
+          },
+          "output_throughput": {
+            "base_mean": 91.87003918270688,
+            "candidate_mean": 94.22717263372151,
+            "base_sd": 3.8531541194095,
+            "candidate_sd": 1.2546897525418454,
+            "phase_values": [
+              93.51979851936836,
+              94.26203728170175,
+              95.46212089644325,
+              94.59717575491084,
+              94.68547566333432,
+              93.20315347768079,
+              86.16002897886754,
+              92.49905669340673
+            ],
+            "paired_ratios": [
+              1.0079367018971888,
+              1.0091434562885193,
+              1.0159042063529373,
+              1.0735727203166792
+            ],
+            "percent_change": 2.6284095096156506,
+            "percent_change_95ci": [
+              -2.1915626854469865,
+              7.685908574537809
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "decode-c16",
+          "isl": 256,
+          "osl": 512,
+          "batch": 16,
+          "repeats": 5,
+          "warmup": 2
+        },
+        "phases": [
+          {
+            "phase": 1,
+            "variant": "base",
+            "batch_latency_s": 15.821983308345079,
+            "output_throughput": 517.7606271193098,
+            "unique_output_hashes": [
+              "01279abe7b296934cc5c78a792def9107e30211eb9e9f2c8675ff700050da2c8",
+              "690cd1af3c991f90f2cbefef950671f814abeea3d74553e99189788246ac9533",
+              "8495ae8d38ccab6f2b9c786997e1e88e973abcab5428f67bd680f35474d798f9",
+              "b9713fa1102fcf5b3ad174721a443b6255b92384ef18e6cc445b7c0a997111d7",
+              "def397ac766da6bf5b9211d0c8a22ebbc049ffa07ba70a283ae43d1206176432"
+            ]
+          },
+          {
+            "phase": 2,
+            "variant": "candidate",
+            "batch_latency_s": 14.12110143257305,
+            "output_throughput": 580.1247189616221,
+            "unique_output_hashes": [
+              "a0011b46b999f8361270e3c850f3b22c21ed4692618ca068e5d945e89e215351",
+              "b9713fa1102fcf5b3ad174721a443b6255b92384ef18e6cc445b7c0a997111d7"
+            ]
+          },
+          {
+            "phase": 3,
+            "variant": "candidate",
+            "batch_latency_s": 13.811013886518776,
+            "output_throughput": 593.1497909792405,
+            "unique_output_hashes": [
+              "2465f694ef6916dc8bf01b94e598c534346571de7959985d81c27b4021c5d268",
+              "a0011b46b999f8361270e3c850f3b22c21ed4692618ca068e5d945e89e215351",
+              "b9713fa1102fcf5b3ad174721a443b6255b92384ef18e6cc445b7c0a997111d7"
+            ]
+          },
+          {
+            "phase": 4,
+            "variant": "base",
+            "batch_latency_s": 13.652299480419606,
+            "output_throughput": 600.0454364298942,
+            "unique_output_hashes": [
+              "470d1366bf3402fb79227d9a6928751a96254bfd2c0ea772137e03c146a1577f",
+              "8495ae8d38ccab6f2b9c786997e1e88e973abcab5428f67bd680f35474d798f9",
+              "b9713fa1102fcf5b3ad174721a443b6255b92384ef18e6cc445b7c0a997111d7"
+            ]
+          },
+          {
+            "phase": 5,
+            "variant": "candidate",
+            "batch_latency_s": 14.41734159765765,
+            "output_throughput": 568.2046127928975,
+            "unique_output_hashes": [
+              "8495ae8d38ccab6f2b9c786997e1e88e973abcab5428f67bd680f35474d798f9",
+              "a0011b46b999f8361270e3c850f3b22c21ed4692618ca068e5d945e89e215351",
+              "b9713fa1102fcf5b3ad174721a443b6255b92384ef18e6cc445b7c0a997111d7"
+            ]
+          },
+          {
+            "phase": 6,
+            "variant": "base",
+            "batch_latency_s": 13.800377777032555,
+            "output_throughput": 593.60693832843,
+            "unique_output_hashes": [
+              "5e2c11ee71d518454026e5bbdd46ef938346ac98e5eba049655d1131ae86f784",
+              "a0011b46b999f8361270e3c850f3b22c21ed4692618ca068e5d945e89e215351",
+              "b9713fa1102fcf5b3ad174721a443b6255b92384ef18e6cc445b7c0a997111d7"
+            ]
+          },
+          {
+            "phase": 7,
+            "variant": "base",
+            "batch_latency_s": 13.137878609355539,
+            "output_throughput": 623.5405458965378,
+            "unique_output_hashes": [
+              "690cd1af3c991f90f2cbefef950671f814abeea3d74553e99189788246ac9533",
+              "a0011b46b999f8361270e3c850f3b22c21ed4692618ca068e5d945e89e215351",
+              "b9713fa1102fcf5b3ad174721a443b6255b92384ef18e6cc445b7c0a997111d7"
+            ]
+          },
+          {
+            "phase": 8,
+            "variant": "candidate",
+            "batch_latency_s": 12.499325451347977,
+            "output_throughput": 655.3953676849451,
+            "unique_output_hashes": [
+              "8495ae8d38ccab6f2b9c786997e1e88e973abcab5428f67bd680f35474d798f9",
+              "a0011b46b999f8361270e3c850f3b22c21ed4692618ca068e5d945e89e215351",
+              "ae17a87711e11e5c1f08055eefa3109ebf3e97dd967bae32627cf040a2113d2d",
+              "b9713fa1102fcf5b3ad174721a443b6255b92384ef18e6cc445b7c0a997111d7"
+            ]
+          }
+        ],
+        "all_measured_batches_text_identical": false,
+        "metrics": {
+          "batch_latency_s": {
+            "base_mean": 14.103134793788195,
+            "candidate_mean": 13.712195592024363,
+            "base_sd": 1.1805470495431096,
+            "candidate_sd": 0.8456267713293201,
+            "phase_values": [
+              15.821983308345079,
+              14.12110143257305,
+              13.811013886518776,
+              13.652299480419606,
+              14.41734159765765,
+              13.800377777032555,
+              13.137878609355539,
+              12.499325451347977
+            ],
+            "paired_ratios": [
+              0.8924988199883309,
+              1.0116254705902696,
+              1.044706299392172,
+              0.9513960223720711
+            ],
+            "percent_change": -2.6702208990369325,
+            "percent_change_95ci": [
+              -12.874250171283649,
+              8.728888055089886
+            ]
+          },
+          "output_throughput": {
+            "base_mean": 583.738386943543,
+            "candidate_mean": 599.2186226046763,
+            "base_sd": 45.82788386317557,
+            "candidate_sd": 38.81195419818807,
+            "phase_values": [
+              517.7606271193098,
+              580.1247189616221,
+              593.1497909792405,
+              600.0454364298942,
+              568.2046127928975,
+              593.60693832843,
+              623.5405458965378,
+              655.3953676849451
+            ],
+            "paired_ratios": [
+              1.1204496606651813,
+              0.9885081278316508,
+              0.9572068250969836,
+              1.0510870094944762
+            ],
+            "percent_change": 2.7434778170687455,
+            "percent_change_95ci": [
+              -8.028122250884428,
+              14.776630555941967
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "prefill-c16",
+          "isl": 8192,
+          "osl": 16,
+          "batch": 16,
+          "repeats": 3,
+          "warmup": 1
+        },
+        "phases": [
+          {
+            "phase": 1,
+            "variant": "base",
+            "batch_latency_s": 20.974026062370587,
+            "output_throughput": 12.205572704006912,
+            "unique_output_hashes": [
+              "6bb0227e04942c6fa3a8439bbf7d2aa138ad29aadcfc1be00d5b5cd81cab0ee4",
+              "744a943ff30eee2655c190dbc855c3ef35c8450bce58da6af2bf7ea5bf9d503b",
+              "b1e0fde988aba113a7ac46be85c7b5fc8fef2ee70c104728d6d26a2deca53155"
+            ]
+          },
+          {
+            "phase": 2,
+            "variant": "candidate",
+            "batch_latency_s": 20.961733513511717,
+            "output_throughput": 12.212730394410608,
+            "unique_output_hashes": [
+              "4bfc609b259387cec9354878b22eb60c0877ed4de5b27c62c2cac7aebe493027",
+              "58586a89b5918ad5fa95a9459780f74496dede57eb09d040617d710c3ba94669",
+              "a59438ae6a72aeb96a99b0ebe0f157a93f7ea55a6eeeab4a6856b5c7f36a74af"
+            ]
+          },
+          {
+            "phase": 3,
+            "variant": "candidate",
+            "batch_latency_s": 20.91348268960913,
+            "output_throughput": 12.240907160202145,
+            "unique_output_hashes": [
+              "ab56cb0c44aa2d2712c1727cae1bf26719c65b49469ece2e1a4482c68196eb1c",
+              "c62bd108b2324350fc8411d51a8ce8ac21df2afc850ab62f782e4c3343500a2d",
+              "fc5356c078d5e9a396c590da6a004778229deb16984a6f2fae4a0e51dd511b0a"
+            ]
+          },
+          {
+            "phase": 4,
+            "variant": "base",
+            "batch_latency_s": 20.92285857008149,
+            "output_throughput": 12.23542180637141,
+            "unique_output_hashes": [
+              "5a41b9404e17fbb81f429ff0df43f9cd7c3fc76fcc18623b329df054fbc27900",
+              "6169688382808f407b4e6f1f7db87a2941b090e1b634979f2df16bf789c07d71",
+              "df791824cf1d9b9068677790891093e0077021dea6c0aaa40cceb4dd6f7e1824"
+            ]
+          },
+          {
+            "phase": 5,
+            "variant": "candidate",
+            "batch_latency_s": 20.968890571190666,
+            "output_throughput": 12.208561970928521,
+            "unique_output_hashes": [
+              "48e0254670fd0c4bb6f9920744ec51e346d25b193095072666e360902b4d5888",
+              "b09f6e4fa877c98b89a38e096a786464fffbfcf21351d0e1fc5992eb09805fd8",
+              "cedaadd805e7ee5fe9392b0b7d1a1f85221838df731db2e1be40854033dccb9f"
+            ]
+          },
+          {
+            "phase": 6,
+            "variant": "base",
+            "batch_latency_s": 20.967133459169418,
+            "output_throughput": 12.20958508698981,
+            "unique_output_hashes": [
+              "048ba31c2ad92f49495812d31d7ddbc767896a96e924d9e9a0004bb1d3adf54d",
+              "6973d3a94fb8c5cf8a4f26c11fa9db6691e5d672883059bf0fe3a7ddea6a8971",
+              "e0d9aa2407f51b9bda86a9ef0274cd7a140b0b8d5c60b41e59746b5dff3c798c"
+            ]
+          },
+          {
+            "phase": 7,
+            "variant": "base",
+            "batch_latency_s": 20.927837037015706,
+            "output_throughput": 12.232511154745946,
+            "unique_output_hashes": [
+              "28ef1d84b7fe1e8f7d6a46d96eb1dcfa91a985a0d7e348bf3dbb745b2c61eab1",
+              "41520163f4337ae991fe23afb41433d6af736f6a5a7348d3398e32510e5a8306",
+              "4b446c5fa6d36c3fe899825532d23801dadf4968ab994b835d77380c8cee9548"
+            ]
+          },
+          {
+            "phase": 8,
+            "variant": "candidate",
+            "batch_latency_s": 20.925789092046518,
+            "output_throughput": 12.233708314364144,
+            "unique_output_hashes": [
+              "6ce303ee176da0b4397862d55395e3a11580139f89cbe4b1ab801161fc07c170",
+              "a7803ce8ed7aaeb67381a13e7e08515bb89722e9767d4e40452740c252c6b0e1",
+              "fe254e9308dcadc75c981d452947fc502f76e8cba7d8b00019319910aa226995"
+            ]
+          }
+        ],
+        "all_measured_batches_text_identical": false,
+        "metrics": {
+          "batch_latency_s": {
+            "base_mean": 20.9479637821593,
+            "candidate_mean": 20.942473966589507,
+            "base_sd": 0.026344363787034343,
+            "candidate_sd": 0.02700398937053,
+            "phase_values": [
+              20.974026062370587,
+              20.961733513511717,
+              20.91348268960913,
+              20.92285857008149,
+              20.968890571190666,
+              20.967133459169418,
+              20.927837037015706,
+              20.925789092046518
+            ],
+            "paired_ratios": [
+              0.9994139156296309,
+              0.9995518833891193,
+              1.0000838031591046,
+              0.9999021425403128
+            ],
+            "percent_change": -0.026209960347302195,
+            "percent_change_95ci": [
+              -0.0753447275955967,
+              0.022948967358148376
+            ]
+          },
+          "output_throughput": {
+            "base_mean": 12.22077268802852,
+            "candidate_mean": 12.223976959976355,
+            "base_sd": 0.01536869329035066,
+            "candidate_sd": 0.015763227908390215,
+            "phase_values": [
+              12.205572704006912,
+              12.212730394410608,
+              12.240907160202145,
+              12.23542180637141,
+              12.208561970928521,
+              12.20958508698981,
+              12.232511154745946,
+              12.233708314364144
+            ],
+            "paired_ratios": [
+              1.0005864280666934,
+              1.0004483175094037,
+              0.9999162038632763,
+              1.0000978670367067
+            ],
+            "percent_change": 0.026216831768510626,
+            "percent_change_95ci": [
+              -0.02294370201547529,
+              0.07540153867952604
+            ]
+          }
+        }
+      }
+    ],
+    "async_phases": 8,
+    "async_control": {
+      "output_throughput": {
+        "base_mean": 535.1316356455939,
+        "candidate_mean": 536.0337544257775,
+        "base_sd": 11.511139068808744,
+        "candidate_sd": 21.49351365577367,
+        "phase_values": [
+          539.4078346044415,
+          565.5062801617541,
+          523.7384281092795,
+          534.7457685731071,
+          516.9909575833659,
+          546.8157920619085,
+          519.5571473429183,
+          537.8993518487104
+        ],
+        "paired_ratios": [
+          1.0483835122203058,
+          0.9794157502298727,
+          0.9454572546888589,
+          1.0353035360972254
+        ],
+        "percent_change": 0.12654153611779895,
+        "percent_change_95ci": [
+          -7.285328052088345,
+          8.130936661419504
+        ]
+      },
+      "mean_ttft_ms": {
+        "base_mean": 836.7013780234629,
+        "candidate_mean": 852.3065975559803,
+        "base_sd": 1.3370558621977868,
+        "candidate_sd": 8.988209977953435,
+        "phase_values": [
+          836.659411288565,
+          843.0032531396137,
+          855.0389380288834,
+          834.8334992842865,
+          863.5531549734878,
+          837.5003070468665,
+          837.8122944741335,
+          847.6310440819361
+        ],
+        "paired_ratios": [
+          1.0075823468492136,
+          1.0242029563522779,
+          1.0311078667164757,
+          1.011719510053222
+        ],
+        "percent_change": 1.860944792410086,
+        "percent_change_95ci": [
+          0.14185891541079537,
+          3.609541368376876
+        ]
+      },
+      "mean_tpot_ms": {
+        "base_mean": 23.544470623250607,
+        "candidate_mean": 23.39599911478375,
+        "base_sd": 0.6532506949603851,
+        "candidate_sd": 1.1169356391504646,
+        "phase_values": [
+          23.295558811646405,
+          21.865761696657085,
+          24.045425845800732,
+          23.57009157889493,
+          24.380160055071023,
+          22.88388989106216,
+          24.42834221139893,
+          23.29264886160615
+        ],
+        "paired_ratios": [
+          0.9386236180660107,
+          1.0201668400529857,
+          1.0653853069181767,
+          0.9535091927252093
+        ],
+        "percent_change": -0.6887228318882654,
+        "percent_change_95ci": [
+          -9.610124839309815,
+          9.113213788912626
+        ]
+      }
+    },
+    "accuracy": {
+      "total": 64,
+      "base_correct": 56,
+      "candidate_correct": 56,
+      "output_changes": [],
+      "base_truncated": 0,
+      "candidate_truncated": 0
+    },
+    "forward_complete": true,
+    "forward": {
+      "decode-c1": {
+        "base_mean": 8121.856201171875,
+        "candidate_mean": 8094.49609375,
+        "base_sd": 1.516067322358462,
+        "candidate_sd": 17.898640398784483,
+        "phase_values": [
+          8122.92822265625,
+          8081.83984375,
+          8107.15234375,
+          8120.7841796875
+        ],
+        "paired_ratios": [
+          0.9949416789389266,
+          0.9983213645830414
+        ],
+        "percent_change": -0.33699108501432057
+      },
+      "decode-c16": {
+        "base_mean": 18530.248046875,
+        "candidate_mean": 18418.5751953125,
+        "base_sd": 94.39046888081207,
+        "candidate_sd": 65.46123890910384,
+        "phase_values": [
+          18463.50390625,
+          18372.287109375,
+          18464.86328125,
+          18596.9921875
+        ],
+        "paired_ratios": [
+          0.9950596161303856,
+          0.9928951464345502
+        ],
+        "percent_change": -0.602320788215252
+      },
+      "prefill": {
+        "base_mean": 175856.3359375,
+        "candidate_mean": 176007.4453125,
+        "base_sd": 58.85559099032404,
+        "candidate_sd": 135.68716218362485,
+        "phase_values": [
+          175897.953125,
+          175911.5,
+          176103.390625,
+          175814.71875
+        ],
+        "paired_ratios": [
+          1.000077015535197,
+          1.0016419096026339
+        ],
+        "percent_change": 0.08591567200540368
+      }
+    }
+  },
+  "deepseek": {
+    "complete": true,
+    "protocol": {
+      "purpose": "Independent rerun: fixed prompt arrays submitted in one HTTP request, holding initial batch membership and token counts constant. Includes HTTP, scheduling, model execution and response serialization.",
+      "primary": "decode-c16 batch latency",
+      "model": {
+        "model": "deepseek-ai/DeepSeek-V4-Flash-Base",
+        "revision": "8855555deef230a27a21a8d6f294b7b7497759b6",
+        "path": "/experiment/cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4-Flash-Base/snapshots/8855555deef230a27a21a8d6f294b7b7497759b6"
+      },
+      "sources": {
+        "glm": {
+          "base": {
+            "commit": "c10037c81424d2fd6a86b6bbed3da4a0043efdea",
+            "sha256": {
+              "tests/kernels/test_kpool_decode_update_batched.py": "e608425f2fbeeb8e87bb0956c6b66c4410650f052b96fd7cb391b83bb5409cf9",
+              "vllm/models/glm5next/common/attention.py": "f64cab51997dcdc5174b2323b2fb4c3a5e896d6ec9136d0140d542e016bc959f",
+              "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "b420f52ead3c1b3d6933ae83f28384cb11842259f1ca4cb80944141175584f94"
+            }
+          },
+          "candidate": {
+            "commit": "eae1cdf1eeb442f32827eea733896c10143584d0",
+            "sha256": {
+              "tests/kernels/test_kpool_decode_update_batched.py": "e5d4b0d1a191c3c80e64736443683432bafd626450b462d9cf6979c8b8df605e",
+              "vllm/models/glm5next/common/attention.py": "8217b2a829f9884f6563e35e7d3b03c0e03b07ba24298878de8f39930846f65e",
+              "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "2899fee573612fbf6c607565a8282e48ab5c15c8acda964c492376000063f5b5"
+            }
+          }
+        },
+        "deepseek": {
+          "base": {
+            "commit": "85ec4a73e4d3032323d7068be2b4b579b5929543",
+            "sha256": {
+              "tests/kernels/test_fused_quant_activation.py": "a87715a7881ecb39300e04a883b11c1c0ebcd0e8ed247ecca83cafc1dc197dde",
+              "vllm/models/deepseek_v4/nvidia/model.py": "9fe0d97203e016b1cce5e694295b4f35270d3bbf4490883680c9cdda07b3781e",
+              "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+              "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+            }
+          },
+          "candidate": {
+            "commit": "afb05e75f1647b58e82f60a78e77bbd3bc39e2c5",
+            "sha256": {
+              "tests/kernels/test_fused_quant_activation.py": "a87715a7881ecb39300e04a883b11c1c0ebcd0e8ed247ecca83cafc1dc197dde",
+              "vllm/models/deepseek_v4/nvidia/model.py": "9aacbf47afb59f2c1917328e7687e60d744acf973a06d165dfb49ca1e8620739",
+              "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+              "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+            }
+          }
+        },
+        "baseline_test_overlay": {
+          "path": "tests/kernels/test_fused_quant_activation.py",
+          "reason": "Identical extended real-model-path regression test against baseline runtime."
+        },
+        "common_dependency": {
+          "pr": 60920,
+          "patch_sha256": "3a003a84462e312338fbb9c6aa1c4964ba1c2b52fa24e0652d5fbb14e5c8ebce",
+          "scope": "Identical grouped-weight layout selection dependency on both DeepSeek arms only; no PR changes."
+        }
+      },
+      "order": [
+        "base",
+        "candidate",
+        "candidate",
+        "base",
+        "candidate",
+        "base",
+        "base",
+        "candidate"
+      ],
+      "workloads": [
+        {
+          "name": "decode-c1",
+          "isl": 256,
+          "osl": 128,
+          "batch": 1,
+          "repeats": 5,
+          "warmup": 2
+        },
+        {
+          "name": "decode-c16",
+          "isl": 256,
+          "osl": 512,
+          "batch": 16,
+          "repeats": 5,
+          "warmup": 2
+        },
+        {
+          "name": "prefill-c16",
+          "isl": 8192,
+          "osl": 16,
+          "batch": 16,
+          "repeats": 3,
+          "warmup": 1
+        }
+      ],
+      "analysis": "Four adjacent balanced pairs; average repeats within each phase before paired log-ratio analysis. Retain every completed measurement. No outcome-dependent exclusions or stopping.",
+      "acceptance": "Entire attempt invalid on failed requests, missing telemetry or active thermal slowdown. No model PR speedup claim without full-serving evidence.",
+      "input_sha256": "1093542e808da104c8152742cc61d494e6a04d721c2571bfe9030a6637dcac2a"
+    },
+    "workloads": [
+      {
+        "workload": {
+          "name": "decode-c1",
+          "isl": 256,
+          "osl": 128,
+          "batch": 1,
+          "repeats": 5,
+          "warmup": 2
+        },
+        "phases": [
+          {
+            "phase": 1,
+            "variant": "base",
+            "batch_latency_s": 1.4947964049875737,
+            "output_throughput": 85.63039058223055,
+            "unique_output_hashes": [
+              "16eca19a98b80e449d6625991c363767d2d112303a8bee8527cb943568b992c8"
+            ]
+          },
+          {
+            "phase": 2,
+            "variant": "candidate",
+            "batch_latency_s": 1.508443490229547,
+            "output_throughput": 84.85568125626081,
+            "unique_output_hashes": [
+              "16eca19a98b80e449d6625991c363767d2d112303a8bee8527cb943568b992c8"
+            ]
+          },
+          {
+            "phase": 3,
+            "variant": "candidate",
+            "batch_latency_s": 1.4905886892229319,
+            "output_throughput": 85.87211276017966,
+            "unique_output_hashes": [
+              "16eca19a98b80e449d6625991c363767d2d112303a8bee8527cb943568b992c8"
+            ]
+          },
+          {
+            "phase": 4,
+            "variant": "base",
+            "batch_latency_s": 1.538143837172538,
+            "output_throughput": 83.21718483447779,
+            "unique_output_hashes": [
+              "16eca19a98b80e449d6625991c363767d2d112303a8bee8527cb943568b992c8"
+            ]
+          },
+          {
+            "phase": 5,
+            "variant": "candidate",
+            "batch_latency_s": 1.5099916299805045,
+            "output_throughput": 84.76868179835712,
+            "unique_output_hashes": [
+              "16eca19a98b80e449d6625991c363767d2d112303a8bee8527cb943568b992c8"
+            ]
+          },
+          {
+            "phase": 6,
+            "variant": "base",
+            "batch_latency_s": 1.4933012291789054,
+            "output_throughput": 85.71612846684727,
+            "unique_output_hashes": [
+              "16eca19a98b80e449d6625991c363767d2d112303a8bee8527cb943568b992c8"
+            ]
+          },
+          {
+            "phase": 7,
+            "variant": "base",
+            "batch_latency_s": 1.4927090463228523,
+            "output_throughput": 85.75013350077559,
+            "unique_output_hashes": [
+              "16eca19a98b80e449d6625991c363767d2d112303a8bee8527cb943568b992c8"
+            ]
+          },
+          {
+            "phase": 8,
+            "variant": "candidate",
+            "batch_latency_s": 1.514576517418027,
+            "output_throughput": 84.51207220498037,
+            "unique_output_hashes": [
+              "16eca19a98b80e449d6625991c363767d2d112303a8bee8527cb943568b992c8"
+            ]
+          }
+        ],
+        "all_measured_batches_text_identical": true,
+        "metrics": {
+          "batch_latency_s": {
+            "base_mean": 1.5047376294154673,
+            "candidate_mean": 1.5059000817127526,
+            "base_sd": 0.022288118818637397,
+            "candidate_sd": 0.010534530058111202,
+            "phase_values": [
+              1.4947964049875737,
+              1.508443490229547,
+              1.4905886892229319,
+              1.538143837172538,
+              1.5099916299805045,
+              1.4933012291789054,
+              1.4927090463228523,
+              1.514576517418027
+            ],
+            "paired_ratios": [
+              1.0091297284342122,
+              0.9690827692441147,
+              1.0111768479630707,
+              1.0146495200448093
+            ],
+            "percent_change": 0.08356368987338382,
+            "percent_change_95ci": [
+              -3.299642196727357,
+              3.5851360678827286
+            ]
+          },
+          "output_throughput": {
+            "base_mean": 85.0784593460828,
+            "candidate_mean": 85.00213700494449,
+            "base_sd": 1.2418721048810197,
+            "candidate_sd": 0.5980445754473845,
+            "phase_values": [
+              85.63039058223055,
+              84.85568125626081,
+              85.87211276017966,
+              83.21718483447779,
+              84.76868179835712,
+              85.71612846684727,
+              85.75013350077559,
+              84.51207220498037
+            ],
+            "paired_ratios": [
+              0.9909528694111726,
+              1.0319036017738719,
+              0.9889466931668922,
+              0.9855619898739397
+            ],
+            "percent_change": -0.08349391927361453,
+            "percent_change_95ci": [
+              -3.461052622002883,
+              3.412233699734747
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "decode-c16",
+          "isl": 256,
+          "osl": 512,
+          "batch": 16,
+          "repeats": 5,
+          "warmup": 2
+        },
+        "phases": [
+          {
+            "phase": 1,
+            "variant": "base",
+            "batch_latency_s": 11.98636412275955,
+            "output_throughput": 683.4432790544997,
+            "unique_output_hashes": [
+              "3e98b1a6c19d9b1999307bd4517db265e8e1d952177724b822a4ea0e3d16f0ad",
+              "5904aa5ac999a32020efb56e5fd094262078b27b6249fd4ed66c57b1efb8501a",
+              "7a60647dee2c574c5fd2a1468f3d0c9627519e454baaba2ade08c54edcd694ca"
+            ]
+          },
+          {
+            "phase": 2,
+            "variant": "candidate",
+            "batch_latency_s": 11.377360103279353,
+            "output_throughput": 720.0264319346612,
+            "unique_output_hashes": [
+              "3e98b1a6c19d9b1999307bd4517db265e8e1d952177724b822a4ea0e3d16f0ad",
+              "7a60647dee2c574c5fd2a1468f3d0c9627519e454baaba2ade08c54edcd694ca",
+              "8984a289fb898b59db09d70eb90850b782ec2a425a33b9aed90a6c9a52d91371",
+              "907bca01a5be6f806ee29e2fceb3f6a4edf63277ce5356e1bf599b6743951f57"
+            ]
+          },
+          {
+            "phase": 3,
+            "variant": "candidate",
+            "batch_latency_s": 11.493369984440506,
+            "output_throughput": 712.7587479642756,
+            "unique_output_hashes": [
+              "3e98b1a6c19d9b1999307bd4517db265e8e1d952177724b822a4ea0e3d16f0ad",
+              "62b9899647ba9c274780a15db6f215111a81181035324c47e8a07932f1f0ec61",
+              "7a60647dee2c574c5fd2a1468f3d0c9627519e454baaba2ade08c54edcd694ca"
+            ]
+          },
+          {
+            "phase": 4,
+            "variant": "base",
+            "batch_latency_s": 11.691043000388891,
+            "output_throughput": 700.7073705680068,
+            "unique_output_hashes": [
+              "3e98b1a6c19d9b1999307bd4517db265e8e1d952177724b822a4ea0e3d16f0ad",
+              "5904aa5ac999a32020efb56e5fd094262078b27b6249fd4ed66c57b1efb8501a",
+              "62b9899647ba9c274780a15db6f215111a81181035324c47e8a07932f1f0ec61",
+              "7a60647dee2c574c5fd2a1468f3d0c9627519e454baaba2ade08c54edcd694ca"
+            ]
+          },
+          {
+            "phase": 5,
+            "variant": "candidate",
+            "batch_latency_s": 11.823418584559112,
+            "output_throughput": 692.8622158990808,
+            "unique_output_hashes": [
+              "014a3c2d8e1086ab31a6c60e7ef18c3dd94f2ea32b8c6be8ffd0358ca6484faf",
+              "5904aa5ac999a32020efb56e5fd094262078b27b6249fd4ed66c57b1efb8501a",
+              "62b9899647ba9c274780a15db6f215111a81181035324c47e8a07932f1f0ec61",
+              "68ef479f8337196e3e7e63d760509d4f57e7188fd91f013bf98591946a0261ee"
+            ]
+          },
+          {
+            "phase": 6,
+            "variant": "base",
+            "batch_latency_s": 11.465285067260265,
+            "output_throughput": 714.5046941216224,
+            "unique_output_hashes": [
+              "3e98b1a6c19d9b1999307bd4517db265e8e1d952177724b822a4ea0e3d16f0ad",
+              "68ef479f8337196e3e7e63d760509d4f57e7188fd91f013bf98591946a0261ee",
+              "7a60647dee2c574c5fd2a1468f3d0c9627519e454baaba2ade08c54edcd694ca",
+              "ec3c57aad5fbdf6f6f64b85c05c6db1633d39a1c75a68a94726366ed4cf3328e"
+            ]
+          },
+          {
+            "phase": 7,
+            "variant": "base",
+            "batch_latency_s": 11.292975560296327,
+            "output_throughput": 725.4066881009917,
+            "unique_output_hashes": [
+              "3e98b1a6c19d9b1999307bd4517db265e8e1d952177724b822a4ea0e3d16f0ad",
+              "5904aa5ac999a32020efb56e5fd094262078b27b6249fd4ed66c57b1efb8501a",
+              "8984a289fb898b59db09d70eb90850b782ec2a425a33b9aed90a6c9a52d91371",
+              "ec3c57aad5fbdf6f6f64b85c05c6db1633d39a1c75a68a94726366ed4cf3328e"
+            ]
+          },
+          {
+            "phase": 8,
+            "variant": "candidate",
+            "batch_latency_s": 11.434077940229326,
+            "output_throughput": 716.4547979140063,
+            "unique_output_hashes": [
+              "3e98b1a6c19d9b1999307bd4517db265e8e1d952177724b822a4ea0e3d16f0ad",
+              "5904aa5ac999a32020efb56e5fd094262078b27b6249fd4ed66c57b1efb8501a",
+              "63afd4ffeedaddd77c2ff52e665edb733a15bdb54e44befb851268cb0a3f1d5a"
+            ]
+          }
+        ],
+        "all_measured_batches_text_identical": false,
+        "metrics": {
+          "batch_latency_s": {
+            "base_mean": 11.608916937676259,
+            "candidate_mean": 11.532056653127075,
+            "base_sd": 0.29981112712500907,
+            "candidate_sd": 0.19993272546680974,
+            "phase_values": [
+              11.98636412275955,
+              11.377360103279353,
+              11.493369984440506,
+              11.691043000388891,
+              11.823418584559112,
+              11.465285067260265,
+              11.292975560296327,
+              11.434077940229326
+            ],
+            "paired_ratios": [
+              0.9491919306602885,
+              0.9830919263626171,
+              1.0312363377969134,
+              1.0124947033826128
+            ],
+            "percent_change": -0.6484187235469996,
+            "percent_change_95ci": [
+              -6.21610654507657,
+              5.24980717372271
+            ]
+          },
+          "output_throughput": {
+            "base_mean": 706.0155079612802,
+            "candidate_mean": 710.525548428006,
+            "base_sd": 18.127014731992777,
+            "candidate_sd": 12.143630471299923,
+            "phase_values": [
+              683.4432790544997,
+              720.0264319346612,
+              712.7587479642756,
+              700.7073705680068,
+              692.8622158990808,
+              714.5046941216224,
+              725.4066881009917,
+              716.4547979140063
+            ],
+            "paired_ratios": [
+              1.0535277088843011,
+              1.0171988734562614,
+              0.9697098166035873,
+              0.9876594876586814
+            ],
+            "percent_change": 0.6526506324471357,
+            "percent_change_95ci": [
+              -4.987949445890695,
+              6.628117383572177
+            ]
+          }
+        }
+      },
+      {
+        "workload": {
+          "name": "prefill-c16",
+          "isl": 8192,
+          "osl": 16,
+          "batch": 16,
+          "repeats": 3,
+          "warmup": 1
+        },
+        "phases": [
+          {
+            "phase": 1,
+            "variant": "base",
+            "batch_latency_s": 20.135324908575665,
+            "output_throughput": 12.713974130656776,
+            "unique_output_hashes": [
+              "a6b1a3016266bd4a065d07b5aabe83143cbc5cec2ff3111bfd5a44cf8e758ca3",
+              "b861dd4291743396caaeb37edebaca6154ab983a3cf190a9e672ecc589f407b3",
+              "ee0e9d8f70b989e7736969cc59259b0ba18ee95e0a280236cbd0b2371403ed82"
+            ]
+          },
+          {
+            "phase": 2,
+            "variant": "candidate",
+            "batch_latency_s": 20.31610264318685,
+            "output_throughput": 12.600842026452916,
+            "unique_output_hashes": [
+              "0ca2bfc2b38911b9242709b2d53c81a17f58bb5c8027a48f010b319dbd31a0a4",
+              "2279f6113786565b89a4eecd19d5390a6c036c141aa51bcbcdcf60b6752dc19a",
+              "6d578722cfafc13fe73d08040dd666dc9eea68a684b51f59d5195177cf1c8517"
+            ]
+          },
+          {
+            "phase": 3,
+            "variant": "candidate",
+            "batch_latency_s": 22.40178724533568,
+            "output_throughput": 11.427659641455719,
+            "unique_output_hashes": [
+              "79d1ad0c70474f70f289d1925033d6f2f00ef2eb7bbe7f8030813ddd7fa6805e",
+              "9099256cc569d1c741fe609618486e1157dc93e80eef6b2a3857ae2a34cdf077",
+              "ad56736b21f7b77be3960773ee1a129149db2998e1a4ddf883a8a560d390227b"
+            ]
+          },
+          {
+            "phase": 4,
+            "variant": "base",
+            "batch_latency_s": 22.671275779760133,
+            "output_throughput": 11.291821531655707,
+            "unique_output_hashes": [
+              "c6ed4d35debbd8d2c420efd73380f73caea3d2d831f46571bb00ef9def012eb3",
+              "cb501b5befdb2af1fd523ee99acf3c6f76fec91f3ede93f34f5e2d22f1f948ca",
+              "e4669d2809c6fe4b5ada4681cf6cbd7f864c74f91cdbc2d8ccefae87705a7ef1"
+            ]
+          },
+          {
+            "phase": 5,
+            "variant": "candidate",
+            "batch_latency_s": 22.660230353785057,
+            "output_throughput": 11.297325578918441,
+            "unique_output_hashes": [
+              "85aabbb8c9585f0c1204aa8afc2aae717fbb525c4da6bf34fcb9482e1b1c4cf6",
+              "904190f6f206da5acb97f47e2e2dec7ff5aa285f66185f878ce3434e4c2e61d6",
+              "b1af7f52de354dde6538c5fe8e1526f1c348782fb6eb9a3acfbf82853fd0f34c"
+            ]
+          },
+          {
+            "phase": 6,
+            "variant": "base",
+            "batch_latency_s": 21.86322756080578,
+            "output_throughput": 11.7091586449446,
+            "unique_output_hashes": [
+              "16f2ef8fefc92ec10f9216c78109d76c14143364f4545e5a2fa0139bdbe73907",
+              "71280e5c433e22b96199707dbe8050fd2d005603383fb41e68892c6f2fbb4e9d",
+              "e478b8f9a49680807c3dcc7d07f23294df3ea58efd6ec37e6cb2141d66ec3ff6"
+            ]
+          },
+          {
+            "phase": 7,
+            "variant": "base",
+            "batch_latency_s": 22.4677906272312,
+            "output_throughput": 11.394088731169022,
+            "unique_output_hashes": [
+              "5affc12d377ccabf4ddeb17ad0d3bee64e90914d23ef81c4b2c3b154a1682047",
+              "74488d993d300601803e5b35aaa5623fa6f001bdee65644d6ba3a066c44e1f0d",
+              "a234f60d05f82afd144c16f0cf49e614f5640dc0abb9f77e147327d14840e7c6"
+            ]
+          },
+          {
+            "phase": 8,
+            "variant": "candidate",
+            "batch_latency_s": 22.62913689405347,
+            "output_throughput": 11.312848616301942,
+            "unique_output_hashes": [
+              "05747161d96802d1f573aeb61b1d1ff4f9ff4f4eb70589c84117d790d9a1a492",
+              "3cde78ce5f58d41ad8576c1a7777d26f6ed3e83c3b51a3c494ac95c57746a564",
+              "f9589668eecfe3a664594305195e0b6a1396bc1fce1b0f0450d0bee6f65767a1"
+            ]
+          }
+        ],
+        "all_measured_batches_text_identical": false,
+        "metrics": {
+          "batch_latency_s": {
+            "base_mean": 21.784404719093196,
+            "candidate_mean": 22.001814284090266,
+            "base_sd": 1.1516993009639112,
+            "candidate_sd": 1.1296972284360236,
+            "phase_values": [
+              20.135324908575665,
+              20.31610264318685,
+              22.40178724533568,
+              22.671275779760133,
+              22.660230353785057,
+              21.86322756080578,
+              22.4677906272312,
+              22.62913689405347
+            ],
+            "paired_ratios": [
+              1.0089781384423646,
+              0.9881132170486391,
+              1.036454031810384,
+              1.0071812253149055
+            ],
+            "percent_change": 1.0035254942052185,
+            "percent_change_95ci": [
+              -2.1043121075544255,
+              4.210025813055352
+            ]
+          },
+          "output_throughput": {
+            "base_mean": 11.777260759606527,
+            "candidate_mean": 11.659668965782254,
+            "base_sd": 0.6492410658956987,
+            "candidate_sd": 0.6301354726099837,
+            "phase_values": [
+              12.713974130656776,
+              12.600842026452916,
+              11.427659641455719,
+              11.291821531655707,
+              11.297325578918441,
+              11.7091586449446,
+              11.394088731169022,
+              11.312848616301942
+            ],
+            "paired_ratios": [
+              0.991101751266658,
+              1.0120297783151462,
+              0.964828124845335,
+              0.9928699769868524
+            ],
+            "percent_change": -0.9935549173110647,
+            "percent_change_95ci": [
+              -4.039943163057848,
+              2.1495452484754676
+            ]
+          }
+        }
+      }
+    ],
+    "async_phases": 8,
+    "async_control": {
+      "output_throughput": {
+        "base_mean": 578.273411095227,
+        "candidate_mean": 572.6904788330676,
+        "base_sd": 8.496056561221318,
+        "candidate_sd": 9.432727740146982,
+        "phase_values": [
+          578.5925509699434,
+          581.744225106855,
+          579.5662505403384,
+          566.49658960617,
+          562.4010985675602,
+          581.5411218121874,
+          586.4633819926069,
+          567.0503411175168
+        ],
+        "paired_ratios": [
+          1.0054471391510797,
+          1.023071031977888,
+          0.9670874121764882,
+          0.9668981193520881
+        ],
+        "percent_change": -0.9674711480875028,
+        "percent_change_95ci": [
+          -5.347768426415446,
+          3.615536662549558
+        ]
+      },
+      "mean_ttft_ms": {
+        "base_mean": 858.7322070015944,
+        "candidate_mean": 872.4889995146441,
+        "base_sd": 6.3570108539725725,
+        "candidate_sd": 28.518560287842245,
+        "phase_values": [
+          855.2808486529102,
+          832.9469182244793,
+          872.4783808283973,
+          865.8467897803348,
+          899.1261256778671,
+          861.9994177788612,
+          851.8017717942712,
+          885.4045733278326
+        ],
+        "paired_ratios": [
+          0.9738870214811808,
+          1.007659081406013,
+          1.0430704558880926,
+          1.0394490862149524
+        ],
+        "percent_change": 1.5628237283955788,
+        "percent_change_95ci": [
+          -3.478902004845831,
+          6.867901194027194
+        ]
+      },
+      "mean_tpot_ms": {
+        "base_mean": 21.117699659946197,
+        "candidate_mean": 21.282192143920064,
+        "base_sd": 0.37414801009353893,
+        "candidate_sd": 0.29029113975589815,
+        "phase_values": [
+          21.124931867377637,
+          21.149899945444268,
+          20.942096236223993,
+          21.63701422829236,
+          21.581888652969685,
+          20.930566015651248,
+          20.778286528463543,
+          21.45488374104231
+        ],
+        "paired_ratios": [
+          1.0011819246671838,
+          0.9678829072839588,
+          1.0311182524558293,
+          1.0325627049011918
+        ],
+        "percent_change": 0.783673134471802,
+        "percent_change_95ci": [
+          -3.989453651203122,
+          5.794094052703372
+        ]
+      }
+    },
+    "accuracy": {
+      "total": 64,
+      "base_correct": 59,
+      "candidate_correct": 59,
+      "output_changes": [],
+      "base_truncated": 0,
+      "candidate_truncated": 0
+    },
+    "forward_complete": true,
+    "forward": {
+      "decode-c1": {
+        "base_mean": 8607.92041015625,
+        "candidate_mean": 8613.35986328125,
+        "base_sd": 10.4084184695555,
+        "candidate_sd": 8.485971908204572,
+        "phase_values": [
+          8615.2802734375,
+          8619.3603515625,
+          8607.359375,
+          8600.560546875
+        ],
+        "paired_ratios": [
+          1.0004735862323109,
+          1.0007905098845529
+        ],
+        "percent_change": 0.06320355112870175
+      },
+      "decode-c16": {
+        "base_mean": 18076.7998046875,
+        "candidate_mean": 17995.6884765625,
+        "base_sd": 140.65210139918273,
+        "candidate_sd": 0.5565703765980052,
+        "phase_values": [
+          18176.255859375,
+          17995.294921875,
+          17996.08203125,
+          17977.34375
+        ],
+        "paired_ratios": [
+          0.9900441026523807,
+          1.0010423275824605
+        ],
+        "percent_change": -0.44719728061757624
+      },
+      "prefill": {
+        "base_mean": 169433.859375,
+        "candidate_mean": 170131.3203125,
+        "base_sd": 416.5963795534369,
+        "candidate_sd": 2430.1823758732353,
+        "phase_values": [
+          169728.4375,
+          171849.71875,
+          168412.921875,
+          169139.28125
+        ],
+        "paired_ratios": [
+          1.0124980897794456,
+          0.9957055547970173
+        ],
+        "percent_change": 0.4066717013746574
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "glm": {
+    "base": {
+      "commit": "c10037c81424d2fd6a86b6bbed3da4a0043efdea",
+      "sha256": {
+        "tests/kernels/test_kpool_decode_update_batched.py": "e608425f2fbeeb8e87bb0956c6b66c4410650f052b96fd7cb391b83bb5409cf9",
+        "vllm/models/glm5next/common/attention.py": "f64cab51997dcdc5174b2323b2fb4c3a5e896d6ec9136d0140d542e016bc959f",
+        "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "b420f52ead3c1b3d6933ae83f28384cb11842259f1ca4cb80944141175584f94"
+      }
+    },
+    "candidate": {
+      "commit": "13646bd7479dfca139da53d8085e54165037ee8a",
+      "sha256": {
+        "tests/kernels/test_kpool_decode_update_batched.py": "e5d4b0d1a191c3c80e64736443683432bafd626450b462d9cf6979c8b8df605e",
+        "vllm/models/glm5next/common/attention.py": "69de7cb2dda3a3838e75a50c918eca2cd35d4a9b830bebb7ee0dfa74c6c5355f",
+        "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "2899fee573612fbf6c607565a8282e48ab5c15c8acda964c492376000063f5b5"
+      }
+    }
+  },
+  "cohort": {
+    "mode": "enforce-eager; default decode_backend auto",
+    "primary": "decode-c1 batch latency",
+    "planned_utc": "2026-12-11T09:18:40.847619+00:00",
+    "reason": "CPU dispatch savings are not captured by CUDA graph replay; independent follow-up after inconclusive graph-serving cohort. Retain all graph results and all eager trials."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "model": {
+    "model": "deepseek-ai/DeepSeek-V4-Flash-Base",
+    "revision": "8855555deef230a27a21a8d6f294b7b7497759b6",
+    "path": "/experiment/cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4-Flash-Base/snapshots/8855555deef230a27a21a8d6f294b7b7497759b6"
+  },
+  "order": [
+    "base",
+    "candidate",
+    "candidate",
+    "base"
+  ],
+  "scope": "Fixed-shape CUDA graph forward diagnostic, excluding host scheduling. Real checkpoint weights and real MoE routing; not serving latency."
+}

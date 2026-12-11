@@ -1,0 +1,9 @@
+{"event": "phase_start", "utc": "2026-12-11T07:23:25.349081+00:00", "unix": 1796973805.3490982, "phase": 1, "variant": "base", "command": ["/experiment/.venv/bin/python", "-m", "vllm.entrypoints.cli.main", "serve", "/experiment/cache/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/46a050bec13002ad29ee795c16e61cf4fa3c4a9c", "--served-model-name", "fusion-model", "--host", "127.0.0.1", "--port", "18480", "--tensor-parallel-size", "4", "--dtype", "bfloat16", "--max-model-len", "12288", "--max-num-batched-tokens", "4096", "--max-num-seqs", "32", "--gpu-memory-utilization", "0.95", "--no-enable-prefix-caching", "--generation-config", "vllm", "--seed", "0", "--attention-config", "{\"sparse_mla_shard_q\":false}", "--compilation-config", "{\"cudagraph_capture_sizes\":[1,2,4,8,16,32]}", "--profiler-config", "{\"profiler\": \"torch\", \"torch_profiler_dir\": \"/experiment/results/glm-fixed-batch-recheck/p01-profile\", \"torch_profiler_with_stack\": false}", "--language-model-only", "--additional-config", "{\"decode_backend\":\"stock\"}"], "source": "/experiment/source-glm-base"}
+{"event": "experiment_failed", "utc": "2026-12-11T07:24:15.423235+00:00", "unix": 1796973855.4232638, "error": "RuntimeError('Server exited: 1')"}
+Traceback (most recent call last):
+  File "/experiment/fusion-recheck-serve.py", line 101, in <module>
+    d.ready(server)
+    ~~~~~~~^^^^^^^^
+  File "/experiment/fusion-e2e-run.py", line 47, in ready
+    raise RuntimeError(f'Server exited: {server.returncode}')
+RuntimeError: Server exited: 1

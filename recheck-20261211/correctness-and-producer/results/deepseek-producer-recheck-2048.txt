@@ -1,0 +1,6 @@
+Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+{"tokens": 1, "median_us": {"base": 4.58, "candidate": 1.84}, "change_percent": -59.82532751091703, "paired_ratios": [0.431924882629108, 0.4, 0.38983050847457623, 0.4035087719298246]}
+{"tokens": 16, "median_us": {"base": 5.140499999999999, "candidate": 1.98}, "change_percent": -61.4823460752845, "paired_ratios": [0.37984496124031014, 0.3858267716535433, 0.3875968992248063, 0.3905487209529389]}
+{"tokens": 17, "median_us": {"base": 5.119999999999999, "candidate": 1.94}, "change_percent": -62.109375, "paired_ratios": [0.37984496124031014, 0.37984496124031014, 0.37795275590551186, 0.380952380952381]}
+{"tokens": 128, "median_us": {"base": 5.42, "candidate": 2.6}, "change_percent": -52.02952029520296, "paired_ratios": [0.4744525547445256, 0.4710144927536232, 0.48507462686567165, 0.48507462686567165]}
+{"tokens": 1024, "median_us": {"base": 11.560500000000001, "candidate": 7.680000000000001}, "change_percent": -33.566887245361364, "paired_ratios": [0.6666666666666666, 0.6609289853818874, 0.6620689655172415, 0.6643598615916956]}

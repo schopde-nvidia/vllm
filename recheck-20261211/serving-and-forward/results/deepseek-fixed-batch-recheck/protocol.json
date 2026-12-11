@@ -1,0 +1,97 @@
+{
+  "purpose": "Independent rerun: fixed prompt arrays submitted in one HTTP request, holding initial batch membership and token counts constant. Includes HTTP, scheduling, model execution and response serialization.",
+  "primary": "decode-c16 batch latency",
+  "model": {
+    "model": "deepseek-ai/DeepSeek-V4-Flash-Base",
+    "revision": "8855555deef230a27a21a8d6f294b7b7497759b6",
+    "path": "/experiment/cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4-Flash-Base/snapshots/8855555deef230a27a21a8d6f294b7b7497759b6"
+  },
+  "sources": {
+    "glm": {
+      "base": {
+        "commit": "c10037c81424d2fd6a86b6bbed3da4a0043efdea",
+        "sha256": {
+          "tests/kernels/test_kpool_decode_update_batched.py": "e608425f2fbeeb8e87bb0956c6b66c4410650f052b96fd7cb391b83bb5409cf9",
+          "vllm/models/glm5next/common/attention.py": "f64cab51997dcdc5174b2323b2fb4c3a5e896d6ec9136d0140d542e016bc959f",
+          "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "b420f52ead3c1b3d6933ae83f28384cb11842259f1ca4cb80944141175584f94"
+        }
+      },
+      "candidate": {
+        "commit": "eae1cdf1eeb442f32827eea733896c10143584d0",
+        "sha256": {
+          "tests/kernels/test_kpool_decode_update_batched.py": "e5d4b0d1a191c3c80e64736443683432bafd626450b462d9cf6979c8b8df605e",
+          "vllm/models/glm5next/common/attention.py": "8217b2a829f9884f6563e35e7d3b03c0e03b07ba24298878de8f39930846f65e",
+          "vllm/models/glm5next/nvidia/ops/kpool_compress.py": "2899fee573612fbf6c607565a8282e48ab5c15c8acda964c492376000063f5b5"
+        }
+      }
+    },
+    "deepseek": {
+      "base": {
+        "commit": "85ec4a73e4d3032323d7068be2b4b579b5929543",
+        "sha256": {
+          "tests/kernels/test_fused_quant_activation.py": "a87715a7881ecb39300e04a883b11c1c0ebcd0e8ed247ecca83cafc1dc197dde",
+          "vllm/models/deepseek_v4/nvidia/model.py": "9fe0d97203e016b1cce5e694295b4f35270d3bbf4490883680c9cdda07b3781e",
+          "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+          "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+        }
+      },
+      "candidate": {
+        "commit": "afb05e75f1647b58e82f60a78e77bbd3bc39e2c5",
+        "sha256": {
+          "tests/kernels/test_fused_quant_activation.py": "a87715a7881ecb39300e04a883b11c1c0ebcd0e8ed247ecca83cafc1dc197dde",
+          "vllm/models/deepseek_v4/nvidia/model.py": "9aacbf47afb59f2c1917328e7687e60d744acf973a06d165dfb49ca1e8620739",
+          "vllm/model_executor/kernels/linear/__init__.py": "0060eb759e85db8166b6dcfea386ca8cb3a16753ca04f3f8779c5d08d80888d7",
+          "vllm/model_executor/layers/quantization/fp8.py": "979f13a56de664192e33226a1242f17e4887123c77dfcf0e129d403c7f27c72f"
+        }
+      }
+    },
+    "baseline_test_overlay": {
+      "path": "tests/kernels/test_fused_quant_activation.py",
+      "reason": "Identical extended real-model-path regression test against baseline runtime."
+    },
+    "common_dependency": {
+      "pr": 60920,
+      "patch_sha256": "3a003a84462e312338fbb9c6aa1c4964ba1c2b52fa24e0652d5fbb14e5c8ebce",
+      "scope": "Identical grouped-weight layout selection dependency on both DeepSeek arms only; no PR changes."
+    }
+  },
+  "order": [
+    "base",
+    "candidate",
+    "candidate",
+    "base",
+    "candidate",
+    "base",
+    "base",
+    "candidate"
+  ],
+  "workloads": [
+    {
+      "name": "decode-c1",
+      "isl": 256,
+      "osl": 128,
+      "batch": 1,
+      "repeats": 5,
+      "warmup": 2
+    },
+    {
+      "name": "decode-c16",
+      "isl": 256,
+      "osl": 512,
+      "batch": 16,
+      "repeats": 5,
+      "warmup": 2
+    },
+    {
+      "name": "prefill-c16",
+      "isl": 8192,
+      "osl": 16,
+      "batch": 16,
+      "repeats": 3,
+      "warmup": 1
+    }
+  ],
+  "analysis": "Four adjacent balanced pairs; average repeats within each phase before paired log-ratio analysis. Retain every completed measurement. No outcome-dependent exclusions or stopping.",
+  "acceptance": "Entire attempt invalid on failed requests, missing telemetry or active thermal slowdown. No model PR speedup claim without full-serving evidence.",
+  "input_sha256": "1093542e808da104c8152742cc61d494e6a04d721c2571bfe9030a6637dcac2a"
+}

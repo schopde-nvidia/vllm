@@ -1,0 +1,39 @@
+{
+  "phase": 2,
+  "workload": "decode-c1",
+  "repeat": 0,
+  "warmup": false,
+  "batch_latency_s": 1.5176493050530553,
+  "output_throughput": 84.34096044047888,
+  "response": {
+    "id": "cmpl-a380428977f25141",
+    "object": "text_completion",
+    "created": 1796981123,
+    "model": "fusion-model",
+    "choices": [
+      {
+        "index": 0,
+        "text": " \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684 \u7684",
+        "logprobs": null,
+        "finish_reason": "length",
+        "stop_reason": null,
+        "token_ids": null,
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "routed_experts": null,
+        "weight_versions": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.35.0rc1.dev499+gf07ca0633-tp4-fea9cb92",
+    "usage": {
+      "prompt_tokens": 256,
+      "total_tokens": 384,
+      "completion_tokens": 128,
+      "completion_tokens_details": null
+    },
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  }
+}

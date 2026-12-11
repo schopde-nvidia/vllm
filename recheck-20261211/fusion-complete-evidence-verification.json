@@ -1,0 +1,13 @@
+{
+  "sha256": "3dbf60f5d3c27d718aa91309d2a61f0b37269c5c0090a85fc909c14d17c75d34",
+  "gzip_crc": "verified by full read",
+  "serving_complete": [
+    "glm",
+    "deepseek"
+  ],
+  "forward_complete": [
+    "glm",
+    "deepseek"
+  ],
+  "eager": "incomplete before candidate; retained"
+}

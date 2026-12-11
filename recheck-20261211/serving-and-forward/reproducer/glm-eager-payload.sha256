@@ -1,0 +1,5 @@
+7978bf552fa6764d073731a6a95d8bc8034ebb59550b337044395340e996a4a5  recheck-eager-manifest.json
+cd93876dfd478bc66fd61ff49f19db838b7c16d240a494b6e2dae594ef373b52  fusion-recheck-serve-eager.py
+5bed2792f50fecc8ca425c1ec923ee2a87ae5a41a95030f9ab533caa6a22866a  fusion-recheck-analyze-eager.py
+0d5163cbd7e2ab3be32931ee97f31b0607a7a7c79ee71dd835d36a1244992d31  fusion-run-glm-eager.sh
+6e429b264e8b9d7730860378e5be4b92d8823ae00cc48ecfcc57a0e45b8353b6  glm-eager-candidate.tar

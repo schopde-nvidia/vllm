@@ -1,0 +1,32 @@
+{
+  "decode-c1": {
+    "phase_medians_us": [
+      8122.92822265625,
+      8081.83984375,
+      8107.15234375,
+      8120.7841796875
+    ],
+    "paired_latency_change_percent": -0.3369910850143154,
+    "scope": "Two balanced pairs of GPU forward timing; excludes host scheduling and HTTP."
+  },
+  "decode-c16": {
+    "phase_medians_us": [
+      18463.50390625,
+      18372.287109375,
+      18464.86328125,
+      18596.9921875
+    ],
+    "paired_latency_change_percent": -0.6023207882152493,
+    "scope": "Two balanced pairs of GPU forward timing; excludes host scheduling and HTTP."
+  },
+  "prefill": {
+    "phase_medians_us": [
+      175897.953125,
+      175911.5,
+      176103.390625,
+      175814.71875
+    ],
+    "paired_latency_change_percent": 0.08591567200539885,
+    "scope": "Two balanced pairs of GPU forward timing; excludes host scheduling and HTTP."
+  }
+}

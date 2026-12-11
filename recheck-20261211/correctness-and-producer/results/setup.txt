@@ -1,0 +1,242 @@
+Using CPython 3.14.10 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 32 packages in 494ms
+Downloading anthropic (2.9MiB)
+Downloading pygments (1.2MiB)
+Downloading nvidia-cuda-cupti (12.0MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading cupti-python (5.2MiB)
+Downloading hypothesis (1.4MiB)
+Downloading cuda-bindings (7.1MiB)
+Downloading numpy (14.6MiB)
+ Downloaded pygments
+ Downloaded hypothesis
+ Downloaded pydantic-core
+ Downloaded cupti-python
+ Downloaded cuda-bindings
+ Downloaded nvidia-cuda-cupti
+ Downloaded anthropic
+ Downloaded numpy
+Prepared 32 packages in 242ms
+Installed 32 packages in 445ms
+Bytecode compiled 4969 files in 489ms
+ + annotated-types==0.8.0
+ + anthropic==2.20.0
+ + anyio==4.16.0
+ + cuda-bindings==13.5.1
+ + cuda-pathfinder==1.9.1
+ + cupti-python==13.5.0
+ + docstring-parser==0.18.0
+ + expecttest==0.3.0
+ + h11==0.16.0
+ + httpcore2==2.18.1
+ + httpx2==2.18.1
+ + hypothesis==6.171.0
+ + idna==3.22
+ + iniconfig==2.3.1
+ + jiter==0.19.0
+ + meteorjson==3.13.0
+ + numpy==2.5.5
+ + nvidia-cuda-cupti==13.5.76
+ + opentelemetry-api==1.46.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pyelftools==0.33
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + tblib==3.2.2
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+
+Fetching 50 files:   0%|          | 0/50 [00:00<?, ?it/s]
+
+Fetching 69 files:   0%|          | 0/69 [00:00<?, ?it/s][AYour IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+Fetching 69 files:   4%|▍         | 3/69 [00:00<00:02, 29.84it/s][A
+Fetching 50 files:   4%|▍         | 2/50 [00:05<02:20,  2.92s/it]
+Fetching 50 files:   6%|▌         | 3/50 [00:18<05:35,  7.14s/it]
+
+Fetching 69 files:   4%|▍         | 3/69 [00:19<00:02, 29.84it/s][A
+Fetching 50 files:   8%|▊         | 4/50 [00:27<06:00,  7.83s/it]
+Fetching 50 files:  10%|█         | 5/50 [00:34<05:38,  7.52s/it]
+Fetching 50 files:  12%|█▏        | 6/50 [00:47<06:44,  9.20s/it]
+Fetching 50 files:  14%|█▍        | 7/50 [00:48<04:49,  6.74s/it]
+
+Fetching 69 files:   6%|▌         | 4/69 [00:51<18:01, 16.64s/it][A
+Fetching 50 files:  16%|█▌        | 8/50 [00:53<04:11,  5.98s/it]
+Fetching 50 files:  18%|█▊        | 9/50 [00:54<03:01,  4.43s/it]
+
+Fetching 69 files:   7%|▋         | 5/69 [00:54<13:03, 12.25s/it][A
+
+Fetching 69 files:  10%|█         | 7/69 [01:02<08:36,  8.34s/it][A
+
+Fetching 69 files:  12%|█▏        | 8/69 [01:11<08:41,  8.54s/it][A
+
+Fetching 69 files:  13%|█▎        | 9/69 [01:13<06:53,  6.89s/it][A
+
+Fetching 69 files:  14%|█▍        | 10/69 [01:16<05:42,  5.81s/it][A
+
+Fetching 69 files:  16%|█▌        | 11/69 [01:20<05:01,  5.19s/it][A
+Fetching 50 files:  20%|██        | 10/50 [01:30<09:22, 14.07s/it]
+Fetching 50 files:  22%|██▏       | 11/50 [01:30<06:28,  9.96s/it]
+Fetching 50 files:  24%|██▍       | 12/50 [01:35<05:17,  8.36s/it]
+Fetching 50 files:  26%|██▌       | 13/50 [01:36<03:50,  6.23s/it]
+Fetching 50 files:  28%|██▊       | 14/50 [01:42<03:38,  6.07s/it]
+
+Fetching 69 files:  17%|█▋        | 12/69 [01:45<10:29, 11.05s/it][A
+Fetching 50 files:  30%|███       | 15/50 [01:46<03:12,  5.49s/it]
+Fetching 50 files:  32%|███▏      | 16/50 [01:50<02:46,  4.89s/it]
+Fetching 50 files:  34%|███▍      | 17/50 [01:55<02:44,  5.00s/it]
+
+Fetching 69 files:  19%|█▉        | 13/69 [01:56<10:11, 10.92s/it][A
+
+Fetching 69 files:  20%|██        | 14/69 [01:59<07:52,  8.60s/it][A
+
+Fetching 69 files:  22%|██▏       | 15/69 [02:00<05:37,  6.25s/it][A
+
+Fetching 69 files:  23%|██▎       | 16/69 [02:02<04:22,  4.96s/it][A
+
+Fetching 69 files:  25%|██▍       | 17/69 [02:05<03:56,  4.54s/it][A
+
+Fetching 69 files:  28%|██▊       | 19/69 [02:06<02:13,  2.66s/it][A
+Fetching 50 files:  36%|███▌      | 18/50 [02:10<04:14,  7.95s/it]
+Fetching 50 files:  38%|███▊      | 19/50 [02:18<04:08,  8.03s/it]
+Fetching 50 files:  40%|████      | 20/50 [02:19<02:56,  5.90s/it]
+Fetching 50 files:  42%|████▏     | 21/50 [02:21<02:20,  4.84s/it]
+Fetching 50 files:  44%|████▍     | 22/50 [02:26<02:17,  4.92s/it]
+
+Fetching 69 files:  29%|██▉       | 20/69 [02:26<05:42,  6.98s/it][A
+Fetching 50 files:  46%|████▌     | 23/50 [02:33<02:25,  5.41s/it]
+Fetching 50 files:  48%|████▊     | 24/50 [02:35<01:54,  4.42s/it]
+Fetching 50 files:  50%|█████     | 25/50 [02:39<01:44,  4.19s/it]
+
+Fetching 69 files:  30%|███       | 21/69 [02:43<07:42,  9.63s/it][A
+
+Fetching 69 files:  32%|███▏      | 22/69 [02:44<05:36,  7.16s/it][A
+
+Fetching 69 files:  33%|███▎      | 23/69 [02:45<04:05,  5.34s/it][A
+
+Fetching 69 files:  35%|███▍      | 24/69 [02:47<03:17,  4.38s/it][A
+
+Fetching 69 files:  36%|███▌      | 25/69 [02:48<02:30,  3.43s/it][A
+
+Fetching 69 files:  38%|███▊      | 26/69 [02:50<02:09,  3.02s/it][A
+
+Fetching 69 files:  39%|███▉      | 27/69 [02:51<01:42,  2.44s/it][A
+Fetching 50 files:  52%|█████▏    | 26/50 [02:52<02:50,  7.11s/it]
+Fetching 50 files:  54%|█████▍    | 27/50 [03:00<02:44,  7.15s/it]
+Fetching 50 files:  56%|█████▌    | 28/50 [03:05<02:25,  6.63s/it]
+Fetching 50 files:  58%|█████▊    | 29/50 [03:07<01:49,  5.20s/it]
+Fetching 50 files:  60%|██████    | 30/50 [03:07<01:15,  3.78s/it]
+
+Fetching 69 files:  41%|████      | 28/69 [03:12<05:29,  8.04s/it][A
+Fetching 50 files:  62%|██████▏   | 31/50 [03:19<01:55,  6.08s/it]
+
+Fetching 69 files:  42%|████▏     | 29/69 [03:22<05:44,  8.61s/it][A
+Fetching 50 files:  64%|██████▍   | 32/50 [03:22<01:35,  5.29s/it]
+Fetching 50 files:  66%|██████▌   | 33/50 [03:24<01:12,  4.27s/it]
+
+Fetching 69 files:  43%|████▎     | 30/69 [03:29<05:14,  8.07s/it][A
+
+Fetching 69 files:  45%|████▍     | 31/69 [03:29<03:39,  5.79s/it][A
+
+Fetching 69 files:  46%|████▋     | 32/69 [03:30<02:35,  4.19s/it][A
+
+Fetching 69 files:  48%|████▊     | 33/69 [03:31<02:04,  3.46s/it][A
+
+Fetching 69 files:  49%|████▉     | 34/69 [03:36<02:09,  3.69s/it][A
+
+Fetching 69 files:  51%|█████     | 35/69 [03:43<02:43,  4.82s/it][A
+Fetching 50 files:  68%|██████▊   | 34/50 [03:46<02:33,  9.58s/it]
+Fetching 50 files:  70%|███████   | 35/50 [03:52<02:04,  8.30s/it]
+Fetching 50 files:  72%|███████▏  | 36/50 [04:01<01:59,  8.52s/it]
+Fetching 50 files:  74%|███████▍  | 37/50 [04:05<01:34,  7.28s/it]
+Fetching 50 files:  76%|███████▌  | 38/50 [04:08<01:12,  6.04s/it]
+
+Fetching 69 files:  52%|█████▏    | 36/69 [04:09<06:05, 11.07s/it][A
+Fetching 50 files:  78%|███████▊  | 39/50 [04:12<01:00,  5.49s/it]
+
+Fetching 69 files:  54%|█████▎    | 37/69 [04:13<04:44,  8.90s/it][A
+Fetching 50 files:  80%|████████  | 40/50 [04:17<00:52,  5.20s/it]
+Fetching 50 files:  82%|████████▏ | 41/50 [04:17<00:33,  3.68s/it]
+Fetching 50 files:  84%|████████▍ | 42/50 [04:17<00:21,  2.63s/it]
+Fetching 50 files:  88%|████████▊ | 44/50 [04:23<00:16,  2.74s/it]
+
+Fetching 69 files:  55%|█████▌    | 38/69 [04:24<04:56,  9.58s/it][A
+
+Fetching 69 files:  57%|█████▋    | 39/69 [04:26<03:36,  7.23s/it][A
+
+Fetching 69 files:  58%|█████▊    | 40/69 [04:28<02:51,  5.91s/it][A
+
+Fetching 69 files:  59%|█████▉    | 41/69 [04:33<02:33,  5.50s/it][A
+
+Fetching 69 files:  61%|██████    | 42/69 [04:35<01:57,  4.34s/it][A
+
+Fetching 69 files:  62%|██████▏   | 43/69 [04:35<01:24,  3.26s/it][A
+Fetching 50 files:  90%|█████████ | 45/50 [04:36<00:26,  5.21s/it]
+Fetching 50 files:  92%|█████████▏| 46/50 [04:39<00:18,  4.67s/it]
+Fetching 50 files:  94%|█████████▍| 47/50 [04:44<00:14,  4.94s/it]
+Fetching 50 files:  96%|█████████▌| 48/50 [04:45<00:07,  3.69s/it]
+Fetching 50 files:  98%|█████████▊| 49/50 [04:46<00:03,  3.01s/it]
+
+Fetching 69 files:  64%|██████▍   | 44/69 [04:47<02:26,  5.87s/it][A
+
+Fetching 69 files:  65%|██████▌   | 45/69 [04:52<02:10,  5.43s/it][A
+
+Fetching 69 files:  67%|██████▋   | 46/69 [05:01<02:31,  6.61s/it][A
+
+Fetching 69 files:  68%|██████▊   | 47/69 [05:09<02:32,  6.92s/it][A
+Fetching 50 files: 100%|██████████| 50/50 [05:19<00:00, 11.78s/it]
+Fetching 50 files: 100%|██████████| 50/50 [05:19<00:00,  6.40s/it]
+MODEL_READY deepseek
+
+
+Fetching 69 files:  70%|██████▉   | 48/69 [05:22<03:08,  8.97s/it][A
+
+Fetching 69 files:  71%|███████   | 49/69 [05:23<02:11,  6.57s/it][A
+
+Fetching 69 files:  72%|███████▏  | 50/69 [05:24<01:29,  4.70s/it][A
+
+Fetching 69 files:  75%|███████▌  | 52/69 [05:24<00:43,  2.56s/it][A
+
+Fetching 69 files:  77%|███████▋  | 53/69 [05:25<00:37,  2.34s/it][A
+
+Fetching 69 files:  78%|███████▊  | 54/69 [05:28<00:34,  2.29s/it][A
+
+Fetching 69 files:  80%|███████▉  | 55/69 [05:30<00:33,  2.39s/it][A
+
+Fetching 69 files:  81%|████████  | 56/69 [05:36<00:44,  3.43s/it][A
+
+Fetching 69 files:  83%|████████▎ | 57/69 [05:47<01:05,  5.44s/it][A
+
+Fetching 69 files:  84%|████████▍ | 58/69 [05:50<00:51,  4.66s/it][A
+
+Fetching 69 files:  86%|████████▌ | 59/69 [05:50<00:33,  3.35s/it][A
+
+Fetching 69 files:  87%|████████▋ | 60/69 [05:50<00:21,  2.40s/it][A
+
+Fetching 69 files:  88%|████████▊ | 61/69 [05:51<00:15,  1.95s/it][A
+
+Fetching 69 files:  91%|█████████▏| 63/69 [05:52<00:07,  1.31s/it][A
+
+Fetching 69 files:  93%|█████████▎| 64/69 [05:55<00:08,  1.69s/it][A
+
+Fetching 69 files:  94%|█████████▍| 65/69 [05:56<00:06,  1.51s/it][A
+
+Fetching 69 files:  96%|█████████▌| 66/69 [05:59<00:05,  1.84s/it][A
+
+Fetching 69 files:  97%|█████████▋| 67/69 [06:01<00:03,  1.95s/it][A
+
+Fetching 69 files:  99%|█████████▊| 68/69 [06:01<00:01,  1.45s/it][A
+
+Fetching 69 files: 100%|██████████| 69/69 [06:01<00:00,  1.13s/it][A
+Fetching 69 files: 100%|██████████| 69/69 [06:01<00:00,  5.24s/it]
+MODEL_READY glm

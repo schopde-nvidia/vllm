@@ -1,0 +1,39 @@
+{
+  "phase": 1,
+  "workload": "decode-c1",
+  "repeat": 4,
+  "warmup": false,
+  "batch_latency_s": 1.3730312841944396,
+  "output_throughput": 93.22438714504446,
+  "response": {
+    "id": "cmpl-b65f720899cc24a8",
+    "object": "text_completion",
+    "created": 1796976044,
+    "model": "fusion-model",
+    "choices": [
+      {
+        "index": 0,
+        "text": "\t\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t\"\t",
+        "logprobs": null,
+        "finish_reason": "length",
+        "stop_reason": null,
+        "token_ids": null,
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "routed_experts": null,
+        "weight_versions": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.35.0rc1.dev499+gf07ca0633-tp4-d5239f76",
+    "usage": {
+      "prompt_tokens": 256,
+      "total_tokens": 384,
+      "completion_tokens": 128,
+      "completion_tokens_details": null
+    },
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  }
+}

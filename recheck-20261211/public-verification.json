@@ -1,0 +1,8 @@
+{
+  "analysis_recomputed": "equivalent within 1e-10 absolute / 1e-12 relative numeric tolerance across runtimes",
+  "complete_graph_serving_cohorts": 2,
+  "phases_per_cohort": 8,
+  "thermal_validation": "pass",
+  "identifier_scan": "pass",
+  "public_checksums": "SHA256SUMS"
+}

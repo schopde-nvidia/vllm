@@ -1,0 +1,224 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /experiment/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+CPUs: cpu_count 128, usable 128, cgroup quota None, torch threads 4
+rootdir: /experiment/source-deepseek-base/tests/kernels
+configfile: ../../../../dev/null
+plugins: anyio-4.16.0, hypothesis-6.171.0
+collecting ... collected 253 items / 241 deselected / 12 selected
+
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[False-False-1] PASSED [  8%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[False-False-17] PASSED [ 16%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[False-False-129] PASSED [ 25%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[False-True-1] PASSED [ 33%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[False-True-17] PASSED [ 41%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[False-True-129] PASSED [ 50%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-False-1] PASSED [ 58%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-False-17] PASSED [ 66%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-False-129] PASSED [ 75%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-True-1] FAILED [ 83%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-True-17] FAILED [ 91%]
+tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-True-129] FAILED [100%]
+
+=================================== FAILURES ===================================
+____________ test_clamped_swiglu_manual_quant_consumer[True-True-1] ____________
+
+tmp_path = PosixPath('/experiment/tmp/pytest-of-unknown/pytest-0/test_clamped_swiglu_manual_qua9')
+dist_init = None, tokens = 1, block_fp8 = True, cuda_activation = True
+
+    @pytest.mark.skipif(
+        not current_platform.is_cuda() or not current_platform.has_device_capability(90),
+        reason="CUDA SM90+ block-FP8 consumer",
+    )
+    @pytest.mark.parametrize("tokens", [1, 17, 129])
+    @pytest.mark.parametrize("block_fp8", [False, True])
+    @pytest.mark.parametrize("cuda_activation", [False, True])
+    @torch.inference_mode()
+    def test_clamped_swiglu_manual_quant_consumer(
+        tmp_path, dist_init, tokens, block_fp8, cuda_activation
+    ):
+        """The manual producer preserves activation settings and the consumer format."""
+        from transformers import DeepseekV4Config
+    
+        from vllm.models.deepseek_v4.nvidia.model import DeepseekV4MLP
+    
+        hf_config = DeepseekV4Config(
+            hidden_size=256, architectures=["DeepseekV4ForCausalLM"]
+        )
+        hf_config.save_pretrained(tmp_path)
+        config = VllmConfig(
+            model_config=ModelConfig(model=str(tmp_path), dtype="bfloat16"),
+            compilation_config=CompilationConfig(
+                mode=0,
+                custom_ops=(
+                    ["all"] if cuda_activation else ["all", "-silu_and_mul_with_clamp"]
+                ),
+            ),
+            kernel_config=KernelConfig(linear_backend="cutlass"),
+        )
+        quant_config = Fp8Config(weight_block_size=[128, 128]) if block_fp8 else None
+        generator = torch.Generator(device="cuda").manual_seed(0)
+        with (
+            set_current_vllm_config(config),
+            set_default_torch_dtype(torch.bfloat16),
+            torch.device("cuda"),
+        ):
+            mlp = DeepseekV4MLP(
+                256, 512, "silu", swiglu_limit=10.0, quant_config=quant_config
+            )
+            for linear in (mlp.gate_up_proj, mlp.down_proj):
+                linear.weight.copy_(torch.randn(linear.weight.shape, generator=generator))
+                if block_fp8:
+                    linear.weight_scale_inv.fill_(0.04)
+                    linear.quant_method.process_weights_after_loading(linear)
+            x = torch.randn(tokens, 256, generator=generator) * 64
+            gate_up, _ = mlp.gate_up_proj(x)
+            expected_mlp, _ = mlp.down_proj(mlp.act_fn(gate_up))
+            inputs = []
+            with mlp.down_proj.register_forward_pre_hook(
+                lambda module, args: inputs.append(args[0])
+            ):
+                actual_mlp = mlp(x)
+>           assert isinstance(inputs[0], QuantizedActivation) == (
+                block_fp8 and cuda_activation
+            )
+E           AssertionError: assert False == ((True and True))
+E            +  where False = isinstance(tensor([[-4.5759e-12,  9.2115e-21,  2.2055e-11,  1.0000e+02,  8.1532e-17,\n          1.0000e+02,  1.3586e-11,  1.0000e+02,  3.3398e-01, -2.4219e-01,\n         -1.0000e+02, -1.0000e+02, -1.0000e+02,  8.3819e-07,  3.2234e-04,\n          1.0000e+02, -1.0000e+02, -1.0000e+02, -1.0000e+02, -1.5380e-24,\n         -1.0000e+02, -4.5500e+01, -2.3426e-26, -4.0770e-05, -8.3594e-01,\n          6.3503e-29,  1.0000e+02,  1.0000e+02,  7.6000e+01,  1.0000e+02,\n         -7.9274e-06,  1.0000e+02,  1.1719e-02,  1.0000e+02, -1.0186e-08,\n          2.6367e-02,  1.1635e-04,  1.0000e+02, -2.1607e-06,  3.9836e-10,\n         -1.0000e+02, -1.0000e+02,  1.6378e-22,  2.6406e+00,  1.0478e-15,\n          3.8999e-09, -3.1530e-14, -1.0000e+02, -7.1468e-22, -8.8010e-08,\n         -1.3203e+00, -3.1530e-14, -1.6113e-02,  6.6310e-07, -5.4500e+01,\n         -6.5613e-04, -1.0000e+02, -3.8184e-08,  6.3008e-26, -1.0000e+02,\n         -1.0000e+02, -1.0478e-15,  1.0000e+02, -1.0000e+02, -1.4687e-04,\n          9.5500e+01, -5.6763e-03, -1.4688e+01,  5.3532e-19, -1.0000e+02,\n         -5.5000e+00,  9.4375e+00, -1.0000e+02,  1.0000e+02,  1.0000e+02,\n          5.8265e-13,  1.0000e+02,  4.5606e-31,  2.2769e-05,  1.0000e+02,\n         -8.91...5183e-06, -2.6758e-01,  1.0000e+02,\n         -7.9000e+01, -4.7646e-22, -4.8518e-18, -8.3819e-07,  6.9375e+00,\n          1.0000e+02, -1.9222e-06,  8.6000e+01, -3.4332e-05, -1.7977e-12,\n         -1.0000e+02, -8.0500e+01, -1.8500e+01, -6.0547e-02,  3.6000e+01,\n          1.0000e+02, -6.5500e+01, -1.0000e+02,  1.0000e+02, -1.8359e+00,\n         -7.5000e+01, -1.0000e+02, -8.8254e-30, -1.7456e-02, -3.9500e+01,\n         -2.3689e-32,  1.2264e-30, -1.0000e+02, -8.2045e-32, -1.0395e-04,\n          3.9969e-21, -4.0500e+01,  1.0000e+02, -3.5250e-15,  1.8438e+00,\n         -1.0000e+02,  3.1102e-21,  1.5348e-11,  1.0000e+02,  1.6797e-01,\n         -1.0000e+02, -2.1649e-15,  7.5000e+01,  6.6310e-07,  2.4844e+00,\n         -1.0395e-04, -1.2020e-24,  1.0000e+02, -1.0000e+02,  1.0234e+00,\n          8.2218e-10, -7.8886e-28,  1.9455e-03, -1.0000e+02,  1.0000e+02,\n          6.7188e-01,  1.4000e+01, -1.0000e+02,  1.4062e+01, -1.0000e+02,\n          5.7515e-25,  4.9500e+01, -2.3426e-26,  4.1250e+00, -1.0000e+02,\n         -2.7313e-03, -1.0000e+02,  1.0000e+02,  8.2218e-10, -7.9274e-06,\n          9.5000e+00, -5.7000e+01,  1.1635e-04,  1.0000e+02,  1.0000e+02,\n          1.0000e+02, -1.0000e+02]], device='cuda:0'), QuantizedActivation)
+
+tests/kernels/test_fused_quant_activation.py:197: AssertionError
+___________ test_clamped_swiglu_manual_quant_consumer[True-True-17] ____________
+
+tmp_path = PosixPath('/experiment/tmp/pytest-of-unknown/pytest-0/test_clamped_swiglu_manual_qua10')
+dist_init = None, tokens = 17, block_fp8 = True, cuda_activation = True
+
+    @pytest.mark.skipif(
+        not current_platform.is_cuda() or not current_platform.has_device_capability(90),
+        reason="CUDA SM90+ block-FP8 consumer",
+    )
+    @pytest.mark.parametrize("tokens", [1, 17, 129])
+    @pytest.mark.parametrize("block_fp8", [False, True])
+    @pytest.mark.parametrize("cuda_activation", [False, True])
+    @torch.inference_mode()
+    def test_clamped_swiglu_manual_quant_consumer(
+        tmp_path, dist_init, tokens, block_fp8, cuda_activation
+    ):
+        """The manual producer preserves activation settings and the consumer format."""
+        from transformers import DeepseekV4Config
+    
+        from vllm.models.deepseek_v4.nvidia.model import DeepseekV4MLP
+    
+        hf_config = DeepseekV4Config(
+            hidden_size=256, architectures=["DeepseekV4ForCausalLM"]
+        )
+        hf_config.save_pretrained(tmp_path)
+        config = VllmConfig(
+            model_config=ModelConfig(model=str(tmp_path), dtype="bfloat16"),
+            compilation_config=CompilationConfig(
+                mode=0,
+                custom_ops=(
+                    ["all"] if cuda_activation else ["all", "-silu_and_mul_with_clamp"]
+                ),
+            ),
+            kernel_config=KernelConfig(linear_backend="cutlass"),
+        )
+        quant_config = Fp8Config(weight_block_size=[128, 128]) if block_fp8 else None
+        generator = torch.Generator(device="cuda").manual_seed(0)
+        with (
+            set_current_vllm_config(config),
+            set_default_torch_dtype(torch.bfloat16),
+            torch.device("cuda"),
+        ):
+            mlp = DeepseekV4MLP(
+                256, 512, "silu", swiglu_limit=10.0, quant_config=quant_config
+            )
+            for linear in (mlp.gate_up_proj, mlp.down_proj):
+                linear.weight.copy_(torch.randn(linear.weight.shape, generator=generator))
+                if block_fp8:
+                    linear.weight_scale_inv.fill_(0.04)
+                    linear.quant_method.process_weights_after_loading(linear)
+            x = torch.randn(tokens, 256, generator=generator) * 64
+            gate_up, _ = mlp.gate_up_proj(x)
+            expected_mlp, _ = mlp.down_proj(mlp.act_fn(gate_up))
+            inputs = []
+            with mlp.down_proj.register_forward_pre_hook(
+                lambda module, args: inputs.append(args[0])
+            ):
+                actual_mlp = mlp(x)
+>           assert isinstance(inputs[0], QuantizedActivation) == (
+                block_fp8 and cuda_activation
+            )
+E           AssertionError: assert False == ((True and True))
+E            +  where False = isinstance(tensor([[-4.5759e-12,  9.2115e-21,  2.2055e-11,  ...,  1.0000e+02,\n          1.0000e+02, -1.0000e+02],\n        [-1.0000e+02,  1.0000e+02,  1.6016e-01,  ...,  1.2695e-01,\n          6.5847e-10,  6.4837e-14],\n        [-1.6880e-09, -1.0000e+02,  1.7991e-23,  ...,  1.0000e+02,\n         -1.0000e+02, -1.0000e+02],\n        ...,\n        [-1.3589e-13,  5.3000e+01,  1.0000e+02,  ..., -9.5500e+01,\n         -1.0000e+02, -3.8184e-08],\n        [-1.9084e-26, -2.0750e+01, -1.0000e+02,  ..., -1.0000e+02,\n         -1.0000e+02, -2.2204e-14],\n        [ 1.0000e+02, -3.4500e+01,  2.5391e-01,  ..., -5.6000e+01,\n         -2.4113e-16, -3.7947e-18]], device='cuda:0'), QuantizedActivation)
+
+tests/kernels/test_fused_quant_activation.py:197: AssertionError
+___________ test_clamped_swiglu_manual_quant_consumer[True-True-129] ___________
+
+tmp_path = PosixPath('/experiment/tmp/pytest-of-unknown/pytest-0/test_clamped_swiglu_manual_qua11')
+dist_init = None, tokens = 129, block_fp8 = True, cuda_activation = True
+
+    @pytest.mark.skipif(
+        not current_platform.is_cuda() or not current_platform.has_device_capability(90),
+        reason="CUDA SM90+ block-FP8 consumer",
+    )
+    @pytest.mark.parametrize("tokens", [1, 17, 129])
+    @pytest.mark.parametrize("block_fp8", [False, True])
+    @pytest.mark.parametrize("cuda_activation", [False, True])
+    @torch.inference_mode()
+    def test_clamped_swiglu_manual_quant_consumer(
+        tmp_path, dist_init, tokens, block_fp8, cuda_activation
+    ):
+        """The manual producer preserves activation settings and the consumer format."""
+        from transformers import DeepseekV4Config
+    
+        from vllm.models.deepseek_v4.nvidia.model import DeepseekV4MLP
+    
+        hf_config = DeepseekV4Config(
+            hidden_size=256, architectures=["DeepseekV4ForCausalLM"]
+        )
+        hf_config.save_pretrained(tmp_path)
+        config = VllmConfig(
+            model_config=ModelConfig(model=str(tmp_path), dtype="bfloat16"),
+            compilation_config=CompilationConfig(
+                mode=0,
+                custom_ops=(
+                    ["all"] if cuda_activation else ["all", "-silu_and_mul_with_clamp"]
+                ),
+            ),
+            kernel_config=KernelConfig(linear_backend="cutlass"),
+        )
+        quant_config = Fp8Config(weight_block_size=[128, 128]) if block_fp8 else None
+        generator = torch.Generator(device="cuda").manual_seed(0)
+        with (
+            set_current_vllm_config(config),
+            set_default_torch_dtype(torch.bfloat16),
+            torch.device("cuda"),
+        ):
+            mlp = DeepseekV4MLP(
+                256, 512, "silu", swiglu_limit=10.0, quant_config=quant_config
+            )
+            for linear in (mlp.gate_up_proj, mlp.down_proj):
+                linear.weight.copy_(torch.randn(linear.weight.shape, generator=generator))
+                if block_fp8:
+                    linear.weight_scale_inv.fill_(0.04)
+                    linear.quant_method.process_weights_after_loading(linear)
+            x = torch.randn(tokens, 256, generator=generator) * 64
+            gate_up, _ = mlp.gate_up_proj(x)
+            expected_mlp, _ = mlp.down_proj(mlp.act_fn(gate_up))
+            inputs = []
+            with mlp.down_proj.register_forward_pre_hook(
+                lambda module, args: inputs.append(args[0])
+            ):
+                actual_mlp = mlp(x)
+>           assert isinstance(inputs[0], QuantizedActivation) == (
+                block_fp8 and cuda_activation
+            )
+E           AssertionError: assert False == ((True and True))
+E            +  where False = isinstance(tensor([[-4.5759e-12,  9.2115e-21,  2.2055e-11,  ...,  1.0000e+02,\n          1.0000e+02, -1.0000e+02],\n        [-1.0000e+02,  1.0000e+02,  1.6016e-01,  ...,  1.2695e-01,\n          6.5847e-10,  6.4837e-14],\n        [-1.6880e-09, -1.0000e+02,  1.7991e-23,  ...,  1.0000e+02,\n         -1.0000e+02, -1.0000e+02],\n        ...,\n        [ 1.8908e-16,  6.2172e-13,  7.9500e+01,  ..., -1.0587e-12,\n          1.7364e-20, -8.7500e+01],\n        [-3.6316e-03, -1.0000e+02,  7.9147e-18,  ..., -1.0000e+02,\n          3.8300e-03,  1.0000e+02],\n        [-1.0000e+02, -3.7344e+00,  1.7319e-13,  ...,  1.7250e+01,\n          1.0000e+02, -9.0332e-02]], device='cuda:0'), QuantizedActivation)
+
+tests/kernels/test_fused_quant_activation.py:197: AssertionError
+=========================== short test summary info ============================
+FAILED tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-True-1]
+FAILED tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-True-17]
+FAILED tests/kernels/test_fused_quant_activation.py::test_clamped_swiglu_manual_quant_consumer[True-True-129]
+================= 3 failed, 9 passed, 241 deselected in 33.76s =================

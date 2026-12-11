@@ -1,5 +1,7 @@
 # Complete manual-fusion experiment results
 
+Independent follow-up: [11 December recheck](recheck-20261211/RESULTS.md), including complete fixed-batch serving and GPU-forward diagnostics. It also establishes no serving gain.
+
 Published support PRs: [#73453](https://github.com/vllm-project/vllm/pull/73453) (partial token batches) and [#73462](https://github.com/vllm-project/vllm/pull/73462) (reusable clamped-SwiGLU producer). The model enablement prototypes are kept separate from these PRs. No broad serving gain is established by the experiments below.
 
 All serving comparisons use four H100 NVL 94GB GPUs, TP4, one fixed checkpoint revision per model, Python 3.14.10, torch 2.14.0+cu130 and CUDA 13.0. Each comparison has four adjacent balanced pairs (two AB, two BA), fresh servers, separate warmups, no failed requests, and thermal telemetry. Every completed trial is retained. Percentages use paired geometric throughput ratios; intervals use Student-t on log ratios with df=3. TPS columns show arithmetic mean±sample SD.

@@ -1,6 +1,6 @@
 # Manual fusion experiments: GLM-5.3-Flash and DeepSeek-V4
 
-Published support PRs: [#73453](https://github.com/vllm-project/vllm/pull/73453) adds partial-batch support; [#73462](https://github.com/vllm-project/vllm/pull/73462) adds a reusable clamped-SwiGLU producer. All experiments are complete; see the [complete results](RESULTS.md). Automatic model enablement remains unpublished because no reliable serving gain was established. Full measurements are retained, including negative and inconclusive results.
+Published support PRs: [#73453](https://github.com/vllm-project/vllm/pull/73453) adds partial-batch support; [#73462](https://github.com/vllm-project/vllm/pull/73462) adds a reusable clamped-SwiGLU producer. Completed comparisons are in the [results](RESULTS.md). A [new independent recheck](recheck-20261211/RESULTS.md) also finds no serving gain and preserves an incomplete eager follow-up. Automatic model enablement remains unpublished because no reliable serving gain was established. Full measurements are retained, including negative and inconclusive results.
 
 GLM source baseline: `28197184769bbabedfc1502ec9f0c7b792de83c3`.
 DeepSeek serving baseline: `97afeed99bd7c5c999f50e8bb33733d7721dd50f`, with upstream PR #60920 applied. Its class names are mechanically adapted after the scaled-mm kernel rename.

@@ -1,0 +1,283 @@
+{
+ "trace": "/experiment/results/deepseek-forward-recheck/p01-profile/prefill.rank0.trace.json.gz",
+ "replays": 3,
+ "span_us": 169572.96,
+ "busy_us": 173266.52,
+ "pre_forward_us": 784.52,
+ "activities": 2166,
+ "kernels": [
+  {
+   "name": "ncclDevKernel_AllReduce_bf16_RING",
+   "us": 121475.68,
+   "pct": 70.1,
+   "calls": 87,
+   "example": "ncclDevKernel_AllReduce_bf16_RING(ncclDevKernelArgsStorage<4096ul>)"
+  },
+  {
+   "name": "fused_moe_kernel",
+   "us": 22307.91,
+   "pct": 12.87,
+   "calls": 86,
+   "example": "fused_moe_kernel"
+  },
+  {
+   "name": "cutlass::device_kernel<vllm::cutlass_3x_gemm_fp8_blockwise>",
+   "us": 5883.12,
+   "pct": 3.39,
+   "calls": 236,
+   "example": "void cutlass::device_kernel<vllm::cutlass_3x_gemm_fp8_blockwise<cutlass::bfloat16_t, 1, 128, 128, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<2>, cute::C<1> >, cutlass::epilogue::TmaWarpSpecializedCooperative, cutlass::gemm::KernelTmaWarpSpecializedCoopera"
+  },
+  {
+   "name": "legacy::sm90::prefill::sparse_fwd::sparse_attn_fwd_kernel",
+   "us": 4924.01,
+   "pct": 2.84,
+   "calls": 43,
+   "example": "void legacy::sm90::prefill::sparse_fwd::sparse_attn_fwd_kernel<legacy::sm90::prefill::sparse_fwd::KernelTemplate<512, true>, legacy::sm90::prefill::sparse_fwd::KernelTemplate<512, true>::TmaParams<cute::tuple<int, int, int>, cute::TiledCopy<cute::Copy_Atom<cute::Copy_Traits<cute::SM90_TMA_LOAD, cute"
+  },
+  {
+   "name": "kernel_cutlass_device_kernel",
+   "us": 2279.05,
+   "pct": 1.32,
+   "calls": 166,
+   "example": "kernel_cutlass_device_kernel_tensorptrbf16gmemalign32o512i64div16i64div161_tensorptri8gmemalign32o64576i64div325761_tensorptri8gmemalign32o648i64div3281_tensorptri32gmemo1_tensorptri32_gm_0"
+  },
+  {
+   "name": "per_token_group_quant_8bit_register_kernel",
+   "us": 2165.5,
+   "pct": 1.25,
+   "calls": 322,
+   "example": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, true, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)"
+  },
+  {
+   "name": "mhc_post_tilelang_kernel",
+   "us": 1871.38,
+   "pct": 1.08,
+   "calls": 86,
+   "example": "mhc_post_tilelang_kernel"
+  },
+  {
+   "name": "vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+   "us": 1681.02,
+   "pct": 0.97,
+   "calls": 43,
+   "example": "void vllm::deepseek_v4_fused_ops::fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<c10::BFloat16, 64, true, false>(c10::BFloat16 const*, c10::BFloat16*, c10::BFloat16 const*, unsigned char*, long const*, long const*, float const*, float, int, int, int, int, int, bool, bool)"
+  },
+  {
+   "name": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+   "us": 1435.13,
+   "pct": 0.83,
+   "calls": 85,
+   "example": "mhc_pre_big_fuse_with_norm_tilelang_kernel"
+  },
+  {
+   "name": "Kernel",
+   "us": 1198.04,
+   "pct": 0.69,
+   "calls": 191,
+   "example": "Kernel"
+  },
+  {
+   "name": "deep_gemm::sm90_tf32_hc_prenorm_gemm_impl",
+   "us": 1193.76,
+   "pct": 0.69,
+   "calls": 86,
+   "example": "void deep_gemm::sm90_tf32_hc_prenorm_gemm_impl<24u, 4096u, 64u, 32u, 64u, 8u, 128u, 12u, 128u, 128u>(unsigned int, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, float*)"
+  },
+  {
+   "name": "nvjet_sm90_tss_128x128_64x6_2x1_v_bz_TNT",
+   "us": 884.62,
+   "pct": 0.51,
+   "calls": 21,
+   "example": "nvjet_sm90_tss_128x128_64x6_2x1_v_bz_TNT"
+  },
+  {
+   "name": "deep_gemm::sm90_fp8_gemm_1d2d_impl",
+   "us": 796.64,
+   "pct": 0.46,
+   "calls": 43,
+   "example": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, 0u, 1024u, 4096u, 2u, 128u, 128u, 128u, 128u, 128u, 128u, 5u, 128u, 256u, 1u, false, 132u, (deep_gemm::GemmType)4, cutlass::bfloat16_t>(float*, int*, unsigned int, unsigned int, unsigned int, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st"
+  },
+  {
+   "name": "vllm::moe::moe_sum_vec_kernel",
+   "us": 744.43,
+   "pct": 0.43,
+   "calls": 43,
+   "example": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, 6, false>(c10::BFloat16*, c10::BFloat16 const*, long, int, long, long, int const*, int const*, long, long)"
+  },
+  {
+   "name": "at::native::vectorized_elementwise_kernel",
+   "us": 518.44,
+   "pct": 0.3,
+   "calls": 191,
+   "example": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)"
+  },
+  {
+   "name": "vllm::act_and_mul_kernel",
+   "us": 509.64,
+   "pct": 0.29,
+   "calls": 86,
+   "example": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, f"
+  },
+  {
+   "name": "nvjet_sm90_tss_64x32_64x16_1x2_h_bz_TNT",
+   "us": 491.27,
+   "pct": 0.28,
+   "calls": 43,
+   "example": "nvjet_sm90_tss_64x32_64x16_1x2_h_bz_TNT"
+  },
+  {
+   "name": "nvjet_sm90_tss_128x64_64x8_1x2_h_bz_TNT",
+   "us": 465.78,
+   "pct": 0.27,
+   "calls": 20,
+   "example": "nvjet_sm90_tss_128x64_64x8_1x2_h_bz_TNT"
+  },
+  {
+   "name": "_fused_kv_compress_norm_rope_insert_indexer_attn",
+   "us": 381.58,
+   "pct": 0.22,
+   "calls": 21,
+   "example": "_fused_kv_compress_norm_rope_insert_indexer_attn"
+  },
+  {
+   "name": "nvjet_sm90_tss_64x64_64x13_2x1_v_bz_TNT",
+   "us": 362.14,
+   "pct": 0.21,
+   "calls": 21,
+   "example": "nvjet_sm90_tss_64x64_64x13_2x1_v_bz_TNT"
+  },
+  {
+   "name": "ncclDevKernel_AllGather_RING",
+   "us": 286.5,
+   "pct": 0.17,
+   "calls": 1,
+   "example": "ncclDevKernel_AllGather_RING(ncclDevKernelArgsStorage<4096ul>)"
+  },
+  {
+   "name": "vllm::moe::moe_align_block_size_kernel",
+   "us": 220.39,
+   "pct": 0.13,
+   "calls": 43,
+   "example": "void vllm::moe::moe_align_block_size_kernel<int>(int const*, int*, int*, int*, int*, int, int, int, int, unsigned long, int*, int, int, bool)"
+  },
+  {
+   "name": "nvjet_sm90_tst_32x64_64x16_2x4_h_bz_splitK_TNN",
+   "us": 214.8,
+   "pct": 0.12,
+   "calls": 21,
+   "example": "nvjet_sm90_tst_32x64_64x16_2x4_h_bz_splitK_TNN"
+  },
+  {
+   "name": "deep_gemm::sm90_fp8_mqa_logits",
+   "us": 206.33,
+   "pct": 0.12,
+   "calls": 21,
+   "example": "void deep_gemm::sm90_fp8_mqa_logits<64u, 128u, 2u, 256u, 3u, 3u, 132u, 128u, 512u, float>(unsigned int, unsigned int, unsigned int, unsigned int*, unsigned int*, float*, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st, CUtensorMap_st)"
+  },
+  {
+   "name": "vllm::moe::count_and_sort_expert_tokens_kernel",
+   "us": 179.75,
+   "pct": 0.1,
+   "calls": 43,
+   "example": "void vllm::moe::count_and_sort_expert_tokens_kernel<int>(int const*, int*, int*, int*, unsigned long, int, int, int, bool, int*)"
+  },
+  {
+   "name": "_dsv4_topk_kernel",
+   "us": 163.48,
+   "pct": 0.09,
+   "calls": 40,
+   "example": "_dsv4_topk_kernel"
+  },
+  {
+   "name": "cublasLt::splitKreduce_kernel",
+   "us": 117.61,
+   "pct": 0.07,
+   "calls": 21,
+   "example": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat1"
+  },
+  {
+   "name": "nvjet_sm90_tst_256x8_64x6_2x1_v_bz_TNT",
+   "us": 86.79,
+   "pct": 0.05,
+   "calls": 1,
+   "example": "nvjet_sm90_tst_256x8_64x6_2x1_v_bz_TNT"
+  },
+  {
+   "name": "vllm::topKPerRowPrefill",
+   "us": 68.93,
+   "pct": 0.04,
+   "calls": 21,
+   "example": "void vllm::topKPerRowPrefill<512, false>(float const*, int const*, int const*, int*, int, int, int, int)"
+  },
+  {
+   "name": "vllm::cp_gather_indexer_k_quant_cache_kernel",
+   "us": 67.07,
+   "pct": 0.04,
+   "calls": 21,
+   "example": "void vllm::cp_gather_indexer_k_quant_cache_kernel<16>(char const*, char*, char*, int const*, int const*, int, long, long, long, long, long, int, int, int)"
+  },
+  {
+   "name": "hc_head_fuse_tilelang_kernel",
+   "us": 44.0,
+   "pct": 0.03,
+   "calls": 1,
+   "example": "hc_head_fuse_tilelang_kernel"
+  },
+  {
+   "name": "_gumbel_sample_kernel",
+   "us": 19.53,
+   "pct": 0.01,
+   "calls": 1,
+   "example": "_gumbel_sample_kernel"
+  },
+  {
+   "name": "mhc_pre_big_fuse_broadcast_with_norm_tilelang_kernel",
+   "us": 17.17,
+   "pct": 0.01,
+   "calls": 1,
+   "example": "mhc_pre_big_fuse_broadcast_with_norm_tilelang_kernel"
+  },
+  {
+   "name": "vllm::moe::dsv4HashTopkSoftplusSqrt",
+   "us": 9.17,
+   "pct": 0.01,
+   "calls": 3,
+   "example": "void vllm::moe::dsv4HashTopkSoftplusSqrt<int, int>(float const*, float*, int*, int, int, float, int const*, int const*, bool const*, float const*, long)"
+  },
+  {
+   "name": "at::native::index_elementwise_kernel",
+   "us": 7.85,
+   "pct": 0.0,
+   "calls": 3,
+   "example": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayR"
+  },
+  {
+   "name": "vllm::vocab_embedding::vocab_parallel_embedding_kernel",
+   "us": 5.8,
+   "pct": 0.0,
+   "calls": 1,
+   "example": "void vllm::vocab_embedding::vocab_parallel_embedding_kernel<int, uint4>(uint4*, int const*, uint4 const*, long, long, long, long, long, long, long)"
+  },
+  {
+   "name": "vllm::rms_norm_kernel",
+   "us": 5.36,
+   "pct": 0.0,
+   "calls": 1,
+   "example": "void vllm::rms_norm_kernel<c10::BFloat16, 8, 2, true>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)"
+  },
+  {
+   "name": "_get_num_sampled_and_rejected_kernel",
+   "us": 2.93,
+   "pct": 0.0,
+   "calls": 1,
+   "example": "_get_num_sampled_and_rejected_kernel"
+  },
+  {
+   "name": "_gumbel_combine_kernel",
+   "us": 1.69,
+   "pct": 0.0,
+   "calls": 1,
+   "example": "_gumbel_combine_kernel"
+  }
+ ]
+}

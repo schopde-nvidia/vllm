@@ -1,0 +1,33 @@
+{
+  "scope": "Rank0 existing graph-forward profiles, three replays. Interval overlap documents concurrent work; it is not a dependency-based critical-path analysis or a serving gain.",
+  "cases": {
+    "decode-c1": {
+      "base": {
+        "producer_calls_per_forward": 86.0,
+        "producer_gpu_us_per_forward": 224.588,
+        "producer_time_overlapping_main_stream_pct": 99.49430202006933,
+        "producer_time_overlapping_routed_moe_pct": 99.10861314199035
+      },
+      "candidate": {
+        "producer_calls_per_forward": 43.0,
+        "producer_gpu_us_per_forward": 131.44133333333335,
+        "producer_time_overlapping_main_stream_pct": 99.14614948620931,
+        "producer_time_overlapping_routed_moe_pct": 98.54732006547916
+      }
+    },
+    "decode-c16": {
+      "base": {
+        "producer_calls_per_forward": 86.0,
+        "producer_gpu_us_per_forward": 636.0726666666667,
+        "producer_time_overlapping_main_stream_pct": 99.99419615578513,
+        "producer_time_overlapping_routed_moe_pct": 99.99419615578513
+      },
+      "candidate": {
+        "producer_calls_per_forward": 43.0,
+        "producer_gpu_us_per_forward": 360.4293333333333,
+        "producer_time_overlapping_main_stream_pct": 99.99885553155126,
+        "producer_time_overlapping_routed_moe_pct": 99.99885553155126
+      }
+    }
+  }
+}

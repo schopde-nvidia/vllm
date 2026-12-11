@@ -1,0 +1,8 @@
+{"phase": 1, "variant": "base", "event": "forward_start"}
+{"phase": 1, "variant": "base", "event": "forward_complete"}
+{"phase": 2, "variant": "candidate", "event": "forward_start"}
+{"phase": 2, "variant": "candidate", "event": "forward_complete"}
+{"phase": 3, "variant": "candidate", "event": "forward_start"}
+{"phase": 3, "variant": "candidate", "event": "forward_complete"}
+{"phase": 4, "variant": "base", "event": "forward_start"}
+{"phase": 4, "variant": "base", "event": "forward_complete"}

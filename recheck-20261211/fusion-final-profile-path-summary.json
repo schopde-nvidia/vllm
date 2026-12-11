@@ -1,0 +1,118 @@
+{
+  "glm": {
+    "base": {
+      "activities_per_forward": 1498,
+      "span_us": 8104.3,
+      "busy_us": 8482.06,
+      "relevant_kernels": [
+        {
+          "name": "vllm::act_and_mul_kernel",
+          "us": 237.55,
+          "pct": 2.79,
+          "calls": 87,
+          "example": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, f"
+        },
+        {
+          "name": "per_token_group_quant_8bit_register_kernel",
+          "us": 217.83,
+          "pct": 2.56,
+          "calls": 84,
+          "example": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)"
+        },
+        {
+          "name": "_fwht_quant_kernel",
+          "us": 58.79,
+          "pct": 0.69,
+          "calls": 11,
+          "example": "_fwht_quant_kernel"
+        },
+        {
+          "name": "triton_poi_fused_mul_unsqueeze_0",
+          "us": 11.64,
+          "pct": 0.14,
+          "calls": 11,
+          "example": "triton_poi_fused_mul_unsqueeze_0"
+        }
+      ]
+    },
+    "candidate": {
+      "activities_per_forward": 1487,
+      "span_us": 8079.34,
+      "busy_us": 8470.31,
+      "relevant_kernels": [
+        {
+          "name": "vllm::act_and_mul_kernel",
+          "us": 237.92,
+          "pct": 2.81,
+          "calls": 87,
+          "example": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, f"
+        },
+        {
+          "name": "per_token_group_quant_8bit_register_kernel",
+          "us": 221.89,
+          "pct": 2.62,
+          "calls": 84,
+          "example": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)"
+        },
+        {
+          "name": "_fwht_quant_kernel",
+          "us": 24.96,
+          "pct": 0.29,
+          "calls": 11,
+          "example": "_fwht_quant_kernel"
+        }
+      ]
+    }
+  },
+  "deepseek": {
+    "base": {
+      "activities_per_forward": 1890,
+      "span_us": 8731.59,
+      "busy_us": 11269.44,
+      "relevant_kernels": [
+        {
+          "name": "per_token_group_quant_8bit_register_kernel",
+          "us": 789.17,
+          "pct": 7.0,
+          "calls": 322,
+          "example": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)"
+        },
+        {
+          "name": "vllm::act_and_mul_kernel",
+          "us": 222.21,
+          "pct": 1.97,
+          "calls": 86,
+          "example": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, f"
+        }
+      ]
+    },
+    "candidate": {
+      "activities_per_forward": 1847,
+      "span_us": 8712.99,
+      "busy_us": 11235.37,
+      "relevant_kernels": [
+        {
+          "name": "per_token_group_quant_8bit_register_kernel",
+          "us": 683.95,
+          "pct": 6.09,
+          "calls": 279,
+          "example": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, false, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)"
+        },
+        {
+          "name": "_silu_mul_per_token_group_quant_fp8_colmajor",
+          "us": 131.44,
+          "pct": 1.17,
+          "calls": 43,
+          "example": "_silu_mul_per_token_group_quant_fp8_colmajor"
+        },
+        {
+          "name": "vllm::act_and_mul_kernel",
+          "us": 104.67,
+          "pct": 0.93,
+          "calls": 43,
+          "example": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, true, false>(c10::BFloat16*, c10::BFloat16 const*, int, f"
+        }
+      ]
+    }
+  }
+}

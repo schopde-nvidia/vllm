@@ -1,0 +1,84 @@
+Using CPython 3.14.10 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 32 packages in 326ms
+Downloading anthropic (2.9MiB)
+Downloading pygments (1.2MiB)
+Downloading cuda-bindings (7.1MiB)
+Downloading cupti-python (5.2MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading nvidia-cuda-cupti (12.0MiB)
+Downloading numpy (14.6MiB)
+ Downloaded pygments
+Downloading hypothesis (1.4MiB)
+ Downloaded pydantic-core
+ Downloaded cuda-bindings
+ Downloaded hypothesis
+ Downloaded nvidia-cuda-cupti
+ Downloaded anthropic
+ Downloaded cupti-python
+ Downloaded numpy
+Prepared 32 packages in 236ms
+Installed 32 packages in 436ms
+Bytecode compiled 4969 files in 484ms
+ + annotated-types==0.8.0
+ + anthropic==2.20.0
+ + anyio==4.16.0
+ + cuda-bindings==13.5.1
+ + cuda-pathfinder==1.9.1
+ + cupti-python==13.5.0
+ + docstring-parser==0.18.0
+ + expecttest==0.3.0
+ + h11==0.16.0
+ + httpcore2==2.18.1
+ + httpx2==2.18.1
+ + hypothesis==6.171.0
+ + idna==3.22
+ + iniconfig==2.3.1
+ + jiter==0.19.0
+ + meteorjson==3.13.0
+ + numpy==2.5.5
+ + nvidia-cuda-cupti==13.5.76
+ + opentelemetry-api==1.46.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pyelftools==0.33
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + tblib==3.2.2
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+
+Fetching 69 files:   0%|          | 0/69 [00:00<?, ?it/s]
+
+Fetching 50 files:   0%|          | 0/50 [00:00<?, ?it/s][AWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 69 files:   4%|▍         | 3/69 [00:00<00:02, 29.27it/s]Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+
+
+Fetching 50 files:   4%|▍         | 2/50 [00:07<03:08,  3.93s/it][A
+Fetching 69 files:   6%|▌         | 4/69 [00:20<00:02, 29.27it/s]
+Fetching 69 files:   7%|▋         | 5/69 [00:25<06:31,  6.12s/it]
+Fetching 69 files:   9%|▊         | 6/69 [00:29<05:55,  5.64s/it]
+Fetching 69 files:   9%|▊         | 6/69 [00:40<05:55,  5.64s/it]
+
+Fetching 50 files:   6%|▌         | 3/50 [00:41<12:38, 16.14s/it][A
+
+Fetching 50 files:   8%|▊         | 4/50 [00:46<09:25, 12.29s/it][A
+Fetching 69 files:  10%|█         | 7/69 [00:49<09:55,  9.61s/it]
+
+Fetching 50 files:  10%|█         | 5/50 [00:50<06:49,  9.10s/it][A
+
+Fetching 50 files:  12%|█▏        | 6/50 [00:50<04:35,  6.25s/it][A
+Fetching 69 files:  12%|█▏        | 8/69 [00:51<07:34,  7.46s/it]
+Fetching 69 files:  13%|█▎        | 9/69 [00:53<05:48,  5.81s/it]
+Fetching 69 files:  14%|█▍        | 10/69 [00:55<04:40,  4.76s/it]
+
+Fetching 50 files:  14%|█▍        | 7/50 [01:01<05:40,  7.91s/it][A
+
+Fetching 50 files:  16%|█▌        | 8/50 [01:06<04:48,  6.87s/it][A
